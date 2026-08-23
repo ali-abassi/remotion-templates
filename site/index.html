@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Remotion Template Library</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-mark"></span>
+    <div>
+      <h1>Remotion Template Library</h1>
+      <p id="count-line">Loading…</p>
+    </div>
+  </div>
+  <input id="search" type="search" placeholder="Search templates, tags, categories…" autocomplete="off" />
+</header>
+
+<nav id="category-bar" class="category-bar" aria-label="Filter templates by category"></nav>
+<div id="load-error" class="load-error hidden" role="alert"></div>
+
+<main>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty hidden">No templates match your search.</div>
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+  <div class="modal-card">
+    <button id="modal-close" class="modal-close" type="button" aria-label="Close">×</button>
+    <div class="modal-media">
+      <img id="modal-img" alt="" />
+      <video id="modal-video" controls muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="modal-body">
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc"></p>
+      <div id="modal-meta" class="meta-row"></div>
+      <section class="agent-guide" aria-labelledby="agent-guide-title">
+        <div class="section-heading">
+          <h3 id="agent-guide-title">Agent recipe</h3>
+          <button id="copy-agent-prompt" class="secondary-button" type="button">Copy agent prompt</button>
+        </div>
+        <p id="modal-role" class="guide-lead"></p>
+        <div id="modal-use-cases" class="guide-list"></div>
+        <div class="guide-columns">
+          <div><h4>Inputs</h4><div id="modal-inputs"></div></div>
+          <div><h4>Timing &amp; story beats</h4><div id="modal-timing"></div></div>
+        </div>
+        <h4>Composition guidance</h4>
+        <p id="modal-composition"></p>
+        <h4>Usage examples</h4>
+        <div id="modal-examples" class="example-list"></div>
+        <h4>Constraints</h4>
+        <ul id="modal-constraints" class="constraint-list"></ul>
+        <pre id="modal-agent-prompt" class="agent-prompt"></pre>
+      </section>
+      <h3>Default props</h3>
+      <pre id="modal-props"></pre>
+      <button id="copy-props" type="button">Copy props JSON</button>
+      <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<footer>Built with Remotion — every template mechanically gated + reviewed.</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4051 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Expansion manifest: 250 to 1,000 Remotion templates",
+  "currentLibrary": {
+    "templateCount": 250,
+    "familyCount": 25,
+    "templatesPerFamily": 10,
+    "registryPath": "src/registry.json"
+  },
+  "target": {
+    "templateCount": 1000,
+    "familyCount": 100,
+    "additionalFamilyCount": 75,
+    "additionalTemplateCount": 750
+  },
+  "evidence": {
+    "observedCurrentCategories": [
+      "background-loops",
+      "calendars-events",
+      "channel-intros",
+      "countdowns-timers",
+      "data-viz",
+      "glitch-chroma",
+      "gradient-mesh",
+      "kinetic-typography",
+      "logo-stings",
+      "lower-thirds",
+      "minimal-corporate",
+      "news-broadcast",
+      "outro-endcards",
+      "particle-systems",
+      "photo-stories",
+      "podcast-audio",
+      "pricing-comparison",
+      "product-showcase",
+      "quotes-testimonials",
+      "retro-vhs",
+      "social-announcements",
+      "sports-highlights",
+      "stats-counters",
+      "title-cards",
+      "transitions"
+    ],
+    "observedCurrentCategoryCounts": {
+      "background-loops": 10,
+      "calendars-events": 10,
+      "channel-intros": 10,
+      "countdowns-timers": 10,
+      "data-viz": 10,
+      "glitch-chroma": 10,
+      "gradient-mesh": 10,
+      "kinetic-typography": 10,
+      "logo-stings": 10,
+      "lower-thirds": 10,
+      "minimal-corporate": 10,
+      "news-broadcast": 10,
+      "outro-endcards": 10,
+      "particle-systems": 10,
+      "photo-stories": 10,
+      "podcast-audio": 10,
+      "pricing-comparison": 10,
+      "product-showcase": 10,
+      "quotes-testimonials": 10,
+      "retro-vhs": 10,
+      "social-announcements": 10,
+      "sports-highlights": 10,
+      "stats-counters": 10,
+      "title-cards": 10,
+      "transitions": 10
+    },
+    "coverageGapMethod": "Current registry and family engines were inspected; proposals target UI evidence, product communication, explainer, data, broadcast, audio, cinematic, identity, and production gaps not represented by the 25 current categories.",
+    "duplicationRule": "Every proposed variant ID is prefixed by its new family ID and was checked against every current registry ID and every other proposal."
+  },
+  "families": [
+    {
+      "id": "screenshot-ui",
+      "title": "Screenshot UI",
+      "category": "ui-product-evidence",
+      "priority": "P0",
+      "rationale": "Makes product screenshots composable evidence instead of static cards: controlled framing, focus, annotation, and comparison beats are reusable across demos and launch videos.",
+      "variants": [
+        {
+          "id": "screenshot-browser-frame",
+          "title": "Browser Frame"
+        },
+        {
+          "id": "screenshot-app-device",
+          "title": "App Frame"
+        },
+        {
+          "id": "screenshot-focus-zoom",
+          "title": "Deep Zoom"
+        },
+        {
+          "id": "screenshot-before-after-wipe",
+          "title": "Before After"
+        },
+        {
+          "id": "screenshot-annotation-callouts",
+          "title": "Callout Tour"
+        },
+        {
+          "id": "screenshot-cursor-walkthrough",
+          "title": "Cursor Focus"
+        },
+        {
+          "id": "screenshot-stacked-screens",
+          "title": "Stacked Evidence"
+        },
+        {
+          "id": "screenshot-window-chrome",
+          "title": "Split Compare"
+        },
+        {
+          "id": "screenshot-evidence-spotlight",
+          "title": "Device Crop"
+        },
+        {
+          "id": "screenshot-ui-flow-map",
+          "title": "Annotation Replay"
+        }
+      ],
+      "likelyInputs": "screenshotUrl, screenshotUrls, labels, callouts, accentColor, background, crop, duration",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check image-fit/crop, callout legibility, focal-point tracking, and defaults without network assets."
+    },
+    {
+      "id": "iphone-mockups",
+      "title": "iPhone Mockups",
+      "category": "ui-product-evidence",
+      "priority": "P0",
+      "rationale": "Adds a dedicated device language for app launches and mobile walkthroughs, a gap not covered by the existing product-showcase family.",
+      "variants": [
+        {
+          "id": "iphone-device-hero",
+          "title": "Device Hero"
+        },
+        {
+          "id": "iphone-screen-carousel",
+          "title": "Screen Carousel"
+        },
+        {
+          "id": "iphone-notification-demo",
+          "title": "Notification Demo"
+        },
+        {
+          "id": "iphone-handoff-flow",
+          "title": "Handoff Flow"
+        },
+        {
+          "id": "iphone-dark-light-comparison",
+          "title": "Dark Light Compare"
+        },
+        {
+          "id": "iphone-portrait-reel",
+          "title": "Portrait Reel"
+        },
+        {
+          "id": "iphone-tilted-orbit",
+          "title": "Tilted Orbit"
+        },
+        {
+          "id": "iphone-multi-device-lineup",
+          "title": "Multi Device Lineup"
+        },
+        {
+          "id": "iphone-feature-callouts",
+          "title": "Feature Callouts"
+        },
+        {
+          "id": "iphone-app-store-showcase",
+          "title": "App Store Showcase"
+        }
+      ],
+      "likelyInputs": "screenUrl, screenUrls, deviceColor, handColor, appName, featureLabels, background, angle",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check device silhouette, screen clipping, safe areas, readable labels, and optional image fallback."
+    },
+    {
+      "id": "scroll-effects",
+      "title": "Scroll Effects",
+      "category": "ui-product-evidence",
+      "priority": "P0",
+      "rationale": "Captures the temporal grammar of scrolling interfaces\u2014wheel, snap, parallax, feed, code, and document motion\u2014without forcing agents to invent scroll math.",
+      "variants": [
+        {
+          "id": "scroll-page-smooth-tour",
+          "title": "Smooth Page Scroll"
+        },
+        {
+          "id": "scroll-section-snap-editorial",
+          "title": "Section Snap"
+        },
+        {
+          "id": "scroll-parallax-depth-layers",
+          "title": "Parallax Layers"
+        },
+        {
+          "id": "scroll-horizontal-gallery-swipe",
+          "title": "Horizontal Gallery"
+        },
+        {
+          "id": "scroll-infinite-ticker-loop",
+          "title": "Infinite Ticker"
+        },
+        {
+          "id": "scroll-chat-feed-auto-follow",
+          "title": "Chat Feed Scroll"
+        },
+        {
+          "id": "scroll-code-editor-walkthrough",
+          "title": "Code Scroll"
+        },
+        {
+          "id": "scroll-document-highlight-follow",
+          "title": "Document Follow"
+        },
+        {
+          "id": "scroll-timeline-milestone-reveal",
+          "title": "Timeline Scroll"
+        },
+        {
+          "id": "scroll-mobile-feed-swipe",
+          "title": "Mobile Feed Swipe"
+        }
+      ],
+      "likelyInputs": "contentItems, viewportHeight, scrollDistance, focusIndex, accentColor, imageUrls, speed",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check velocity easing, edge clipping, focus state, loop boundaries, and readable content at reduced scale."
+    },
+    {
+      "id": "website-showcase",
+      "title": "Website Showcase",
+      "category": "ui-product-evidence",
+      "priority": "P0",
+      "rationale": "Provides browser-first website tours and responsive product reveals, complementing rather than duplicating product-showcase cards.",
+      "variants": [
+        {
+          "id": "website-browser-hero-reveal",
+          "title": "Hero Reveal"
+        },
+        {
+          "id": "website-landing-page-tour",
+          "title": "Landing Page Tour"
+        },
+        {
+          "id": "website-feature-section-sequence",
+          "title": "Feature Sequence"
+        },
+        {
+          "id": "website-responsive-breakpoint",
+          "title": "Responsive Breakpoints"
+        },
+        {
+          "id": "website-tab-switching",
+          "title": "Tab Switcher"
+        },
+        {
+          "id": "website-ecommerce-product-page",
+          "title": "Ecommerce Page"
+        },
+        {
+          "id": "website-saas-dashboard-tour",
+          "title": "Saas Dashboard"
+        },
+        {
+          "id": "website-portfolio-reel",
+          "title": "Portfolio Reel"
+        },
+        {
+          "id": "website-before-after-redesign",
+          "title": "Redesign Before After"
+        },
+        {
+          "id": "website-multi-page-montage",
+          "title": "Multi Page Montage"
+        }
+      ],
+      "likelyInputs": "pageScreens, browserUrlLabel, sections, tabLabels, cursor, deviceWidth, theme, highlights",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check browser chrome consistency, page hierarchy, breakpoint transitions, and screenshot placeholders."
+    },
+    {
+      "id": "browser-chrome",
+      "title": "Browser Chrome",
+      "category": "ui-product-evidence",
+      "priority": "P1",
+      "rationale": "Standardizes realistic browser-window framing so any screenshot or website scene can be dropped into a believable desktop context.",
+      "variants": [
+        {
+          "id": "browser-chrome-minimal-window",
+          "title": "Minimal Window"
+        },
+        {
+          "id": "browser-chrome-macos-window",
+          "title": "Macos Window"
+        },
+        {
+          "id": "browser-chrome-tab-switch",
+          "title": "Tab Switch"
+        },
+        {
+          "id": "browser-chrome-address-bar-zoom",
+          "title": "Address Bar Zoom"
+        },
+        {
+          "id": "browser-chrome-window-stack",
+          "title": "Window Stack"
+        },
+        {
+          "id": "browser-chrome-browser-popover",
+          "title": "Browser Popover"
+        },
+        {
+          "id": "browser-chrome-split-browser",
+          "title": "Split Browser"
+        },
+        {
+          "id": "browser-chrome-incognito-mode",
+          "title": "Incognito Mode"
+        },
+        {
+          "id": "browser-chrome-devtools-drawer",
+          "title": "Devtools Drawer"
+        },
+        {
+          "id": "browser-chrome-full-bleed-tab",
+          "title": "Full Bleed Tab"
+        }
+      ],
+      "likelyInputs": "pageContent, tabs, url, browserName, windowTheme, windowScale, accentColor",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check chrome proportions, address-bar text, tab overflow, and contrast against arbitrary content."
+    },
+    {
+      "id": "cursor-demos",
+      "title": "Cursor Demos",
+      "category": "ui-product-evidence",
+      "priority": "P1",
+      "rationale": "Turns pointer movement and clicks into reusable teaching beats for SaaS demos and interface tutorials.",
+      "variants": [
+        {
+          "id": "cursor-demos-guided-cursor",
+          "title": "Guided Cursor"
+        },
+        {
+          "id": "cursor-demos-click-ripple",
+          "title": "Click Ripple"
+        },
+        {
+          "id": "cursor-demos-drag-and-drop",
+          "title": "Drag And Drop"
+        },
+        {
+          "id": "cursor-demos-hover-reveal",
+          "title": "Hover Reveal"
+        },
+        {
+          "id": "cursor-demos-multi-cursor",
+          "title": "Multi Cursor"
+        },
+        {
+          "id": "cursor-demos-keyboard-cursor",
+          "title": "Keyboard Cursor"
+        },
+        {
+          "id": "cursor-demos-cursor-trail",
+          "title": "Cursor Trail"
+        },
+        {
+          "id": "cursor-demos-spotlight-pointer",
+          "title": "Spotlight Pointer"
+        },
+        {
+          "id": "cursor-demos-selection-drag",
+          "title": "Selection Drag"
+        },
+        {
+          "id": "cursor-demos-touch-pointer",
+          "title": "Touch Pointer"
+        }
+      ],
+      "likelyInputs": "cursorPath, clickFrames, labels, targetRects, cursorStyle, trailColor, duration",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check target alignment, click timing, pointer contrast, and reduced-motion fallback."
+    },
+    {
+      "id": "ui-annotations",
+      "title": "UI Annotations",
+      "category": "ui-product-evidence",
+      "priority": "P1",
+      "rationale": "Makes explanatory overlays\u2014brackets, arrows, magnifiers, and numbered steps\u2014first-class reusable components for product communication.",
+      "variants": [
+        {
+          "id": "ui-annotations-arrow-callouts",
+          "title": "Arrow Callouts"
+        },
+        {
+          "id": "ui-annotations-bracket-focus",
+          "title": "Bracket Focus"
+        },
+        {
+          "id": "ui-annotations-magnifier-lens",
+          "title": "Magnifier Lens"
+        },
+        {
+          "id": "ui-annotations-numbered-steps",
+          "title": "Numbered Steps"
+        },
+        {
+          "id": "ui-annotations-measurement-lines",
+          "title": "Measurement Lines"
+        },
+        {
+          "id": "ui-annotations-tooltip-tour",
+          "title": "Tooltip Tour"
+        },
+        {
+          "id": "ui-annotations-spotlight-cutout",
+          "title": "Spotlight Cutout"
+        },
+        {
+          "id": "ui-annotations-redaction-reveal",
+          "title": "Redaction Reveal"
+        },
+        {
+          "id": "ui-annotations-error-highlight",
+          "title": "Error Highlight"
+        },
+        {
+          "id": "ui-annotations-feature-badges",
+          "title": "Feature Badges"
+        }
+      ],
+      "likelyInputs": "targetRects, callouts, stepLabels, screenshotUrl, lineColor, labelPosition, fontSize",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check annotation collision avoidance, anchor precision, typography, and high-contrast mode."
+    },
+    {
+      "id": "app-onboarding",
+      "title": "App Onboarding",
+      "category": "ui-product-evidence",
+      "priority": "P1",
+      "rationale": "Covers the multi-screen onboarding narrative common to product launches, with explicit step sequencing and progress cues.",
+      "variants": [
+        {
+          "id": "app-onboarding-welcome-flow",
+          "title": "Welcome Flow"
+        },
+        {
+          "id": "app-onboarding-permission-steps",
+          "title": "Permission Steps"
+        },
+        {
+          "id": "app-onboarding-profile-setup",
+          "title": "Profile Setup"
+        },
+        {
+          "id": "app-onboarding-feature-tour",
+          "title": "Feature Tour"
+        },
+        {
+          "id": "app-onboarding-checklist-complete",
+          "title": "Checklist Complete"
+        },
+        {
+          "id": "app-onboarding-empty-state-to-value",
+          "title": "Empty State To Value"
+        },
+        {
+          "id": "app-onboarding-signup-to-dashboard",
+          "title": "Signup To Dashboard"
+        },
+        {
+          "id": "app-onboarding-paywall-preview",
+          "title": "Paywall Preview"
+        },
+        {
+          "id": "app-onboarding-activation-milestones",
+          "title": "Activation Milestones"
+        },
+        {
+          "id": "app-onboarding-handoff-to-home",
+          "title": "Handoff To Home"
+        }
+      ],
+      "likelyInputs": "screens, stepLabels, progress, appName, background, accentColor, durationPerStep",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check state continuity, step timing, progress indicator semantics, and long-label wrapping."
+    },
+    {
+      "id": "responsive-design",
+      "title": "Responsive Design",
+      "category": "ui-product-evidence",
+      "priority": "P1",
+      "rationale": "Shows one interface adapting across desktop, tablet, and phone, a high-value agent composition pattern absent from current 25 families.",
+      "variants": [
+        {
+          "id": "responsive-design-desktop-to-mobile",
+          "title": "Desktop To Mobile"
+        },
+        {
+          "id": "responsive-design-fluid-breakpoint",
+          "title": "Fluid Breakpoint"
+        },
+        {
+          "id": "responsive-design-grid-collapse",
+          "title": "Grid Collapse"
+        },
+        {
+          "id": "responsive-design-nav-to-menu",
+          "title": "Nav To Menu"
+        },
+        {
+          "id": "responsive-design-card-reflow",
+          "title": "Card Reflow"
+        },
+        {
+          "id": "responsive-design-typography-scale",
+          "title": "Typography Scale"
+        },
+        {
+          "id": "responsive-design-image-art-direction",
+          "title": "Image Art Direction"
+        },
+        {
+          "id": "responsive-design-sidebar-to-drawer",
+          "title": "Sidebar To Drawer"
+        },
+        {
+          "id": "responsive-design-table-to-cards",
+          "title": "Table To Cards"
+        },
+        {
+          "id": "responsive-design-responsive-scrub",
+          "title": "Responsive Scrub"
+        }
+      ],
+      "likelyInputs": "layouts, breakpointLabels, screenshots, viewportWidths, highlight, background, speed",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check interpolation between widths, no accidental stretching, text reflow, and consistent focal content."
+    },
+    {
+      "id": "code-product-demos",
+      "title": "Code Product Demos",
+      "category": "ui-product-evidence",
+      "priority": "P1",
+      "rationale": "Bridges developer tools and product marketing with animated code, terminal, diff, and output states that can compose beside UI screenshots.",
+      "variants": [
+        {
+          "id": "code-product-demos-terminal-command",
+          "title": "Terminal Command"
+        },
+        {
+          "id": "code-product-demos-code-type-on",
+          "title": "Code Type On"
+        },
+        {
+          "id": "code-product-demos-diff-review",
+          "title": "Diff Review"
+        },
+        {
+          "id": "code-product-demos-error-to-fix",
+          "title": "Error To Fix"
+        },
+        {
+          "id": "code-product-demos-api-response",
+          "title": "Api Response"
+        },
+        {
+          "id": "code-product-demos-log-stream",
+          "title": "Log Stream"
+        },
+        {
+          "id": "code-product-demos-split-editor",
+          "title": "Split Editor"
+        },
+        {
+          "id": "code-product-demos-test-pass",
+          "title": "Test Pass"
+        },
+        {
+          "id": "code-product-demos-deploy-pipeline",
+          "title": "Deploy Pipeline"
+        },
+        {
+          "id": "code-product-demos-code-to-preview",
+          "title": "Code To Preview"
+        }
+      ],
+      "likelyInputs": "codeLines, language, highlights, command, output, cursor, theme, lineNumbers",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check monospace metrics, line wrapping, syntax contrast, and deterministic typing cadence."
+    },
+    {
+      "id": "3d-device-stages",
+      "title": "3D Device Stages",
+      "category": "motion-3d-physical",
+      "priority": "P1",
+      "rationale": "Adds depth-aware hero stages for devices and screens without requiring a full 3D asset pipeline.",
+      "variants": [
+        {
+          "id": "3d-device-stages-turntable-hero",
+          "title": "Turntable Hero"
+        },
+        {
+          "id": "3d-device-stages-floating-stack",
+          "title": "Floating Stack"
+        },
+        {
+          "id": "3d-device-stages-glass-stage",
+          "title": "Glass Stage"
+        },
+        {
+          "id": "3d-device-stages-wireframe-device",
+          "title": "Wireframe Device"
+        },
+        {
+          "id": "3d-device-stages-light-sweep",
+          "title": "Light Sweep"
+        },
+        {
+          "id": "3d-device-stages-shadow-box",
+          "title": "Shadow Box"
+        },
+        {
+          "id": "3d-device-stages-shelf-display",
+          "title": "Shelf Display"
+        },
+        {
+          "id": "3d-device-stages-macro-detail",
+          "title": "Macro Detail"
+        },
+        {
+          "id": "3d-device-stages-orbiting-screens",
+          "title": "Orbiting Screens"
+        },
+        {
+          "id": "3d-device-stages-portal-device",
+          "title": "Portal Device"
+        }
+      ],
+      "likelyInputs": "deviceRects, screenUrls, cameraAngle, lightColor, material, shadow, background, speed",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check perspective consistency, z-order, shadow softness, and image fallback at extreme angles."
+    },
+    {
+      "id": "object-turntables",
+      "title": "Object Turntables",
+      "category": "motion-3d-physical",
+      "priority": "P1",
+      "rationale": "Provides reusable rotational product beats for packaging, hardware, collectibles, and logos with deterministic camera easing.",
+      "variants": [
+        {
+          "id": "object-turntables-slow-spin",
+          "title": "Slow Spin"
+        },
+        {
+          "id": "object-turntables-snap-turn",
+          "title": "Snap Turn"
+        },
+        {
+          "id": "object-turntables-quarter-turn",
+          "title": "Quarter Turn"
+        },
+        {
+          "id": "object-turntables-top-down-turn",
+          "title": "Top Down Turn"
+        },
+        {
+          "id": "object-turntables-tilt-spin",
+          "title": "Tilt Spin"
+        },
+        {
+          "id": "object-turntables-multi-object-spin",
+          "title": "Multi Object Spin"
+        },
+        {
+          "id": "object-turntables-material-swap",
+          "title": "Material Swap"
+        },
+        {
+          "id": "object-turntables-light-rig-turn",
+          "title": "Light Rig Turn"
+        },
+        {
+          "id": "object-turntables-shadow-turn",
+          "title": "Shadow Turn"
+        },
+        {
+          "id": "object-turntables-360-reveal",
+          "title": "360 Reveal"
+        }
+      ],
+      "likelyInputs": "objectLabel, objectShape, colors, camera, rotationTurns, lightDirection, background",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check rotation continuity, silhouette readability, lighting direction, and seam-free loops."
+    },
+    {
+      "id": "product-exploded",
+      "title": "Product Exploded",
+      "category": "motion-3d-physical",
+      "priority": "P1",
+      "rationale": "Exploded-view choreography explains product internals and feature relationships more clearly than flat product cards.",
+      "variants": [
+        {
+          "id": "product-exploded-layer-separate",
+          "title": "Layer Separate"
+        },
+        {
+          "id": "product-exploded-component-callout",
+          "title": "Component Callout"
+        },
+        {
+          "id": "product-exploded-assembly-reverse",
+          "title": "Assembly Reverse"
+        },
+        {
+          "id": "product-exploded-cutaway-reveal",
+          "title": "Cutaway Reveal"
+        },
+        {
+          "id": "product-exploded-magnetic-snap",
+          "title": "Magnetic Snap"
+        },
+        {
+          "id": "product-exploded-parts-carousel",
+          "title": "Parts Carousel"
+        },
+        {
+          "id": "product-exploded-material-layers",
+          "title": "Material Layers"
+        },
+        {
+          "id": "product-exploded-dimension-explode",
+          "title": "Dimension Explode"
+        },
+        {
+          "id": "product-exploded-inside-out",
+          "title": "Inside Out"
+        },
+        {
+          "id": "product-exploded-assembly-to-hero",
+          "title": "Assembly To Hero"
+        }
+      ],
+      "likelyInputs": "parts, labels, spacing, colors, focusPart, camera, assemblyOrder",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check connector relationships, labels, collisions, ordering, and return-to-assembled state."
+    },
+    {
+      "id": "isometric-scenes",
+      "title": "Isometric Scenes",
+      "category": "motion-3d-physical",
+      "priority": "P1",
+      "rationale": "Supplies a flexible isometric visual language for cloud systems, workflows, operations, and abstract product architectures.",
+      "variants": [
+        {
+          "id": "isometric-scenes-city-block",
+          "title": "City Block"
+        },
+        {
+          "id": "isometric-scenes-cloud-stack",
+          "title": "Cloud Stack"
+        },
+        {
+          "id": "isometric-scenes-workflow-room",
+          "title": "Workflow Room"
+        },
+        {
+          "id": "isometric-scenes-data-center",
+          "title": "Data Center"
+        },
+        {
+          "id": "isometric-scenes-app-ecosystem",
+          "title": "App Ecosystem"
+        },
+        {
+          "id": "isometric-scenes-factory-line",
+          "title": "Factory Line"
+        },
+        {
+          "id": "isometric-scenes-team-desk",
+          "title": "Team Desk"
+        },
+        {
+          "id": "isometric-scenes-warehouse-flow",
+          "title": "Warehouse Flow"
+        },
+        {
+          "id": "isometric-scenes-isometric-map",
+          "title": "Isometric Map"
+        },
+        {
+          "id": "isometric-scenes-service-network",
+          "title": "Service Network"
+        }
+      ],
+      "likelyInputs": "nodes, edges, labels, palette, highlightNode, cameraOffset, grid",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Review grid alignment, edge routing, label overlap, and verify the procedural isometric system remains a first-principles reimplementation."
+    },
+    {
+      "id": "abstract-geometry",
+      "title": "Abstract Geometry",
+      "category": "motion-3d-physical",
+      "priority": "P2",
+      "rationale": "Expands procedural motion vocabulary with clean geometric objects for title beds, transitions, and brand interstitials.",
+      "variants": [
+        {
+          "id": "abstract-geometry-orbital-rings",
+          "title": "Orbital Rings"
+        },
+        {
+          "id": "abstract-geometry-folding-cube",
+          "title": "Folding Cube"
+        },
+        {
+          "id": "abstract-geometry-parametric-knot",
+          "title": "Parametric Knot"
+        },
+        {
+          "id": "abstract-geometry-crystal-growth",
+          "title": "Crystal Growth"
+        },
+        {
+          "id": "abstract-geometry-tunnel-passage",
+          "title": "Tunnel Passage"
+        },
+        {
+          "id": "abstract-geometry-ribbon-knot",
+          "title": "Ribbon Knot"
+        },
+        {
+          "id": "abstract-geometry-stacked-prisms",
+          "title": "Stacked Prisms"
+        },
+        {
+          "id": "abstract-geometry-magnetic-spheres",
+          "title": "Magnetic Spheres"
+        },
+        {
+          "id": "abstract-geometry-wireframe-bloom",
+          "title": "Wireframe Bloom"
+        },
+        {
+          "id": "abstract-geometry-geometry-morph",
+          "title": "Geometry Morph"
+        }
+      ],
+      "likelyInputs": "shape, seed, palette, camera, density, speed, lighting, text",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check deterministic seeds, silhouette variation, motion smoothness, and title-safe negative space."
+    },
+    {
+      "id": "ad-vertical",
+      "title": "Vertical Ads",
+      "category": "marketing-social",
+      "priority": "P0",
+      "rationale": "Encodes short-form ad pacing\u2014hook, proof, benefit, CTA\u2014in vertical-safe compositions for agents building performance creative.",
+      "variants": [
+        {
+          "id": "ad-vertical-three-second-hook",
+          "title": "Three Second Hook"
+        },
+        {
+          "id": "ad-vertical-problem-solution",
+          "title": "Problem Solution"
+        },
+        {
+          "id": "ad-vertical-feature-proof",
+          "title": "Feature Proof"
+        },
+        {
+          "id": "ad-vertical-testimonial-hook",
+          "title": "Testimonial Hook"
+        },
+        {
+          "id": "ad-vertical-offer-countdown",
+          "title": "Offer Countdown"
+        },
+        {
+          "id": "ad-vertical-ugc-caption",
+          "title": "Ugc Caption"
+        },
+        {
+          "id": "ad-vertical-product-swipe",
+          "title": "Product Swipe"
+        },
+        {
+          "id": "ad-vertical-benefit-stack",
+          "title": "Benefit Stack"
+        },
+        {
+          "id": "ad-vertical-social-proof-wall",
+          "title": "Social Proof Wall"
+        },
+        {
+          "id": "ad-vertical-cta-endcard",
+          "title": "Cta Endcard"
+        }
+      ],
+      "likelyInputs": "hook, productImage, benefits, proof, offer, cta, logo, aspectRatio, captions",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check first-frame clarity, vertical safe zones, caption contrast, CTA duration, and no text overflow."
+    },
+    {
+      "id": "social-reels",
+      "title": "Social Reels",
+      "category": "marketing-social",
+      "priority": "P1",
+      "rationale": "Offers repeatable reel structures with beat markers and rapid visual changes without making each agent design a timeline from scratch.",
+      "variants": [
+        {
+          "id": "social-reels-beat-cut-reel",
+          "title": "Beat Cut Reel"
+        },
+        {
+          "id": "social-reels-photo-beat",
+          "title": "Photo Beat"
+        },
+        {
+          "id": "social-reels-text-beat",
+          "title": "Text Beat"
+        },
+        {
+          "id": "social-reels-broll-stack",
+          "title": "Broll Stack"
+        },
+        {
+          "id": "social-reels-listicle-reel",
+          "title": "Listicle Reel"
+        },
+        {
+          "id": "social-reels-split-screen-reel",
+          "title": "Split Screen Reel"
+        },
+        {
+          "id": "social-reels-reaction-reel",
+          "title": "Reaction Reel"
+        },
+        {
+          "id": "social-reels-fast-facts",
+          "title": "Fast Facts"
+        },
+        {
+          "id": "social-reels-day-in-life",
+          "title": "Day In Life"
+        },
+        {
+          "id": "social-reels-looping-reel",
+          "title": "Looping Reel"
+        }
+      ],
+      "likelyInputs": "clips, beatTimes, captions, handle, coverText, colors, musicHint, transitions",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check beat synchronization, caption persistence, loop seam, and pacing under short durations."
+    },
+    {
+      "id": "stories-interactive",
+      "title": "Interactive Stories",
+      "category": "marketing-social",
+      "priority": "P1",
+      "rationale": "Models story-native polls, taps, sliders, and reply prompts as visual states that can be composed into campaigns.",
+      "variants": [
+        {
+          "id": "stories-interactive-poll-card",
+          "title": "Poll Card"
+        },
+        {
+          "id": "stories-interactive-emoji-slider",
+          "title": "Emoji Slider"
+        },
+        {
+          "id": "stories-interactive-question-box",
+          "title": "Question Box"
+        },
+        {
+          "id": "stories-interactive-tap-to-reveal",
+          "title": "Tap To Reveal"
+        },
+        {
+          "id": "stories-interactive-quiz-answer",
+          "title": "Quiz Answer"
+        },
+        {
+          "id": "stories-interactive-countdown-sticker",
+          "title": "Countdown Sticker"
+        },
+        {
+          "id": "stories-interactive-link-sticker",
+          "title": "Link Sticker"
+        },
+        {
+          "id": "stories-interactive-reply-bubble",
+          "title": "Reply Bubble"
+        },
+        {
+          "id": "stories-interactive-swipe-up",
+          "title": "Swipe Up"
+        },
+        {
+          "id": "stories-interactive-story-progress",
+          "title": "Story Progress"
+        }
+      ],
+      "likelyInputs": "prompt, options, answer, sticker, progress, background, handle, cta",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check interaction affordance readability, vertical margins, sticker collision, and answer reveal timing."
+    },
+    {
+      "id": "creator-ugc",
+      "title": "Creator UGC",
+      "category": "marketing-social",
+      "priority": "P1",
+      "rationale": "Provides a controlled UGC frame system\u2014captions, jump cuts, product inserts, and authenticity cues\u2014without requiring real footage defaults.",
+      "variants": [
+        {
+          "id": "creator-ugc-talking-head-frame",
+          "title": "Talking Head Frame"
+        },
+        {
+          "id": "creator-ugc-caption-burst",
+          "title": "Caption Burst"
+        },
+        {
+          "id": "creator-ugc-jump-cut-stack",
+          "title": "Jump Cut Stack"
+        },
+        {
+          "id": "creator-ugc-product-in-hand",
+          "title": "Product In Hand"
+        },
+        {
+          "id": "creator-ugc-duet-layout",
+          "title": "Duet Layout"
+        },
+        {
+          "id": "creator-ugc-green-screen-card",
+          "title": "Green Screen Card"
+        },
+        {
+          "id": "creator-ugc-comment-reply",
+          "title": "Comment Reply"
+        },
+        {
+          "id": "creator-ugc-voiceover-broll",
+          "title": "Voiceover Broll"
+        },
+        {
+          "id": "creator-ugc-creator-testimonial",
+          "title": "Creator Testimonial"
+        },
+        {
+          "id": "creator-ugc-raw-to-polished",
+          "title": "Raw To Polished"
+        }
+      ],
+      "likelyInputs": "clipUrls, creatorName, captions, comments, productImage, frameStyle, cuts",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check caption timing, face-safe crop placeholders, comment legibility, and non-network defaults."
+    },
+    {
+      "id": "testimonial-cuts",
+      "title": "Testimonial Cuts",
+      "category": "marketing-social",
+      "priority": "P1",
+      "rationale": "Turns a quote, speaker, proof point, and CTA into a polished testimonial sequence distinct from static quotes-testimonials.",
+      "variants": [
+        {
+          "id": "testimonial-cuts-quote-to-face",
+          "title": "Quote To Face"
+        },
+        {
+          "id": "testimonial-cuts-proof-metric",
+          "title": "Proof Metric"
+        },
+        {
+          "id": "testimonial-cuts-customer-story",
+          "title": "Customer Story"
+        },
+        {
+          "id": "testimonial-cuts-logo-wall",
+          "title": "Logo Wall"
+        },
+        {
+          "id": "testimonial-cuts-rating-reveal",
+          "title": "Rating Reveal"
+        },
+        {
+          "id": "testimonial-cuts-objection-answer",
+          "title": "Objection Answer"
+        },
+        {
+          "id": "testimonial-cuts-three-voices",
+          "title": "Three Voices"
+        },
+        {
+          "id": "testimonial-cuts-case-study-cut",
+          "title": "Case Study Cut"
+        },
+        {
+          "id": "testimonial-cuts-before-after-result",
+          "title": "Before After Result"
+        },
+        {
+          "id": "testimonial-cuts-testimonial-cta",
+          "title": "Testimonial Cta"
+        }
+      ],
+      "likelyInputs": "quotes, speaker, company, metrics, logos, portraitUrls, cta, accentColor",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check quote attribution, metric emphasis, speaker crop, and transitions between claims."
+    },
+    {
+      "id": "launch-campaign",
+      "title": "Launch Campaigns",
+      "category": "marketing-social",
+      "priority": "P1",
+      "rationale": "Coordinates teaser, reveal, benefit, and availability beats into modular campaign outputs.",
+      "variants": [
+        {
+          "id": "launch-campaign-mystery-teaser",
+          "title": "Mystery Teaser"
+        },
+        {
+          "id": "launch-campaign-date-announcement",
+          "title": "Date Announcement"
+        },
+        {
+          "id": "launch-campaign-reveal-door",
+          "title": "Reveal Door"
+        },
+        {
+          "id": "launch-campaign-feature-drop",
+          "title": "Feature Drop"
+        },
+        {
+          "id": "launch-campaign-waitlist-open",
+          "title": "Waitlist Open"
+        },
+        {
+          "id": "launch-campaign-launch-day",
+          "title": "Launch Day"
+        },
+        {
+          "id": "launch-campaign-press-quote",
+          "title": "Press Quote"
+        },
+        {
+          "id": "launch-campaign-availability-map",
+          "title": "Availability Map"
+        },
+        {
+          "id": "launch-campaign-limited-release",
+          "title": "Limited Release"
+        },
+        {
+          "id": "launch-campaign-launch-recap",
+          "title": "Launch Recap"
+        }
+      ],
+      "likelyInputs": "productName, date, features, productImage, logo, cta, channels, accentColor",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check narrative order, date hierarchy, reveal payoff, and platform-safe typography."
+    },
+    {
+      "id": "app-install-ads",
+      "title": "App Install Ads",
+      "category": "marketing-social",
+      "priority": "P1",
+      "rationale": "Specializes in install conversion scenes: problem, app screen, feature proof, store badge, and install CTA.",
+      "variants": [
+        {
+          "id": "app-install-ads-pain-to-app",
+          "title": "Pain To App"
+        },
+        {
+          "id": "app-install-ads-screen-swipe",
+          "title": "Screen Swipe"
+        },
+        {
+          "id": "app-install-ads-feature-stack",
+          "title": "Feature Stack"
+        },
+        {
+          "id": "app-install-ads-rating-proof",
+          "title": "Rating Proof"
+        },
+        {
+          "id": "app-install-ads-store-badges",
+          "title": "Store Badges"
+        },
+        {
+          "id": "app-install-ads-notification-value",
+          "title": "Notification Value"
+        },
+        {
+          "id": "app-install-ads-one-tap-demo",
+          "title": "One Tap Demo"
+        },
+        {
+          "id": "app-install-ads-offline-mode",
+          "title": "Offline Mode"
+        },
+        {
+          "id": "app-install-ads-privacy-proof",
+          "title": "Privacy Proof"
+        },
+        {
+          "id": "app-install-ads-install-cta",
+          "title": "Install Cta"
+        }
+      ],
+      "likelyInputs": "appName, screenUrls, painPoint, features, rating, storeLinks, cta, device",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check device framing, badge sizing, claim readability, and app-store branding placeholders."
+    },
+    {
+      "id": "ecommerce-ads",
+      "title": "Ecommerce Ads",
+      "category": "marketing-social",
+      "priority": "P1",
+      "rationale": "Covers product-focused commerce beats with price, variants, shipping, reviews, and cart action.",
+      "variants": [
+        {
+          "id": "ecommerce-ads-product-spin",
+          "title": "Product Spin"
+        },
+        {
+          "id": "ecommerce-ads-price-drop",
+          "title": "Price Drop"
+        },
+        {
+          "id": "ecommerce-ads-variant-swatch",
+          "title": "Variant Swatch"
+        },
+        {
+          "id": "ecommerce-ads-review-burst",
+          "title": "Review Burst"
+        },
+        {
+          "id": "ecommerce-ads-bundle-offer",
+          "title": "Bundle Offer"
+        },
+        {
+          "id": "ecommerce-ads-shipping-proof",
+          "title": "Shipping Proof"
+        },
+        {
+          "id": "ecommerce-ads-cart-add",
+          "title": "Cart Add"
+        },
+        {
+          "id": "ecommerce-ads-size-guide",
+          "title": "Size Guide"
+        },
+        {
+          "id": "ecommerce-ads-limited-stock",
+          "title": "Limited Stock"
+        },
+        {
+          "id": "ecommerce-ads-shop-now",
+          "title": "Shop Now"
+        }
+      ],
+      "likelyInputs": "productImage, productName, price, compareAt, variants, rating, shipping, cta",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check pricing contrast, currency formatting, product crop, and urgency language."
+    },
+    {
+      "id": "sale-promos",
+      "title": "Sale Promos",
+      "category": "marketing-social",
+      "priority": "P2",
+      "rationale": "Creates reusable sale urgency mechanics while keeping discount, dates, and terms legible and replaceable.",
+      "variants": [
+        {
+          "id": "sale-promos-percent-off",
+          "title": "Percent Off"
+        },
+        {
+          "id": "sale-promos-flash-sale",
+          "title": "Flash Sale"
+        },
+        {
+          "id": "sale-promos-midnight-drop",
+          "title": "Midnight Drop"
+        },
+        {
+          "id": "sale-promos-bundle-save",
+          "title": "Bundle Save"
+        },
+        {
+          "id": "sale-promos-member-price",
+          "title": "Member Price"
+        },
+        {
+          "id": "sale-promos-free-shipping",
+          "title": "Free Shipping"
+        },
+        {
+          "id": "sale-promos-coupon-reveal",
+          "title": "Coupon Reveal"
+        },
+        {
+          "id": "sale-promos-last-chance",
+          "title": "Last Chance"
+        },
+        {
+          "id": "sale-promos-weekend-sale",
+          "title": "Weekend Sale"
+        },
+        {
+          "id": "sale-promos-seasonal-sale",
+          "title": "Seasonal Sale"
+        }
+      ],
+      "likelyInputs": "offer, dates, terms, productImages, code, cta, palette, countdown",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check urgency without flashing, disclaimer legibility, countdown reset, and contrast."
+    },
+    {
+      "id": "event-promo",
+      "title": "Event Promos",
+      "category": "marketing-social",
+      "priority": "P2",
+      "rationale": "Supports conference, webinar, concert, and meetup promotion with agenda, speaker, venue, and RSVP structure.",
+      "variants": [
+        {
+          "id": "event-promo-save-the-date",
+          "title": "Save The Date"
+        },
+        {
+          "id": "event-promo-speaker-reveal",
+          "title": "Speaker Reveal"
+        },
+        {
+          "id": "event-promo-agenda-stack",
+          "title": "Agenda Stack"
+        },
+        {
+          "id": "event-promo-venue-map",
+          "title": "Venue Map"
+        },
+        {
+          "id": "event-promo-webinar-card",
+          "title": "Webinar Card"
+        },
+        {
+          "id": "event-promo-ticket-drop",
+          "title": "Ticket Drop"
+        },
+        {
+          "id": "event-promo-lineup-grid",
+          "title": "Lineup Grid"
+        },
+        {
+          "id": "event-promo-session-highlight",
+          "title": "Session Highlight"
+        },
+        {
+          "id": "event-promo-doors-open",
+          "title": "Doors Open"
+        },
+        {
+          "id": "event-promo-event-recap",
+          "title": "Event Recap"
+        }
+      ],
+      "likelyInputs": "eventName, date, venue, speakers, agenda, ticketUrl, logo, background",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check date/time zones, speaker names, map abstraction, and RSVP CTA prominence."
+    },
+    {
+      "id": "explainer-diagrams",
+      "title": "Explainer Diagrams",
+      "category": "explainers-education",
+      "priority": "P0",
+      "rationale": "Makes complex systems legible with camera-led diagram reveals, labels, and controlled emphasis.",
+      "variants": [
+        {
+          "id": "explainer-diagrams-system-overview",
+          "title": "System Overview"
+        },
+        {
+          "id": "explainer-diagrams-layered-architecture",
+          "title": "Layered Architecture"
+        },
+        {
+          "id": "explainer-diagrams-input-output",
+          "title": "Input Output"
+        },
+        {
+          "id": "explainer-diagrams-zoom-into-node",
+          "title": "Zoom Into Node"
+        },
+        {
+          "id": "explainer-diagrams-cycle-diagram",
+          "title": "Cycle Diagram"
+        },
+        {
+          "id": "explainer-diagrams-before-after-system",
+          "title": "Before After System"
+        },
+        {
+          "id": "explainer-diagrams-callout-network",
+          "title": "Callout Network"
+        },
+        {
+          "id": "explainer-diagrams-component-assembly",
+          "title": "Component Assembly"
+        },
+        {
+          "id": "explainer-diagrams-decision-tree",
+          "title": "Decision Tree"
+        },
+        {
+          "id": "explainer-diagrams-concept-map",
+          "title": "Concept Map"
+        }
+      ],
+      "likelyInputs": "nodes, edges, labels, focusNode, title, palette, cameraPath, notes",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check edge routing, label collisions, reading order, and focal emphasis."
+    },
+    {
+      "id": "process-flows",
+      "title": "Process Flows",
+      "category": "explainers-education",
+      "priority": "P1",
+      "rationale": "Encodes repeatable process storytelling from intake to output, including branching and exception states.",
+      "variants": [
+        {
+          "id": "process-flows-linear-process",
+          "title": "Linear Process"
+        },
+        {
+          "id": "process-flows-branching-process",
+          "title": "Branching Process"
+        },
+        {
+          "id": "process-flows-swimlane-flow",
+          "title": "Swimlane Flow"
+        },
+        {
+          "id": "process-flows-automation-pipeline",
+          "title": "Automation Pipeline"
+        },
+        {
+          "id": "process-flows-approval-loop",
+          "title": "Approval Loop"
+        },
+        {
+          "id": "process-flows-error-retry",
+          "title": "Error Retry"
+        },
+        {
+          "id": "process-flows-handoff-chain",
+          "title": "Handoff Chain"
+        },
+        {
+          "id": "process-flows-service-blueprint",
+          "title": "Service Blueprint"
+        },
+        {
+          "id": "process-flows-checklist-flow",
+          "title": "Checklist Flow"
+        },
+        {
+          "id": "process-flows-process-metrics",
+          "title": "Process Metrics"
+        }
+      ],
+      "likelyInputs": "steps, owners, statuses, durations, branches, highlight, labels, colors",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check branch semantics, status contrast, step order, and long labels."
+    },
+    {
+      "id": "timeline-history",
+      "title": "Timeline History",
+      "category": "explainers-education",
+      "priority": "P1",
+      "rationale": "Provides date-driven historical and product timeline scenes with scalable density and focus windows.",
+      "variants": [
+        {
+          "id": "timeline-history-horizontal-era",
+          "title": "Horizontal Era"
+        },
+        {
+          "id": "timeline-history-vertical-milestones",
+          "title": "Vertical Milestones"
+        },
+        {
+          "id": "timeline-history-zoom-century",
+          "title": "Zoom Century"
+        },
+        {
+          "id": "timeline-history-founder-story",
+          "title": "Founder Story"
+        },
+        {
+          "id": "timeline-history-product-evolution",
+          "title": "Product Evolution"
+        },
+        {
+          "id": "timeline-history-before-during-after",
+          "title": "Before During After"
+        },
+        {
+          "id": "timeline-history-parallel-timelines",
+          "title": "Parallel Timelines"
+        },
+        {
+          "id": "timeline-history-anniversary-count",
+          "title": "Anniversary Count"
+        },
+        {
+          "id": "timeline-history-future-roadmap",
+          "title": "Future Roadmap"
+        },
+        {
+          "id": "timeline-history-event-scrub",
+          "title": "Event Scrub"
+        }
+      ],
+      "likelyInputs": "events, dates, labels, images, focusIndex, eraColors, title, notes",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check chronological order, date readability, density, and focus transition."
+    },
+    {
+      "id": "map-journeys",
+      "title": "Map Journeys",
+      "category": "explainers-education",
+      "priority": "P1",
+      "rationale": "Makes route and journey narratives reusable for travel, logistics, customer stories, and geography explainers.",
+      "variants": [
+        {
+          "id": "map-journeys-route-draw",
+          "title": "Route Draw"
+        },
+        {
+          "id": "map-journeys-multi-stop",
+          "title": "Multi Stop"
+        },
+        {
+          "id": "map-journeys-origin-destination",
+          "title": "Origin Destination"
+        },
+        {
+          "id": "map-journeys-branching-route",
+          "title": "Branching Route"
+        },
+        {
+          "id": "map-journeys-day-by-day",
+          "title": "Day By Day"
+        },
+        {
+          "id": "map-journeys-flight-path",
+          "title": "Flight Path"
+        },
+        {
+          "id": "map-journeys-delivery-route",
+          "title": "Delivery Route"
+        },
+        {
+          "id": "map-journeys-migration-map",
+          "title": "Migration Map"
+        },
+        {
+          "id": "map-journeys-walking-tour",
+          "title": "Walking Tour"
+        },
+        {
+          "id": "map-journeys-map-to-photo",
+          "title": "Map To Photo"
+        }
+      ],
+      "likelyInputs": "stops, routePoints, labels, mapStyle, highlightStop, travelTime, imageUrls",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check route continuity, label overlap, geographic abstraction, and start/end clarity."
+    },
+    {
+      "id": "lesson-cards",
+      "title": "Lesson Cards",
+      "category": "explainers-education",
+      "priority": "P1",
+      "rationale": "Provides modular micro-learning cards with concept, example, exercise, and recap beats.",
+      "variants": [
+        {
+          "id": "lesson-cards-definition-card",
+          "title": "Definition Card"
+        },
+        {
+          "id": "lesson-cards-formula-card",
+          "title": "Formula Card"
+        },
+        {
+          "id": "lesson-cards-flashcard-flip",
+          "title": "Flashcard Flip"
+        },
+        {
+          "id": "lesson-cards-worked-example",
+          "title": "Worked Example"
+        },
+        {
+          "id": "lesson-cards-three-step-lesson",
+          "title": "Three Step Lesson"
+        },
+        {
+          "id": "lesson-cards-mistake-correction",
+          "title": "Mistake Correction"
+        },
+        {
+          "id": "lesson-cards-quiz-card",
+          "title": "Quiz Card"
+        },
+        {
+          "id": "lesson-cards-memory-palace",
+          "title": "Memory Palace"
+        },
+        {
+          "id": "lesson-cards-recap-grid",
+          "title": "Recap Grid"
+        },
+        {
+          "id": "lesson-cards-lesson-to-action",
+          "title": "Lesson To Action"
+        }
+      ],
+      "likelyInputs": "concept, examples, answers, cards, lessonTitle, progress, accentColor",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check hierarchy, card transitions, answer reveal, and accessibility of small text."
+    },
+    {
+      "id": "science-visuals",
+      "title": "Science Visuals",
+      "category": "explainers-education",
+      "priority": "P1",
+      "rationale": "Adds procedural science metaphors for cells, particles, waves, systems, and experiments without external footage.",
+      "variants": [
+        {
+          "id": "science-visuals-cell-zoom",
+          "title": "Cell Zoom"
+        },
+        {
+          "id": "science-visuals-particle-collision",
+          "title": "Particle Collision"
+        },
+        {
+          "id": "science-visuals-wave-interference",
+          "title": "Wave Interference"
+        },
+        {
+          "id": "science-visuals-orbit-model",
+          "title": "Orbit Model"
+        },
+        {
+          "id": "science-visuals-ecosystem-web",
+          "title": "Ecosystem Web"
+        },
+        {
+          "id": "science-visuals-lab-protocol",
+          "title": "Lab Protocol"
+        },
+        {
+          "id": "science-visuals-molecule-build",
+          "title": "Molecule Build"
+        },
+        {
+          "id": "science-visuals-energy-transfer",
+          "title": "Energy Transfer"
+        },
+        {
+          "id": "science-visuals-rock-cycle",
+          "title": "Rock Cycle"
+        },
+        {
+          "id": "science-visuals-weather-cycle",
+          "title": "Weather Cycle"
+        }
+      ],
+      "likelyInputs": "labels, nodes, values, colors, focus, captions, diagramType, speed",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Review factual-neutral abstraction, label placement, deterministic motion, and first-principles provenance."
+    },
+    {
+      "id": "math-visuals",
+      "title": "Math Visuals",
+      "category": "explainers-education",
+      "priority": "P1",
+      "rationale": "Turns equations and geometric relationships into animated constructions suitable for teaching and explainers.",
+      "variants": [
+        {
+          "id": "math-visuals-function-plot",
+          "title": "Function Plot"
+        },
+        {
+          "id": "math-visuals-geometry-proof",
+          "title": "Geometry Proof"
+        },
+        {
+          "id": "math-visuals-fraction-build",
+          "title": "Fraction Build"
+        },
+        {
+          "id": "math-visuals-vector-field",
+          "title": "Vector Field"
+        },
+        {
+          "id": "math-visuals-area-under-curve",
+          "title": "Area Under Curve"
+        },
+        {
+          "id": "math-visuals-probability-bars",
+          "title": "Probability Bars"
+        },
+        {
+          "id": "math-visuals-matrix-transform",
+          "title": "Matrix Transform"
+        },
+        {
+          "id": "math-visuals-number-line",
+          "title": "Number Line"
+        },
+        {
+          "id": "math-visuals-sequence-growth",
+          "title": "Sequence Growth"
+        },
+        {
+          "id": "math-visuals-equation-solve",
+          "title": "Equation Solve"
+        }
+      ],
+      "likelyInputs": "equation, points, values, labels, colors, annotations, range, stepDurations",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check numeric consistency, axes/units, equation legibility, and interpolation edge cases."
+    },
+    {
+      "id": "finance-explainers",
+      "title": "Finance Explainers",
+      "category": "explainers-education",
+      "priority": "P1",
+      "rationale": "Provides neutral, configurable explanations of budgeting, investing, cash flow, and compounding.",
+      "variants": [
+        {
+          "id": "finance-explainers-budget-flow",
+          "title": "Budget Flow"
+        },
+        {
+          "id": "finance-explainers-compound-growth",
+          "title": "Compound Growth"
+        },
+        {
+          "id": "finance-explainers-cash-flow",
+          "title": "Cash Flow"
+        },
+        {
+          "id": "finance-explainers-portfolio-mix",
+          "title": "Portfolio Mix"
+        },
+        {
+          "id": "finance-explainers-savings-goal",
+          "title": "Savings Goal"
+        },
+        {
+          "id": "finance-explainers-debt-paydown",
+          "title": "Debt Paydown"
+        },
+        {
+          "id": "finance-explainers-market-cycle",
+          "title": "Market Cycle"
+        },
+        {
+          "id": "finance-explainers-unit-economics",
+          "title": "Unit Economics"
+        },
+        {
+          "id": "finance-explainers-revenue-funnel",
+          "title": "Revenue Funnel"
+        },
+        {
+          "id": "finance-explainers-risk-return",
+          "title": "Risk Return"
+        }
+      ],
+      "likelyInputs": "series, amounts, labels, currency, dates, assumptions, disclaimer, accentColor",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check arithmetic, currency formatting, disclaimer visibility, and avoid implied advice."
+    },
+    {
+      "id": "legal-explainers",
+      "title": "Legal Explainers",
+      "category": "explainers-education",
+      "priority": "P2",
+      "rationale": "Makes legal process and document concepts easier to communicate while keeping claims and disclaimers explicit.",
+      "variants": [
+        {
+          "id": "legal-explainers-contract-anatomy",
+          "title": "Contract Anatomy"
+        },
+        {
+          "id": "legal-explainers-case-timeline",
+          "title": "Case Timeline"
+        },
+        {
+          "id": "legal-explainers-rights-flow",
+          "title": "Rights Flow"
+        },
+        {
+          "id": "legal-explainers-terms-highlight",
+          "title": "Terms Highlight"
+        },
+        {
+          "id": "legal-explainers-policy-change",
+          "title": "Policy Change"
+        },
+        {
+          "id": "legal-explainers-dispute-process",
+          "title": "Dispute Process"
+        },
+        {
+          "id": "legal-explainers-privacy-consent",
+          "title": "Privacy Consent"
+        },
+        {
+          "id": "legal-explainers-compliance-check",
+          "title": "Compliance Check"
+        },
+        {
+          "id": "legal-explainers-clause-compare",
+          "title": "Clause Compare"
+        },
+        {
+          "id": "legal-explainers-legal-glossary",
+          "title": "Legal Glossary"
+        }
+      ],
+      "likelyInputs": "sections, clauses, dates, labels, jurisdictions, disclaimer, highlights, logo",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check disclaimer prominence, clause text fit, neutral wording, and no fabricated authority."
+    },
+    {
+      "id": "onboarding-tutorials",
+      "title": "Onboarding Tutorials",
+      "category": "explainers-education",
+      "priority": "P1",
+      "rationale": "Provides step-by-step product teaching sequences with explicit action, result, and next-step states.",
+      "variants": [
+        {
+          "id": "onboarding-tutorials-first-run",
+          "title": "First Run"
+        },
+        {
+          "id": "onboarding-tutorials-setup-wizard",
+          "title": "Setup Wizard"
+        },
+        {
+          "id": "onboarding-tutorials-three-actions",
+          "title": "Three Actions"
+        },
+        {
+          "id": "onboarding-tutorials-task-complete",
+          "title": "Task Complete"
+        },
+        {
+          "id": "onboarding-tutorials-guided-tour",
+          "title": "Guided Tour"
+        },
+        {
+          "id": "onboarding-tutorials-shortcut-teach",
+          "title": "Shortcut Teach"
+        },
+        {
+          "id": "onboarding-tutorials-role-based-start",
+          "title": "Role Based Start"
+        },
+        {
+          "id": "onboarding-tutorials-empty-to-populated",
+          "title": "Empty To Populated"
+        },
+        {
+          "id": "onboarding-tutorials-recovery-step",
+          "title": "Recovery Step"
+        },
+        {
+          "id": "onboarding-tutorials-completion-celebration",
+          "title": "Completion Celebration"
+        }
+      ],
+      "likelyInputs": "steps, screenshots, actionLabels, results, progress, userRole, accentColor",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check action/result causality, progress, repeatable timing, and skipped-step behavior."
+    },
+    {
+      "id": "dashboards",
+      "title": "Dashboard Stories",
+      "category": "data-infographic",
+      "priority": "P0",
+      "rationale": "Builds multi-panel dashboard narratives with coordinated entrance, focus, and drill-down behavior missing from the single-chart data-viz family.",
+      "variants": [
+        {
+          "id": "dashboards-kpi-wall",
+          "title": "Kpi Wall"
+        },
+        {
+          "id": "dashboards-dashboard-drilldown",
+          "title": "Dashboard Drilldown"
+        },
+        {
+          "id": "dashboards-executive-summary",
+          "title": "Executive Summary"
+        },
+        {
+          "id": "dashboards-operations-monitor",
+          "title": "Operations Monitor"
+        },
+        {
+          "id": "dashboards-product-analytics",
+          "title": "Product Analytics"
+        },
+        {
+          "id": "dashboards-marketing-dashboard",
+          "title": "Marketing Dashboard"
+        },
+        {
+          "id": "dashboards-finance-dashboard",
+          "title": "Finance Dashboard"
+        },
+        {
+          "id": "dashboards-health-dashboard",
+          "title": "Health Dashboard"
+        },
+        {
+          "id": "dashboards-real-time-grid",
+          "title": "Real Time Grid"
+        },
+        {
+          "id": "dashboards-dashboard-alert",
+          "title": "Dashboard Alert"
+        }
+      ],
+      "likelyInputs": "panels, metrics, series, labels, status, focusPanel, palette, units",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check panel coordination, number formatting, focus hierarchy, and dense-layout legibility."
+    },
+    {
+      "id": "chart-animations",
+      "title": "Chart Animations",
+      "category": "data-infographic",
+      "priority": "P1",
+      "rationale": "Extends chart grammar beyond current variants with reusable race, slope, waterfall, funnel, and uncertainty patterns.",
+      "variants": [
+        {
+          "id": "chart-animations-slopegraph",
+          "title": "Slopegraph"
+        },
+        {
+          "id": "chart-animations-waterfall",
+          "title": "Waterfall"
+        },
+        {
+          "id": "chart-animations-funnel",
+          "title": "Funnel"
+        },
+        {
+          "id": "chart-animations-bullet-chart",
+          "title": "Bullet Chart"
+        },
+        {
+          "id": "chart-animations-box-plot",
+          "title": "Box Plot"
+        },
+        {
+          "id": "chart-animations-histogram",
+          "title": "Histogram"
+        },
+        {
+          "id": "chart-animations-bump-chart",
+          "title": "Bump Chart"
+        },
+        {
+          "id": "chart-animations-streamgraph",
+          "title": "Streamgraph"
+        },
+        {
+          "id": "chart-animations-confidence-band",
+          "title": "Confidence Band"
+        },
+        {
+          "id": "chart-animations-small-multiples",
+          "title": "Small Multiples"
+        }
+      ],
+      "likelyInputs": "series, labels, values, units, annotations, colors, sort, baseline",
+      "complexity": "high",
+      "provenanceStatus": "official-inspired",
+      "reviewFocus": "Check scale domains, zero baselines, legends, and data-shape validation."
+    },
+    {
+      "id": "infographics",
+      "title": "Infographic Systems",
+      "category": "data-infographic",
+      "priority": "P1",
+      "rationale": "Creates coherent infographic compositions where multiple fact modules share a visual grid and narrative sequence.",
+      "variants": [
+        {
+          "id": "infographics-fact-stack",
+          "title": "Fact Stack"
+        },
+        {
+          "id": "infographics-icon-stat-grid",
+          "title": "Icon Stat Grid"
+        },
+        {
+          "id": "infographics-comparison-infographic",
+          "title": "Comparison Infographic"
+        },
+        {
+          "id": "infographics-ranked-infographic",
+          "title": "Ranked Infographic"
+        },
+        {
+          "id": "infographics-process-infographic",
+          "title": "Process Infographic"
+        },
+        {
+          "id": "infographics-annual-report",
+          "title": "Annual Report"
+        },
+        {
+          "id": "infographics-one-page-brief",
+          "title": "One Page Brief"
+        },
+        {
+          "id": "infographics-fact-vs-fiction",
+          "title": "Fact Vs Fiction"
+        },
+        {
+          "id": "infographics-metric-spotlight",
+          "title": "Metric Spotlight"
+        },
+        {
+          "id": "infographics-infographic-recap",
+          "title": "Infographic Recap"
+        }
+      ],
+      "likelyInputs": "facts, icons, labels, values, sources, title, palette, footnote",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check source/footnote readability, grid alignment, and fact-to-visual mapping."
+    },
+    {
+      "id": "maps-data",
+      "title": "Data Maps",
+      "category": "data-infographic",
+      "priority": "P1",
+      "rationale": "Adds choropleth-like and point-density abstractions for geographic data without external map tiles.",
+      "variants": [
+        {
+          "id": "maps-data-choropleth-grid",
+          "title": "Choropleth Grid"
+        },
+        {
+          "id": "maps-data-bubble-map",
+          "title": "Bubble Map"
+        },
+        {
+          "id": "maps-data-heat-route",
+          "title": "Heat Route"
+        },
+        {
+          "id": "maps-data-regional-bars",
+          "title": "Regional Bars"
+        },
+        {
+          "id": "maps-data-migration-arcs",
+          "title": "Migration Arcs"
+        },
+        {
+          "id": "maps-data-coverage-map",
+          "title": "Coverage Map"
+        },
+        {
+          "id": "maps-data-density-cells",
+          "title": "Density Cells"
+        },
+        {
+          "id": "maps-data-map-legend",
+          "title": "Map Legend"
+        },
+        {
+          "id": "maps-data-geo-ranking",
+          "title": "Geo Ranking"
+        },
+        {
+          "id": "maps-data-map-callout",
+          "title": "Map Callout"
+        }
+      ],
+      "likelyInputs": "regions, values, labels, legend, colorScale, focusRegion, notes, mapShape",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check legend semantics, colorblind contrast, outlier handling, and stable region placement."
+    },
+    {
+      "id": "network-graphs",
+      "title": "Network Graphs",
+      "category": "data-infographic",
+      "priority": "P2",
+      "rationale": "Visualizes relationships, dependencies, and influence with deterministic node layouts and focus traversal.",
+      "variants": [
+        {
+          "id": "network-graphs-force-network",
+          "title": "Force Network"
+        },
+        {
+          "id": "network-graphs-dependency-tree",
+          "title": "Dependency Tree"
+        },
+        {
+          "id": "network-graphs-hub-spoke",
+          "title": "Hub Spoke"
+        },
+        {
+          "id": "network-graphs-community-clusters",
+          "title": "Community Clusters"
+        },
+        {
+          "id": "network-graphs-flow-network",
+          "title": "Flow Network"
+        },
+        {
+          "id": "network-graphs-org-chart",
+          "title": "Org Chart"
+        },
+        {
+          "id": "network-graphs-citation-web",
+          "title": "Citation Web"
+        },
+        {
+          "id": "network-graphs-service-mesh",
+          "title": "Service Mesh"
+        },
+        {
+          "id": "network-graphs-relationship-reveal",
+          "title": "Relationship Reveal"
+        },
+        {
+          "id": "network-graphs-network-alert",
+          "title": "Network Alert"
+        }
+      ],
+      "likelyInputs": "nodes, edges, groups, labels, focusNode, layoutSeed, colors, captions",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check overlap avoidance, edge readability, stable layout, and focus transitions."
+    },
+    {
+      "id": "tables-rankings",
+      "title": "Tables Rankings",
+      "category": "data-infographic",
+      "priority": "P1",
+      "rationale": "Makes tabular data dynamic and readable through row reveals, ranking changes, highlights, and comparison.",
+      "variants": [
+        {
+          "id": "tables-rankings-rank-reveal",
+          "title": "Rank Reveal"
+        },
+        {
+          "id": "tables-rankings-table-sort",
+          "title": "Table Sort"
+        },
+        {
+          "id": "tables-rankings-row-highlight",
+          "title": "Row Highlight"
+        },
+        {
+          "id": "tables-rankings-leaderboard",
+          "title": "Leaderboard"
+        },
+        {
+          "id": "tables-rankings-price-table",
+          "title": "Price Table"
+        },
+        {
+          "id": "tables-rankings-feature-matrix",
+          "title": "Feature Matrix"
+        },
+        {
+          "id": "tables-rankings-scorecard",
+          "title": "Scorecard"
+        },
+        {
+          "id": "tables-rankings-delta-table",
+          "title": "Delta Table"
+        },
+        {
+          "id": "tables-rankings-top-bottom-split",
+          "title": "Top Bottom Split"
+        },
+        {
+          "id": "tables-rankings-table-to-chart",
+          "title": "Table To Chart"
+        }
+      ],
+      "likelyInputs": "columns, rows, values, sortKey, highlights, units, title, footer",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check numeric alignment, row clipping, sorting correctness, and keyboard-safe contrast."
+    },
+    {
+      "id": "survey-results",
+      "title": "Survey Results",
+      "category": "data-infographic",
+      "priority": "P2",
+      "rationale": "Packages survey and poll storytelling with question context, distribution, segment comparison, and insight callouts.",
+      "variants": [
+        {
+          "id": "survey-results-question-to-chart",
+          "title": "Question To Chart"
+        },
+        {
+          "id": "survey-results-response-distribution",
+          "title": "Response Distribution"
+        },
+        {
+          "id": "survey-results-segment-compare",
+          "title": "Segment Compare"
+        },
+        {
+          "id": "survey-results-nps-reveal",
+          "title": "Nps Reveal"
+        },
+        {
+          "id": "survey-results-sentiment-split",
+          "title": "Sentiment Split"
+        },
+        {
+          "id": "survey-results-open-text-wall",
+          "title": "Open Text Wall"
+        },
+        {
+          "id": "survey-results-response-rate",
+          "title": "Response Rate"
+        },
+        {
+          "id": "survey-results-trend-by-wave",
+          "title": "Trend By Wave"
+        },
+        {
+          "id": "survey-results-top-insight",
+          "title": "Top Insight"
+        },
+        {
+          "id": "survey-results-survey-recap",
+          "title": "Survey Recap"
+        }
+      ],
+      "likelyInputs": "question, responses, segments, labels, values, sampleSize, methodology, palette",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check denominator/sample-size context, percentage rounding, label fit, and neutral framing."
+    },
+    {
+      "id": "kpi-reports",
+      "title": "KPI Reports",
+      "category": "data-infographic",
+      "priority": "P1",
+      "rationale": "Creates recurring-report scenes with period comparison, target status, variance, and next-action emphasis.",
+      "variants": [
+        {
+          "id": "kpi-reports-monthly-report",
+          "title": "Monthly Report"
+        },
+        {
+          "id": "kpi-reports-quarterly-review",
+          "title": "Quarterly Review"
+        },
+        {
+          "id": "kpi-reports-target-vs-actual",
+          "title": "Target Vs Actual"
+        },
+        {
+          "id": "kpi-reports-variance-bridge",
+          "title": "Variance Bridge"
+        },
+        {
+          "id": "kpi-reports-growth-summary",
+          "title": "Growth Summary"
+        },
+        {
+          "id": "kpi-reports-retention-report",
+          "title": "Retention Report"
+        },
+        {
+          "id": "kpi-reports-conversion-report",
+          "title": "Conversion Report"
+        },
+        {
+          "id": "kpi-reports-budget-report",
+          "title": "Budget Report"
+        },
+        {
+          "id": "kpi-reports-health-score",
+          "title": "Health Score"
+        },
+        {
+          "id": "kpi-reports-report-to-action",
+          "title": "Report To Action"
+        }
+      ],
+      "likelyInputs": "metrics, periods, targets, actuals, deltas, labels, notes, statusColors",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check arithmetic, positive/negative semantics, units, and target threshold behavior."
+    },
+    {
+      "id": "editorial-headlines",
+      "title": "Editorial Headlines",
+      "category": "broadcast-editorial",
+      "priority": "P1",
+      "rationale": "Adds magazine/news editorial pacing with headline stacks, pull quotes, source tags, and section transitions beyond news-broadcast presets.",
+      "variants": [
+        {
+          "id": "editorial-headlines-headline-stack",
+          "title": "Headline Stack"
+        },
+        {
+          "id": "editorial-headlines-section-break",
+          "title": "Section Break"
+        },
+        {
+          "id": "editorial-headlines-pull-quote",
+          "title": "Pull Quote"
+        },
+        {
+          "id": "editorial-headlines-source-card",
+          "title": "Source Card"
+        },
+        {
+          "id": "editorial-headlines-five-stories",
+          "title": "Five Stories"
+        },
+        {
+          "id": "editorial-headlines-editorial-cover",
+          "title": "Editorial Cover"
+        },
+        {
+          "id": "editorial-headlines-breaking-strip",
+          "title": "Breaking Strip"
+        },
+        {
+          "id": "editorial-headlines-opinion-frame",
+          "title": "Opinion Frame"
+        },
+        {
+          "id": "editorial-headlines-fact-check",
+          "title": "Fact Check"
+        },
+        {
+          "id": "editorial-headlines-closing-index",
+          "title": "Closing Index"
+        }
+      ],
+      "likelyInputs": "headline, subhead, source, stories, imageUrls, section, accentColor, timestamp",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check hierarchy, source attribution, headline wrapping, and editorial-safe pacing."
+    },
+    {
+      "id": "documentary-frames",
+      "title": "Documentary Frames",
+      "category": "broadcast-editorial",
+      "priority": "P1",
+      "rationale": "Provides restrained documentary title, lower-third, chapter, and archival-caption grammar for long-form storytelling.",
+      "variants": [
+        {
+          "id": "documentary-frames-chapter-card",
+          "title": "Chapter Card"
+        },
+        {
+          "id": "documentary-frames-archival-caption",
+          "title": "Archival Caption"
+        },
+        {
+          "id": "documentary-frames-location-date",
+          "title": "Location Date"
+        },
+        {
+          "id": "documentary-frames-voiceover-quote",
+          "title": "Voiceover Quote"
+        },
+        {
+          "id": "documentary-frames-map-chapter",
+          "title": "Map Chapter"
+        },
+        {
+          "id": "documentary-frames-photo-caption",
+          "title": "Photo Caption"
+        },
+        {
+          "id": "documentary-frames-document-title",
+          "title": "Document Title"
+        },
+        {
+          "id": "documentary-frames-reconstruction-card",
+          "title": "Reconstruction Card"
+        },
+        {
+          "id": "documentary-frames-end-chapter",
+          "title": "End Chapter"
+        },
+        {
+          "id": "documentary-frames-documentary-open",
+          "title": "Documentary Open"
+        }
+      ],
+      "likelyInputs": "chapter, location, date, quote, source, imageUrl, title, palette",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check quiet timing, caption readability, archival labeling, and contrast over imagery."
+    },
+    {
+      "id": "interview-frames",
+      "title": "Interview Frames",
+      "category": "broadcast-editorial",
+      "priority": "P1",
+      "rationale": "Standardizes interview speaker IDs, question cards, dual frames, and quote emphasis for editorial video.",
+      "variants": [
+        {
+          "id": "interview-frames-speaker-lower-third",
+          "title": "Speaker Lower Third"
+        },
+        {
+          "id": "interview-frames-question-card",
+          "title": "Question Card"
+        },
+        {
+          "id": "interview-frames-dual-interview",
+          "title": "Dual Interview"
+        },
+        {
+          "id": "interview-frames-quote-punch",
+          "title": "Quote Punch"
+        },
+        {
+          "id": "interview-frames-remote-call",
+          "title": "Remote Call"
+        },
+        {
+          "id": "interview-frames-expert-intro",
+          "title": "Expert Intro"
+        },
+        {
+          "id": "interview-frames-topic-divider",
+          "title": "Topic Divider"
+        },
+        {
+          "id": "interview-frames-answer-highlight",
+          "title": "Answer Highlight"
+        },
+        {
+          "id": "interview-frames-speaker-compare",
+          "title": "Speaker Compare"
+        },
+        {
+          "id": "interview-frames-interview-close",
+          "title": "Interview Close"
+        }
+      ],
+      "likelyInputs": "speaker, role, question, quote, portraitUrls, topic, logo, accentColor",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check name/title hierarchy, face-safe crops, remote frame geometry, and quote attribution."
+    },
+    {
+      "id": "quote-cards-premium",
+      "title": "Premium Quote Cards",
+      "category": "broadcast-editorial",
+      "priority": "P2",
+      "rationale": "Creates cinematic, editorial quote treatments that are intentionally distinct from testimonials and generic title cards.",
+      "variants": [
+        {
+          "id": "quote-cards-premium-kinetic-quote",
+          "title": "Kinetic Quote"
+        },
+        {
+          "id": "quote-cards-premium-paper-quote",
+          "title": "Paper Quote"
+        },
+        {
+          "id": "quote-cards-premium-typewriter-quote",
+          "title": "Typewriter Quote"
+        },
+        {
+          "id": "quote-cards-premium-split-quote",
+          "title": "Split Quote"
+        },
+        {
+          "id": "quote-cards-premium-quote-over-photo",
+          "title": "Quote Over Photo"
+        },
+        {
+          "id": "quote-cards-premium-quote-wall",
+          "title": "Quote Wall"
+        },
+        {
+          "id": "quote-cards-premium-source-reveal",
+          "title": "Source Reveal"
+        },
+        {
+          "id": "quote-cards-premium-quote-underline",
+          "title": "Quote Underline"
+        },
+        {
+          "id": "quote-cards-premium-longform-pullquote",
+          "title": "Longform Pullquote"
+        },
+        {
+          "id": "quote-cards-premium-quote-to-logo",
+          "title": "Quote To Logo"
+        }
+      ],
+      "likelyInputs": "quote, author, source, imageUrl, background, accentColor, citation",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check long-copy pagination, attribution, typographic rhythm, and source visibility."
+    },
+    {
+      "id": "election-graphics",
+      "title": "Election Graphics",
+      "category": "broadcast-editorial",
+      "priority": "P2",
+      "rationale": "Adds neutral results and turnout communication primitives with clear provisional/final states and uncertainty labels.",
+      "variants": [
+        {
+          "id": "election-graphics-results-board",
+          "title": "Results Board"
+        },
+        {
+          "id": "election-graphics-district-grid",
+          "title": "District Grid"
+        },
+        {
+          "id": "election-graphics-turnout-meter",
+          "title": "Turnout Meter"
+        },
+        {
+          "id": "election-graphics-candidate-bars",
+          "title": "Candidate Bars"
+        },
+        {
+          "id": "election-graphics-map-callout",
+          "title": "Map Callout"
+        },
+        {
+          "id": "election-graphics-swing-indicator",
+          "title": "Swing Indicator"
+        },
+        {
+          "id": "election-graphics-count-update",
+          "title": "Count Update"
+        },
+        {
+          "id": "election-graphics-provisional-banner",
+          "title": "Provisional Banner"
+        },
+        {
+          "id": "election-graphics-coalition-math",
+          "title": "Coalition Math"
+        },
+        {
+          "id": "election-graphics-results-close",
+          "title": "Results Close"
+        }
+      ],
+      "likelyInputs": "candidates, values, districts, status, timestamp, source, disclaimer, palette",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check neutral styling, totals, provisional labels, source timestamp, and no unsupported inference."
+    },
+    {
+      "id": "traffic-updates",
+      "title": "Traffic Updates",
+      "category": "broadcast-editorial",
+      "priority": "P2",
+      "rationale": "Makes route congestion, incident, closure, and ETA updates composable for local and logistics video.",
+      "variants": [
+        {
+          "id": "traffic-updates-route-status",
+          "title": "Route Status"
+        },
+        {
+          "id": "traffic-updates-incident-card",
+          "title": "Incident Card"
+        },
+        {
+          "id": "traffic-updates-eta-update",
+          "title": "Eta Update"
+        },
+        {
+          "id": "traffic-updates-closure-alert",
+          "title": "Closure Alert"
+        },
+        {
+          "id": "traffic-updates-commute-map",
+          "title": "Commute Map"
+        },
+        {
+          "id": "traffic-updates-speed-bars",
+          "title": "Speed Bars"
+        },
+        {
+          "id": "traffic-updates-before-after-route",
+          "title": "Before After Route"
+        },
+        {
+          "id": "traffic-updates-detour-flow",
+          "title": "Detour Flow"
+        },
+        {
+          "id": "traffic-updates-traffic-recap",
+          "title": "Traffic Recap"
+        },
+        {
+          "id": "traffic-updates-all-clear",
+          "title": "All Clear"
+        }
+      ],
+      "likelyInputs": "routes, incidents, eta, locations, severity, timestamp, mapShape, colors",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check severity colors, map readability, timestamp, and route continuity."
+    },
+    {
+      "id": "live-bugs",
+      "title": "Live Bugs",
+      "category": "broadcast-editorial",
+      "priority": "P2",
+      "rationale": "Supplies persistent channel bugs, live labels, tickers, and alert overlays as reusable broadcast infrastructure.",
+      "variants": [
+        {
+          "id": "live-bugs-network-bug",
+          "title": "Network Bug"
+        },
+        {
+          "id": "live-bugs-live-pill",
+          "title": "Live Pill"
+        },
+        {
+          "id": "live-bugs-location-bug",
+          "title": "Location Bug"
+        },
+        {
+          "id": "live-bugs-breaking-bug",
+          "title": "Breaking Bug"
+        },
+        {
+          "id": "live-bugs-sports-score-bug",
+          "title": "Sports Score Bug"
+        },
+        {
+          "id": "live-bugs-weather-bug",
+          "title": "Weather Bug"
+        },
+        {
+          "id": "live-bugs-ticker-bug",
+          "title": "Ticker Bug"
+        },
+        {
+          "id": "live-bugs-countdown-bug",
+          "title": "Countdown Bug"
+        },
+        {
+          "id": "live-bugs-sponsor-bug",
+          "title": "Sponsor Bug"
+        },
+        {
+          "id": "live-bugs-bug-transition",
+          "title": "Bug Transition"
+        }
+      ],
+      "likelyInputs": "network, liveText, location, score, tickerItems, sponsor, palette, position",
+      "complexity": "low",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check title-safe placement, persistence, contrast, and collision with lower-thirds."
+    },
+    {
+      "id": "music-visualizers",
+      "title": "Music Visualizers",
+      "category": "audio-music",
+      "priority": "P1",
+      "rationale": "Expands current podcast-audio visualizers into music-specific frequency, radial, spectrum, and beat structures.",
+      "variants": [
+        {
+          "id": "music-visualizers-radial-spectrum",
+          "title": "Radial Spectrum"
+        },
+        {
+          "id": "music-visualizers-mirror-bars",
+          "title": "Mirror Bars"
+        },
+        {
+          "id": "music-visualizers-wave-ring",
+          "title": "Wave Ring"
+        },
+        {
+          "id": "music-visualizers-frequency-mountains",
+          "title": "Frequency Mountains"
+        },
+        {
+          "id": "music-visualizers-oscilloscope",
+          "title": "Oscilloscope"
+        },
+        {
+          "id": "music-visualizers-particle-spectrum",
+          "title": "Particle Spectrum"
+        },
+        {
+          "id": "music-visualizers-vinyl-spectrum",
+          "title": "Vinyl Spectrum"
+        },
+        {
+          "id": "music-visualizers-equalizer-wall",
+          "title": "Equalizer Wall"
+        },
+        {
+          "id": "music-visualizers-stereo-field",
+          "title": "Stereo Field"
+        },
+        {
+          "id": "music-visualizers-spectrum-tunnel",
+          "title": "Spectrum Tunnel"
+        }
+      ],
+      "likelyInputs": "audioData, title, artist, palette, sensitivity, seed, beatMarkers, coverUrl",
+      "complexity": "high",
+      "provenanceStatus": "official-inspired",
+      "reviewFocus": "Check deterministic fallback when no audio data, frequency scaling, beat response, and text-safe regions."
+    },
+    {
+      "id": "lyric-videos",
+      "title": "Lyric Videos",
+      "category": "audio-music",
+      "priority": "P1",
+      "rationale": "Encodes lyric timing, emphasis, line wraps, and chorus/refrain states for reusable music storytelling.",
+      "variants": [
+        {
+          "id": "lyric-videos-center-lyrics",
+          "title": "Center Lyrics"
+        },
+        {
+          "id": "lyric-videos-karaoke-fill",
+          "title": "Karaoke Fill"
+        },
+        {
+          "id": "lyric-videos-word-pop",
+          "title": "Word Pop"
+        },
+        {
+          "id": "lyric-videos-line-stack",
+          "title": "Line Stack"
+        },
+        {
+          "id": "lyric-videos-chorus-burst",
+          "title": "Chorus Burst"
+        },
+        {
+          "id": "lyric-videos-vertical-lyrics",
+          "title": "Vertical Lyrics"
+        },
+        {
+          "id": "lyric-videos-lyric-over-photo",
+          "title": "Lyric Over Photo"
+        },
+        {
+          "id": "lyric-videos-translation-pair",
+          "title": "Translation Pair"
+        },
+        {
+          "id": "lyric-videos-handwritten-lyrics",
+          "title": "Handwritten Lyrics"
+        },
+        {
+          "id": "lyric-videos-final-line",
+          "title": "Final Line"
+        }
+      ],
+      "likelyInputs": "lyrics, wordTimings, artist, background, accentColor, coverUrl, language",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check timing alignment, long-line wrapping, contrast, and language fallback."
+    },
+    {
+      "id": "waveform-stories",
+      "title": "Waveform Stories",
+      "category": "audio-music",
+      "priority": "P1",
+      "rationale": "Turns spoken audio or music into narrative waveform cards with chapter, quote, and progress beats.",
+      "variants": [
+        {
+          "id": "waveform-stories-waveform-card",
+          "title": "Waveform Card"
+        },
+        {
+          "id": "waveform-stories-voice-quote",
+          "title": "Voice Quote"
+        },
+        {
+          "id": "waveform-stories-chapter-wave",
+          "title": "Chapter Wave"
+        },
+        {
+          "id": "waveform-stories-amplitude-zoom",
+          "title": "Amplitude Zoom"
+        },
+        {
+          "id": "waveform-stories-waveform-to-title",
+          "title": "Waveform To Title"
+        },
+        {
+          "id": "waveform-stories-speaker-wave",
+          "title": "Speaker Wave"
+        },
+        {
+          "id": "waveform-stories-waveform-scrub",
+          "title": "Waveform Scrub"
+        },
+        {
+          "id": "waveform-stories-multi-track",
+          "title": "Multi Track"
+        },
+        {
+          "id": "waveform-stories-soundwave-poster",
+          "title": "Soundwave Poster"
+        },
+        {
+          "id": "waveform-stories-waveform-close",
+          "title": "Waveform Close"
+        }
+      ],
+      "likelyInputs": "waveform, duration, chapters, quote, speaker, title, accentColor, audioUrl",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check no-audio fallback, waveform scale, chapter alignment, and progress semantics."
+    },
+    {
+      "id": "album-reveals",
+      "title": "Album Reveals",
+      "category": "audio-music",
+      "priority": "P2",
+      "rationale": "Provides cover-art, tracklist, vinyl, and release-date reveal sequences for artists and labels.",
+      "variants": [
+        {
+          "id": "album-reveals-cover-reveal",
+          "title": "Cover Reveal"
+        },
+        {
+          "id": "album-reveals-tracklist-scroll",
+          "title": "Tracklist Scroll"
+        },
+        {
+          "id": "album-reveals-vinyl-drop",
+          "title": "Vinyl Drop"
+        },
+        {
+          "id": "album-reveals-release-date",
+          "title": "Release Date"
+        },
+        {
+          "id": "album-reveals-side-a-side-b",
+          "title": "Side A Side B"
+        },
+        {
+          "id": "album-reveals-artist-title",
+          "title": "Artist Title"
+        },
+        {
+          "id": "album-reveals-limited-edition",
+          "title": "Limited Edition"
+        },
+        {
+          "id": "album-reveals-back-cover",
+          "title": "Back Cover"
+        },
+        {
+          "id": "album-reveals-single-launch",
+          "title": "Single Launch"
+        },
+        {
+          "id": "album-reveals-album-loop",
+          "title": "Album Loop"
+        }
+      ],
+      "likelyInputs": "coverUrl, album, artist, tracks, releaseDate, label, palette, texture",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check cover crop, tracklist readability, release hierarchy, and respectful placeholder assets."
+    },
+    {
+      "id": "dj-set-visuals",
+      "title": "DJ Set Visuals",
+      "category": "audio-music",
+      "priority": "P2",
+      "rationale": "Creates club/set interstitials with BPM labels, decks, transitions, and abstract energy beds.",
+      "variants": [
+        {
+          "id": "dj-set-visuals-deck-intro",
+          "title": "Deck Intro"
+        },
+        {
+          "id": "dj-set-visuals-bpm-pulse",
+          "title": "Bpm Pulse"
+        },
+        {
+          "id": "dj-set-visuals-track-change",
+          "title": "Track Change"
+        },
+        {
+          "id": "dj-set-visuals-drop-impact",
+          "title": "Drop Impact"
+        },
+        {
+          "id": "dj-set-visuals-mix-progress",
+          "title": "Mix Progress"
+        },
+        {
+          "id": "dj-set-visuals-laser-grid",
+          "title": "Laser Grid"
+        },
+        {
+          "id": "dj-set-visuals-crowd-card",
+          "title": "Crowd Card"
+        },
+        {
+          "id": "dj-set-visuals-setlist-scroll",
+          "title": "Setlist Scroll"
+        },
+        {
+          "id": "dj-set-visuals-artist-id",
+          "title": "Artist Id"
+        },
+        {
+          "id": "dj-set-visuals-set-close",
+          "title": "Set Close"
+        }
+      ],
+      "likelyInputs": "artist, track, bpm, setlist, beatMarkers, palette, logo, intensity",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check beat cadence, flashing limits, text readability, and reduced-motion treatment."
+    },
+    {
+      "id": "beat-synced-type",
+      "title": "Beat Synced Type",
+      "category": "audio-music",
+      "priority": "P1",
+      "rationale": "Makes typography react to beat markers in several controlled styles without requiring an agent to hand-author easing.",
+      "variants": [
+        {
+          "id": "beat-synced-type-word-hit",
+          "title": "Word Hit"
+        },
+        {
+          "id": "beat-synced-type-syllable-pulse",
+          "title": "Syllable Pulse"
+        },
+        {
+          "id": "beat-synced-type-type-scale",
+          "title": "Type Scale"
+        },
+        {
+          "id": "beat-synced-type-letter-wave",
+          "title": "Letter Wave"
+        },
+        {
+          "id": "beat-synced-type-beat-underline",
+          "title": "Beat Underline"
+        },
+        {
+          "id": "beat-synced-type-stutter-type",
+          "title": "Stutter Type"
+        },
+        {
+          "id": "beat-synced-type-chorus-stack",
+          "title": "Chorus Stack"
+        },
+        {
+          "id": "beat-synced-type-percussion-grid",
+          "title": "Percussion Grid"
+        },
+        {
+          "id": "beat-synced-type-bass-drop",
+          "title": "Bass Drop"
+        },
+        {
+          "id": "beat-synced-type-outro-type",
+          "title": "Outro Type"
+        }
+      ],
+      "likelyInputs": "text, beatMarkers, words, palette, fontFamily, intensity, alignment",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check beat fallback, readability during pulses, spacing, and deterministic marker handling."
+    },
+    {
+      "id": "podcast-clips",
+      "title": "Podcast Clips",
+      "category": "audio-music",
+      "priority": "P1",
+      "rationale": "Specializes the existing podcast family for shareable vertical clips with speaker, quote, waveform, and caption rhythm.",
+      "variants": [
+        {
+          "id": "podcast-clips-host-guest",
+          "title": "Host Guest"
+        },
+        {
+          "id": "podcast-clips-quote-highlight",
+          "title": "Quote Highlight"
+        },
+        {
+          "id": "podcast-clips-chapter-tease",
+          "title": "Chapter Tease"
+        },
+        {
+          "id": "podcast-clips-vertical-caption",
+          "title": "Vertical Caption"
+        },
+        {
+          "id": "podcast-clips-question-answer",
+          "title": "Question Answer"
+        },
+        {
+          "id": "podcast-clips-three-second-hook",
+          "title": "Three Second Hook"
+        },
+        {
+          "id": "podcast-clips-clip-progress",
+          "title": "Clip Progress"
+        },
+        {
+          "id": "podcast-clips-sponsor-read",
+          "title": "Sponsor Read"
+        },
+        {
+          "id": "podcast-clips-guest-card",
+          "title": "Guest Card"
+        },
+        {
+          "id": "podcast-clips-listen-cta",
+          "title": "Listen Cta"
+        }
+      ],
+      "likelyInputs": "transcript, wordTimings, speakers, waveform, showName, episode, cta, portraitUrls",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check captions, speaker identity, vertical safe area, and audio-absent visual fallback."
+    },
+    {
+      "id": "cinematic-credits",
+      "title": "Cinematic Credits",
+      "category": "cinematic-photo",
+      "priority": "P1",
+      "rationale": "Provides professional title and credit systems with pacing, hierarchy, and long-copy handling beyond title-cards.",
+      "variants": [
+        {
+          "id": "cinematic-credits-opening-credits",
+          "title": "Opening Credits"
+        },
+        {
+          "id": "cinematic-credits-end-credits",
+          "title": "End Credits"
+        },
+        {
+          "id": "cinematic-credits-chapter-credits",
+          "title": "Chapter Credits"
+        },
+        {
+          "id": "cinematic-credits-cast-grid",
+          "title": "Cast Grid"
+        },
+        {
+          "id": "cinematic-credits-crew-scroll",
+          "title": "Crew Scroll"
+        },
+        {
+          "id": "cinematic-credits-festival-card",
+          "title": "Festival Card"
+        },
+        {
+          "id": "cinematic-credits-production-card",
+          "title": "Production Card"
+        },
+        {
+          "id": "cinematic-credits-location-card",
+          "title": "Location Card"
+        },
+        {
+          "id": "cinematic-credits-dedication-card",
+          "title": "Dedication Card"
+        },
+        {
+          "id": "cinematic-credits-credit-fade",
+          "title": "Credit Fade"
+        }
+      ],
+      "likelyInputs": "title, names, roles, production, dates, logo, background, scrollSpeed",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check long lists, reading speed, safe margins, and contrast over motion."
+    },
+    {
+      "id": "film-trailers",
+      "title": "Film Trailers",
+      "category": "cinematic-photo",
+      "priority": "P1",
+      "rationale": "Encodes teaser escalation, title beats, review cards, release date, and final lockup for trailer-like edits.",
+      "variants": [
+        {
+          "id": "film-trailers-teaser-escalation",
+          "title": "Teaser Escalation"
+        },
+        {
+          "id": "film-trailers-three-act-trailer",
+          "title": "Three Act Trailer"
+        },
+        {
+          "id": "film-trailers-review-burst",
+          "title": "Review Burst"
+        },
+        {
+          "id": "film-trailers-character-intro",
+          "title": "Character Intro"
+        },
+        {
+          "id": "film-trailers-mystery-cut",
+          "title": "Mystery Cut"
+        },
+        {
+          "id": "film-trailers-release-date",
+          "title": "Release Date"
+        },
+        {
+          "id": "film-trailers-title-impact",
+          "title": "Title Impact"
+        },
+        {
+          "id": "film-trailers-ensemble-grid",
+          "title": "Ensemble Grid"
+        },
+        {
+          "id": "film-trailers-final-lockup",
+          "title": "Final Lockup"
+        },
+        {
+          "id": "film-trailers-trailer-loop",
+          "title": "Trailer Loop"
+        }
+      ],
+      "likelyInputs": "shots, title, logline, reviews, releaseDate, credits, imageUrls, accentColor",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check escalation, title payoff, copy timing, and placeholder-shot framing."
+    },
+    {
+      "id": "photo-montage",
+      "title": "Photo Montage",
+      "category": "cinematic-photo",
+      "priority": "P1",
+      "rationale": "Expands photo-stories with editorial montage structures: grids, wipes, contact sheets, and memory pacing.",
+      "variants": [
+        {
+          "id": "photo-montage-contact-sheet",
+          "title": "Contact Sheet"
+        },
+        {
+          "id": "photo-montage-photo-wipe",
+          "title": "Photo Wipe"
+        },
+        {
+          "id": "photo-montage-grid-montage",
+          "title": "Grid Montage"
+        },
+        {
+          "id": "photo-montage-memory-flash",
+          "title": "Memory Flash"
+        },
+        {
+          "id": "photo-montage-photo-ribbon",
+          "title": "Photo Ribbon"
+        },
+        {
+          "id": "photo-montage-album-turn",
+          "title": "Album Turn"
+        },
+        {
+          "id": "photo-montage-date-montage",
+          "title": "Date Montage"
+        },
+        {
+          "id": "photo-montage-portrait-wall",
+          "title": "Portrait Wall"
+        },
+        {
+          "id": "photo-montage-triptych-reel",
+          "title": "Triptych Reel"
+        },
+        {
+          "id": "photo-montage-photo-finale",
+          "title": "Photo Finale"
+        }
+      ],
+      "likelyInputs": "imageUrls, captions, dates, transitions, layout, palette, title, focalPoints",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check image aspect handling, caption timing, crop consistency, and motion comfort."
+    },
+    {
+      "id": "travel-films",
+      "title": "Travel Films",
+      "category": "cinematic-photo",
+      "priority": "P2",
+      "rationale": "Offers travel-specific sequence grammar combining route, place cards, photo/video beats, and itinerary cues.",
+      "variants": [
+        {
+          "id": "travel-films-destination-open",
+          "title": "Destination Open"
+        },
+        {
+          "id": "travel-films-route-to-place",
+          "title": "Route To Place"
+        },
+        {
+          "id": "travel-films-day-card",
+          "title": "Day Card"
+        },
+        {
+          "id": "travel-films-food-stop",
+          "title": "Food Stop"
+        },
+        {
+          "id": "travel-films-landmark-reveal",
+          "title": "Landmark Reveal"
+        },
+        {
+          "id": "travel-films-hotel-card",
+          "title": "Hotel Card"
+        },
+        {
+          "id": "travel-films-sunset-recap",
+          "title": "Sunset Recap"
+        },
+        {
+          "id": "travel-films-map-to-memory",
+          "title": "Map To Memory"
+        },
+        {
+          "id": "travel-films-trip-timeline",
+          "title": "Trip Timeline"
+        },
+        {
+          "id": "travel-films-travel-close",
+          "title": "Travel Close"
+        }
+      ],
+      "likelyInputs": "destinations, stops, imageUrls, dates, mapPoints, captions, title, palette",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check geographic order, place-name fit, route continuity, and no external map assumptions."
+    },
+    {
+      "id": "wedding-films",
+      "title": "Wedding Films",
+      "category": "cinematic-photo",
+      "priority": "P2",
+      "rationale": "Provides tasteful wedding narrative blocks for names, date, vows, gallery, and reception beats.",
+      "variants": [
+        {
+          "id": "wedding-films-save-the-date",
+          "title": "Save The Date"
+        },
+        {
+          "id": "wedding-films-names-reveal",
+          "title": "Names Reveal"
+        },
+        {
+          "id": "wedding-films-vow-quote",
+          "title": "Vow Quote"
+        },
+        {
+          "id": "wedding-films-photo-gallery",
+          "title": "Photo Gallery"
+        },
+        {
+          "id": "wedding-films-venue-card",
+          "title": "Venue Card"
+        },
+        {
+          "id": "wedding-films-timeline-day",
+          "title": "Timeline Day"
+        },
+        {
+          "id": "wedding-films-family-grid",
+          "title": "Family Grid"
+        },
+        {
+          "id": "wedding-films-first-dance",
+          "title": "First Dance"
+        },
+        {
+          "id": "wedding-films-thank-you",
+          "title": "Thank You"
+        },
+        {
+          "id": "wedding-films-wedding-finale",
+          "title": "Wedding Finale"
+        }
+      ],
+      "likelyInputs": "names, date, venue, quotes, imageUrls, eventTimes, palette, monogram",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check emotional pacing, name/date accuracy, photo crop, and restrained motion."
+    },
+    {
+      "id": "fashion-editorial",
+      "title": "Fashion Editorial",
+      "category": "cinematic-photo",
+      "priority": "P2",
+      "rationale": "Adds editorial fashion motion language with look labels, crop choreography, product details, and collection lockups.",
+      "variants": [
+        {
+          "id": "fashion-editorial-lookbook-cover",
+          "title": "Lookbook Cover"
+        },
+        {
+          "id": "fashion-editorial-look-reveal",
+          "title": "Look Reveal"
+        },
+        {
+          "id": "fashion-editorial-detail-crop",
+          "title": "Detail Crop"
+        },
+        {
+          "id": "fashion-editorial-collection-grid",
+          "title": "Collection Grid"
+        },
+        {
+          "id": "fashion-editorial-material-close",
+          "title": "Material Close"
+        },
+        {
+          "id": "fashion-editorial-model-card",
+          "title": "Model Card"
+        },
+        {
+          "id": "fashion-editorial-runway-pulse",
+          "title": "Runway Pulse"
+        },
+        {
+          "id": "fashion-editorial-price-tag",
+          "title": "Price Tag"
+        },
+        {
+          "id": "fashion-editorial-season-card",
+          "title": "Season Card"
+        },
+        {
+          "id": "fashion-editorial-fashion-close",
+          "title": "Fashion Close"
+        }
+      ],
+      "likelyInputs": "imageUrls, lookNames, collection, season, designer, product, palette, crop",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check image crops, typography restraint, look order, and brand-safe contrast."
+    },
+    {
+      "id": "real-estate-films",
+      "title": "Real Estate Films",
+      "category": "cinematic-photo",
+      "priority": "P2",
+      "rationale": "Supports property tours with room cards, feature callouts, floor plans, location, and contact CTA.",
+      "variants": [
+        {
+          "id": "real-estate-films-property-hero",
+          "title": "Property Hero"
+        },
+        {
+          "id": "real-estate-films-room-tour",
+          "title": "Room Tour"
+        },
+        {
+          "id": "real-estate-films-floor-plan",
+          "title": "Floor Plan"
+        },
+        {
+          "id": "real-estate-films-amenity-grid",
+          "title": "Amenity Grid"
+        },
+        {
+          "id": "real-estate-films-location-card",
+          "title": "Location Card"
+        },
+        {
+          "id": "real-estate-films-stats-card",
+          "title": "Stats Card"
+        },
+        {
+          "id": "real-estate-films-before-after-room",
+          "title": "Before After Room"
+        },
+        {
+          "id": "real-estate-films-neighborhood-route",
+          "title": "Neighborhood Route"
+        },
+        {
+          "id": "real-estate-films-price-reveal",
+          "title": "Price Reveal"
+        },
+        {
+          "id": "real-estate-films-contact-cta",
+          "title": "Contact Cta"
+        }
+      ],
+      "likelyInputs": "propertyName, roomImages, features, floorPlan, address, price, agent, contact",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check room labels, price formatting, map abstraction, image placeholders, and claim accuracy."
+    },
+    {
+      "id": "food-films",
+      "title": "Food Films",
+      "category": "cinematic-photo",
+      "priority": "P2",
+      "rationale": "Encodes recipe, menu, ingredient, chef, and plating sequences for food brands and creators.",
+      "variants": [
+        {
+          "id": "food-films-ingredient-pour",
+          "title": "Ingredient Pour"
+        },
+        {
+          "id": "food-films-recipe-steps",
+          "title": "Recipe Steps"
+        },
+        {
+          "id": "food-films-menu-reveal",
+          "title": "Menu Reveal"
+        },
+        {
+          "id": "food-films-chef-intro",
+          "title": "Chef Intro"
+        },
+        {
+          "id": "food-films-texture-close",
+          "title": "Texture Close"
+        },
+        {
+          "id": "food-films-plating-build",
+          "title": "Plating Build"
+        },
+        {
+          "id": "food-films-restaurant-card",
+          "title": "Restaurant Card"
+        },
+        {
+          "id": "food-films-nutrition-card",
+          "title": "Nutrition Card"
+        },
+        {
+          "id": "food-films-dish-carousel",
+          "title": "Dish Carousel"
+        },
+        {
+          "id": "food-films-food-finale",
+          "title": "Food Finale"
+        }
+      ],
+      "likelyInputs": "dishName, ingredientImages, steps, chef, menu, price, palette, captions",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check ingredient order, allergen/disclaimer slots, crop, and appetizing but readable contrast."
+    },
+    {
+      "id": "brand-systems",
+      "title": "Brand Systems",
+      "category": "branding-identity",
+      "priority": "P1",
+      "rationale": "Shows a flexible identity system\u2014logo, palette, type, applications\u2014as a coherent sequence for brand launches.",
+      "variants": [
+        {
+          "id": "brand-systems-identity-open",
+          "title": "Identity Open"
+        },
+        {
+          "id": "brand-systems-logo-to-system",
+          "title": "Logo To System"
+        },
+        {
+          "id": "brand-systems-palette-reveal",
+          "title": "Palette Reveal"
+        },
+        {
+          "id": "brand-systems-type-pairing",
+          "title": "Type Pairing"
+        },
+        {
+          "id": "brand-systems-application-grid",
+          "title": "Application Grid"
+        },
+        {
+          "id": "brand-systems-brand-in-motion",
+          "title": "Brand In Motion"
+        },
+        {
+          "id": "brand-systems-voice-values",
+          "title": "Voice Values"
+        },
+        {
+          "id": "brand-systems-system-carousel",
+          "title": "System Carousel"
+        },
+        {
+          "id": "brand-systems-brand-rollout",
+          "title": "Brand Rollout"
+        },
+        {
+          "id": "brand-systems-identity-close",
+          "title": "Identity Close"
+        }
+      ],
+      "likelyInputs": "brandName, logoUrl, colors, fonts, values, applications, background, motionStyle",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check logo clearspace, color contrast, type fallback, and consistency across scenes."
+    },
+    {
+      "id": "typography-systems",
+      "title": "Typography Systems",
+      "category": "branding-identity",
+      "priority": "P1",
+      "rationale": "Makes typographic scale, pairing, hierarchy, and kinetic rules directly reusable for brand and editorial work.",
+      "variants": [
+        {
+          "id": "typography-systems-scale-reveal",
+          "title": "Scale Reveal"
+        },
+        {
+          "id": "typography-systems-pairing-showcase",
+          "title": "Pairing Showcase"
+        },
+        {
+          "id": "typography-systems-weight-spectrum",
+          "title": "Weight Spectrum"
+        },
+        {
+          "id": "typography-systems-grid-type",
+          "title": "Grid Type"
+        },
+        {
+          "id": "typography-systems-responsive-type",
+          "title": "Responsive Type"
+        },
+        {
+          "id": "typography-systems-editorial-type",
+          "title": "Editorial Type"
+        },
+        {
+          "id": "typography-systems-mono-sans-pair",
+          "title": "Mono Sans Pair"
+        },
+        {
+          "id": "typography-systems-display-body",
+          "title": "Display Body"
+        },
+        {
+          "id": "typography-systems-type-specimen",
+          "title": "Type Specimen"
+        },
+        {
+          "id": "typography-systems-type-lockup",
+          "title": "Type Lockup"
+        }
+      ],
+      "likelyInputs": "fontFamily, fallbackFonts, samples, weights, scale, colors, grid, brandName",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check font fallback, glyph coverage, line-height, and contrast."
+    },
+    {
+      "id": "icon-stories",
+      "title": "Icon Stories",
+      "category": "branding-identity",
+      "priority": "P2",
+      "rationale": "Provides icon-set assembly, feature mapping, and stroke/fill transformations for product and brand communication.",
+      "variants": [
+        {
+          "id": "icon-stories-icon-grid",
+          "title": "Icon Grid"
+        },
+        {
+          "id": "icon-stories-stroke-draw",
+          "title": "Stroke Draw"
+        },
+        {
+          "id": "icon-stories-feature-icons",
+          "title": "Feature Icons"
+        },
+        {
+          "id": "icon-stories-icon-to-pattern",
+          "title": "Icon To Pattern"
+        },
+        {
+          "id": "icon-stories-filled-outline",
+          "title": "Filled Outline"
+        },
+        {
+          "id": "icon-stories-icon-family",
+          "title": "Icon Family"
+        },
+        {
+          "id": "icon-stories-icon-morph",
+          "title": "Icon Morph"
+        },
+        {
+          "id": "icon-stories-navigation-set",
+          "title": "Navigation Set"
+        },
+        {
+          "id": "icon-stories-service-icons",
+          "title": "Service Icons"
+        },
+        {
+          "id": "icon-stories-icon-lockup",
+          "title": "Icon Lockup"
+        }
+      ],
+      "likelyInputs": "icons, labels, strokeColor, fillColor, grid, highlightIndex, brandName",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check icon consistency, stroke scaling, labels, and fallback glyphs."
+    },
+    {
+      "id": "packaging-reveals",
+      "title": "Packaging Reveals",
+      "category": "branding-identity",
+      "priority": "P2",
+      "rationale": "Creates packaging and label reveal structures for physical products without requiring real 3D assets.",
+      "variants": [
+        {
+          "id": "packaging-reveals-box-open",
+          "title": "Box Open"
+        },
+        {
+          "id": "packaging-reveals-label-peel",
+          "title": "Label Peel"
+        },
+        {
+          "id": "packaging-reveals-front-back-pack",
+          "title": "Front Back Pack"
+        },
+        {
+          "id": "packaging-reveals-shelf-lineup",
+          "title": "Shelf Lineup"
+        },
+        {
+          "id": "packaging-reveals-ingredient-badges",
+          "title": "Ingredient Badges"
+        },
+        {
+          "id": "packaging-reveals-variant-stack",
+          "title": "Variant Stack"
+        },
+        {
+          "id": "packaging-reveals-seal-reveal",
+          "title": "Seal Reveal"
+        },
+        {
+          "id": "packaging-reveals-package-turn",
+          "title": "Package Turn"
+        },
+        {
+          "id": "packaging-reveals-unboxing-sequence",
+          "title": "Unboxing Sequence"
+        },
+        {
+          "id": "packaging-reveals-packaging-lockup",
+          "title": "Packaging Lockup"
+        }
+      ],
+      "likelyInputs": "productName, packageShape, labels, colors, variants, claims, logoUrl, background",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check label perspective, claims fit, variant differentiation, and product silhouette."
+    },
+    {
+      "id": "brand-guidelines",
+      "title": "Brand Guidelines",
+      "category": "branding-identity",
+      "priority": "P2",
+      "rationale": "Turns static guideline concepts into concise motion documentation agents can compose into internal or client-facing videos.",
+      "variants": [
+        {
+          "id": "brand-guidelines-logo-rules",
+          "title": "Logo Rules"
+        },
+        {
+          "id": "brand-guidelines-clearspace-demo",
+          "title": "Clearspace Demo"
+        },
+        {
+          "id": "brand-guidelines-dont-use-grid",
+          "title": "Dont Use Grid"
+        },
+        {
+          "id": "brand-guidelines-color-do-dont",
+          "title": "Color Do Dont"
+        },
+        {
+          "id": "brand-guidelines-type-rules",
+          "title": "Type Rules"
+        },
+        {
+          "id": "brand-guidelines-photography-rules",
+          "title": "Photography Rules"
+        },
+        {
+          "id": "brand-guidelines-motion-rules",
+          "title": "Motion Rules"
+        },
+        {
+          "id": "brand-guidelines-icon-rules",
+          "title": "Icon Rules"
+        },
+        {
+          "id": "brand-guidelines-voice-card",
+          "title": "Voice Card"
+        },
+        {
+          "id": "brand-guidelines-guidelines-close",
+          "title": "Guidelines Close"
+        }
+      ],
+      "likelyInputs": "brandName, logoUrl, colors, fonts, examples, doDont, notes, background",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check do/don't clarity, clearspace measurement, text density, and neutral presentation."
+    },
+    {
+      "id": "accessibility-captions",
+      "title": "Accessibility Captions",
+      "category": "accessibility-production",
+      "priority": "P0",
+      "rationale": "Makes accessible caption treatments, speaker labels, emphasis, and safe contrast easy to select instead of reinventing them per project.",
+      "variants": [
+        {
+          "id": "accessibility-captions-high-contrast-captions",
+          "title": "High Contrast Captions"
+        },
+        {
+          "id": "accessibility-captions-speaker-captions",
+          "title": "Speaker Captions"
+        },
+        {
+          "id": "accessibility-captions-karaoke-captions",
+          "title": "Karaoke Captions"
+        },
+        {
+          "id": "accessibility-captions-caption-box",
+          "title": "Caption Box"
+        },
+        {
+          "id": "accessibility-captions-caption-highlight",
+          "title": "Caption Highlight"
+        },
+        {
+          "id": "accessibility-captions-descriptive-card",
+          "title": "Descriptive Card"
+        },
+        {
+          "id": "accessibility-captions-sign-language-space",
+          "title": "Sign Language Space"
+        },
+        {
+          "id": "accessibility-captions-audio-description-card",
+          "title": "Audio Description Card"
+        },
+        {
+          "id": "accessibility-captions-large-type-captions",
+          "title": "Large Type Captions"
+        },
+        {
+          "id": "accessibility-captions-caption-endcard",
+          "title": "Caption Endcard"
+        }
+      ],
+      "likelyInputs": "transcript, wordTimings, speaker, captionStyle, safeArea, background, contrastMode",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check WCAG-oriented contrast, line length, speaker labels, timing, and reduced-motion behavior."
+    },
+    {
+      "id": "localization-layouts",
+      "title": "Localization Layouts",
+      "category": "accessibility-production",
+      "priority": "P1",
+      "rationale": "Tests and demonstrates language expansion, RTL direction, dual-language subtitles, and script fallback before localization reaches production.",
+      "variants": [
+        {
+          "id": "localization-layouts-text-expansion",
+          "title": "Text Expansion"
+        },
+        {
+          "id": "localization-layouts-rtl-layout",
+          "title": "Rtl Layout"
+        },
+        {
+          "id": "localization-layouts-dual-language",
+          "title": "Dual Language"
+        },
+        {
+          "id": "localization-layouts-cjk-fallback",
+          "title": "Cjk Fallback"
+        },
+        {
+          "id": "localization-layouts-long-german",
+          "title": "Long German"
+        },
+        {
+          "id": "localization-layouts-short-japanese",
+          "title": "Short Japanese"
+        },
+        {
+          "id": "localization-layouts-arabic-ui",
+          "title": "Arabic Ui"
+        },
+        {
+          "id": "localization-layouts-subtitle-stack",
+          "title": "Subtitle Stack"
+        },
+        {
+          "id": "localization-layouts-locale-switch",
+          "title": "Locale Switch"
+        },
+        {
+          "id": "localization-layouts-currency-locale",
+          "title": "Currency Locale"
+        }
+      ],
+      "likelyInputs": "localizedStrings, locales, direction, fontFallbacks, currency, dateFormat, layout",
+      "complexity": "high",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check overflow, RTL ordering, glyph fallback, punctuation, and locale-specific formats."
+    },
+    {
+      "id": "vertical-safe-zones",
+      "title": "Vertical Safe Zones",
+      "category": "accessibility-production",
+      "priority": "P1",
+      "rationale": "Provides production-safe overlays and layouts for vertical platforms, camera cutouts, subtitles, and interaction chrome.",
+      "variants": [
+        {
+          "id": "vertical-safe-zones-safe-zone-grid",
+          "title": "Safe Zone Grid"
+        },
+        {
+          "id": "vertical-safe-zones-caption-safe",
+          "title": "Caption Safe"
+        },
+        {
+          "id": "vertical-safe-zones-notch-safe",
+          "title": "Notch Safe"
+        },
+        {
+          "id": "vertical-safe-zones-platform-compare",
+          "title": "Platform Compare"
+        },
+        {
+          "id": "vertical-safe-zones-center-crop",
+          "title": "Center Crop"
+        },
+        {
+          "id": "vertical-safe-zones-top-bottom-reserve",
+          "title": "Top Bottom Reserve"
+        },
+        {
+          "id": "vertical-safe-zones-side-rail-safe",
+          "title": "Side Rail Safe"
+        },
+        {
+          "id": "vertical-safe-zones-vertical-title",
+          "title": "Vertical Title"
+        },
+        {
+          "id": "vertical-safe-zones-cta-safe",
+          "title": "Cta Safe"
+        },
+        {
+          "id": "vertical-safe-zones-safe-zone-audit",
+          "title": "Safe Zone Audit"
+        }
+      ],
+      "likelyInputs": "aspectRatio, platform, content, overlays, safeInsets, captions, title, colors",
+      "complexity": "low",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check exact insets, crop behavior, overlay opacity, and platform labels."
+    },
+    {
+      "id": "end-screen-variants",
+      "title": "End Screen Variants",
+      "category": "accessibility-production",
+      "priority": "P1",
+      "rationale": "Expands outro-endcards with platform-aware end screens, subscription slots, related content, and accessible CTA hierarchy.",
+      "variants": [
+        {
+          "id": "end-screen-variants-subscribe-end",
+          "title": "Subscribe End"
+        },
+        {
+          "id": "end-screen-variants-watch-next",
+          "title": "Watch Next"
+        },
+        {
+          "id": "end-screen-variants-two-up-related",
+          "title": "Two Up Related"
+        },
+        {
+          "id": "end-screen-variants-single-cta",
+          "title": "Single Cta"
+        },
+        {
+          "id": "end-screen-variants-podcast-end",
+          "title": "Podcast End"
+        },
+        {
+          "id": "end-screen-variants-app-end",
+          "title": "App End"
+        },
+        {
+          "id": "end-screen-variants-course-end",
+          "title": "Course End"
+        },
+        {
+          "id": "end-screen-variants-newsletter-end",
+          "title": "Newsletter End"
+        },
+        {
+          "id": "end-screen-variants-contact-end",
+          "title": "Contact End"
+        },
+        {
+          "id": "end-screen-variants-silent-endcard",
+          "title": "Silent Endcard"
+        }
+      ],
+      "likelyInputs": "brand, cta, relatedItems, logoUrl, handle, qrData, palette, platform",
+      "complexity": "medium",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check CTA hierarchy, QR placeholder sizing, silent readability, and safe margins."
+    },
+    {
+      "id": "production-overlays",
+      "title": "Production Overlays",
+      "category": "accessibility-production",
+      "priority": "P2",
+      "rationale": "Adds reusable timecode, slate, calibration, guide, and review overlays useful in production workflows without polluting creative families.",
+      "variants": [
+        {
+          "id": "production-overlays-timecode-overlay",
+          "title": "Timecode Overlay"
+        },
+        {
+          "id": "production-overlays-slate-card",
+          "title": "Slate Card"
+        },
+        {
+          "id": "production-overlays-frame-guides",
+          "title": "Frame Guides"
+        },
+        {
+          "id": "production-overlays-color-bars",
+          "title": "Color Bars"
+        },
+        {
+          "id": "production-overlays-review-notes",
+          "title": "Review Notes"
+        },
+        {
+          "id": "production-overlays-version-stamp",
+          "title": "Version Stamp"
+        },
+        {
+          "id": "production-overlays-watermark-toggle",
+          "title": "Watermark Toggle"
+        },
+        {
+          "id": "production-overlays-burn-in-caption",
+          "title": "Burn In Caption"
+        },
+        {
+          "id": "production-overlays-chapter-marker",
+          "title": "Chapter Marker"
+        },
+        {
+          "id": "production-overlays-delivery-card",
+          "title": "Delivery Card"
+        }
+      ],
+      "likelyInputs": "project, version, timecode, notes, guides, watermark, deliverySpec, colors",
+      "complexity": "low",
+      "provenanceStatus": "original",
+      "reviewFocus": "Check non-destructive compositing, legibility, toggle states, and output-safe opacity."
+    }
+  ]
+}
