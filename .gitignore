@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+*.rendering.mp4
+dist/
+.DS_Store
+.env
+.env.*
+!.env.example
