@@ -23,18 +23,23 @@ export const PALETTES: Record<string, Palette> = {
 };
 
 export const paletteNames = Object.keys(PALETTES);
-export const resolvePalette = (nameOrPalette: string | Palette): Palette =>
-  typeof nameOrPalette === "string" ? (PALETTES[nameOrPalette] ?? PALETTES.midnight) : nameOrPalette;
+export const resolvePalette = (nameOrPalette?: string | Palette): Palette =>
+  typeof nameOrPalette === "object" ? nameOrPalette : (PALETTES[nameOrPalette ?? ""] ?? PALETTES.midnight);
 
 // ---------- easing / timing helpers ----------
 export const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 export const easeInOutQuint = [0.83, 0, 0.17, 1] as const;
 
+/** Clamped interpolate. A range that a short composition squeezes shut becomes a cut instead of an error. */
 export const clampInterp = (
   frame: number,
   range: readonly number[],
   out: readonly number[],
-): number => interpolate(frame, range as number[], out as number[], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+): number => {
+  const input = [...range];
+  for (let i = 1; i < input.length; i++) if (input[i] <= input[i - 1]) input[i] = input[i - 1] + 0.001;
+  return interpolate(frame, input, out as number[], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+};
 
 /** Staggered entrance window for item i of n across duration. */
 export const stagger = (i: number, n: number, start: number, end: number): [number, number] => {
