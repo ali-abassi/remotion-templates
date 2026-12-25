@@ -1,7 +1,6 @@
 import React from "react";
 import {
   AbsoluteFill,
-  Easing,
   interpolate,
   spring,
   useCurrentFrame,
@@ -13,7 +12,6 @@ import {
   NoiseGrainOverlay,
   clampInterp,
   resolvePalette,
-  seededRand,
   type Palette,
 } from "../lib/primitives";
 
@@ -285,7 +283,6 @@ const MobileFeedSwipe: React.FC<{ p: ScrollEffectsProps; pal: Palette }> = ({ p,
   const items = itemsOf(p).slice(0, 5);
   const progress = clampInterp(frame, [18, durationInFrames - 15], [0, items.length - 1]);
   const active = Math.min(items.length - 1, Math.floor(progress));
-  const frac = progress - active;
   const snap = spring({ frame: Math.max(0, frame - 18 - active * Math.floor(durationInFrames / items.length)), fps, config: { damping: 17, stiffness: 145 } });
   return <AbsoluteFill style={{ background: pal.bg, padding: "92px 150px", boxSizing: "border-box", flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Grid pal={pal} opacity={0.06} /><div style={{ position: "relative", zIndex: 2, width: 550 }}><Label pal={pal}>10 / mobile feed swipe</Label><div style={{ marginTop: 20 }}><Heading p={p} pal={pal} /></div><div style={{ marginTop: 35, display: "flex", gap: 10 }}>{items.map((_, i) => <div key={i} style={{ width: i === active ? 38 : 10, height: 6, borderRadius: 9, background: i === active ? pal.accent : `${pal.text}35`, transition: "none" }} />)}</div><div style={{ marginTop: 25, color: `${pal.text}6f`, font: `15px ${MONO}` }}>SWIPE VELOCITY&nbsp;&nbsp; {String(Math.round(Math.abs(Math.sin(frame * 0.1)) * 100)).padStart(3, "0")} PX/S</div></div><div style={{ position: "relative", zIndex: 2, perspective: 1200, transform: `rotateY(-12deg) rotateZ(${Math.sin(frame * 0.04) * 1.5}deg)` }}><MobileShell pal={pal}><div style={{ position: "absolute", inset: 0, paddingTop: 50, transform: `translateY(${-(progress * 635) + snap * 8}px)` }}>{items.map((item, i) => <div key={`${item}-${i}`} style={{ height: 635, padding: 30, boxSizing: "border-box", background: `linear-gradient(${135 + i * 8}deg, ${[pal.primary, pal.secondary, pal.accent][i % 3]}55, ${pal.bg} 58%)` }}><div style={{ color: `${pal.text}88`, font: `13px ${MONO}` }}>FOR YOU / 0{i + 1}</div><div style={{ marginTop: 60, width: "100%", height: 260, borderRadius: 22, background: p.imageSrc ? `url(${p.imageSrc}) center/cover` : `linear-gradient(145deg, ${[pal.primary, pal.secondary, pal.accent][i % 3]}cc, ${pal.bg})` }} /><div style={{ marginTop: 24, color: pal.text, font: `800 27px ${FONT}` }}>{item}</div><div style={{ marginTop: 12, color: `${pal.text}91`, font: `17px/1.4 ${FONT}` }}>A focused story designed for thumb-first motion and a single confident swipe.</div><div style={{ marginTop: 22, color: pal.accent, font: `700 14px ${MONO}` }}>♡ 1.2K&nbsp;&nbsp; ◌ SHARE</div></div>)}</div><div style={{ position: "absolute", zIndex: 5, left: 25, right: 25, bottom: 20, height: 46, display: "flex", justifyContent: "space-around", alignItems: "center", borderRadius: 20, background: `${pal.bg}dd`, color: `${pal.text}aa`, font: `18px ${MONO}` }}>⌂&nbsp;&nbsp;&nbsp; ◇ &nbsp;&nbsp;&nbsp;＋&nbsp;&nbsp;&nbsp; ♡&nbsp;&nbsp;&nbsp; ◎</div></MobileShell></div></AbsoluteFill>;
 };

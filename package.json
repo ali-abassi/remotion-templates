@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "node --test scripts/*.test.mjs",
     "gate": "node scripts/gate.mjs",
     "previews": "node scripts/render-previews.mjs",
     "catalog": "node scripts/build-agent-catalog.mjs"

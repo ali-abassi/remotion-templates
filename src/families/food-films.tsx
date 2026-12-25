@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { FadeEdges, resolvePalette, seededRand, type Palette } from "../lib/primitives";
+import { resolvePalette, type Palette } from "../lib/primitives";
 
 type FoodVariant =
   | "ingredient-pour"
@@ -47,7 +47,6 @@ const fallbackNutrition = [
   { label: "Carbs", value: "36 g", amount: 0.58 },
 ];
 
-const cssColor = (color: string, alpha: string) => `${color}${alpha}`;
 
 const Grain: React.FC<{ pal: Palette }> = ({ pal }) => (
   <div

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, GradientMeshBackground, clampInterp, resolvePalette, stagger, type Palette } from "../lib/primitives";
 
 /** Responsive layout choreography: original, asset-free UI proof templates. */

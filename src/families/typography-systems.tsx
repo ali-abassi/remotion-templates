@@ -117,7 +117,6 @@ const Header: React.FC<{ p: TypographySystemProps; pal: Palette; label?: string 
 
 const ScaleReveal: React.FC<{ p: TypographySystemProps; pal: Palette }> = ({ p, pal }) => {
   const frame = useCurrentFrame();
-  const enter = progress(frame, 8, 48);
   const exit = progress(frame, 122, 154, easeInOutQuint);
   const items = [
     { label: "Display", size: 112, text: p.title },

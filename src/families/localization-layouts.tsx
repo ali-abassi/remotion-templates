@@ -361,7 +361,6 @@ const LocaleSwitch: React.FC<{ p: LocalizationLayoutsProps; pal: Palette }> = ({
 
 const CurrencyLocale: React.FC<{ p: LocalizationLayoutsProps; pal: Palette }> = ({ p, pal }) => {
   const frame = useCurrentFrame();
-  const progress = clampInterp(frame, [8, 30], [0, 1]);
   const locales = (p.locales?.length ? p.locales : ["en-US", "de-DE", "ja-JP"]).slice(0, 3);
   const amount = Number.isFinite(p.amount) ? p.amount : 1299;
   return (

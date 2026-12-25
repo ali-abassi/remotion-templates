@@ -1,6 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { clampInterp, resolvePalette, type Palette } from "../lib/primitives";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { resolvePalette, type Palette } from "../lib/primitives";
 
 type IconStoriesVariant =
   | "icon-grid"

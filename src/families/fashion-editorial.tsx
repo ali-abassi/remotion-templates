@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { FadeEdges, clampInterp, resolvePalette, type Palette } from "../lib/primitives";
 
 type FashionVariant =

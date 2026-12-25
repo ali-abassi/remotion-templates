@@ -227,7 +227,6 @@ const OutlineFill: React.FC<{ p: KineticProps; pal: Palette }> = ({ p, pal }) =>
   const frame = useCurrentFrame();
   const { durationInFrames, width } = useVideoConfig();
   const fill = clampInterp(frame, [durationInFrames * 0.15, durationInFrames * 0.75], [0, 1]);
-  const words = p.headline.split(" ");
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
       <Words text={p.headline} style={{ flexDirection: "column", gap: 0 }}>
@@ -247,7 +246,6 @@ const OutlineFill: React.FC<{ p: KineticProps; pal: Palette }> = ({ p, pal }) =>
 const SplitFlip: React.FC<{ p: KineticProps; pal: Palette }> = ({ p, pal }) => {
   const frame = useCurrentFrame();
   const { fps, width } = useVideoConfig();
-  const words = p.headline.split(" ");
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", perspective: 1200 }}>
       <Words text={p.headline}>
@@ -271,7 +269,7 @@ const SplitFlip: React.FC<{ p: KineticProps; pal: Palette }> = ({ p, pal }) => {
 // ---------------- variant: marquee-shout ----------------
 const MarqueeShout: React.FC<{ p: KineticProps; pal: Palette }> = ({ p, pal }) => {
   const frame = useCurrentFrame();
-  const { width, durationInFrames } = useVideoConfig();
+  const { width } = useVideoConfig();
   const rows = [p.headline.toUpperCase(), p.subline.toUpperCase(), p.headline.toUpperCase()];
   return (
     <AbsoluteFill style={{ justifyContent: "center", overflow: "hidden", gap: "0.1em" }}>

@@ -187,7 +187,6 @@ const KeyboardCursor: React.FC<VariantProps> = ({ p, pal }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({ frame: frame - 8, fps, config: { damping: 16, stiffness: 100 } });
-  const key = p.keyHint ?? "⌘ K";
   const keys = ["⌘", "K", "↵"];
   return <AbsoluteFill style={{ padding: "92px 115px", boxSizing: "border-box" }}>
     <div style={{ width: 570 }}><Caption pal={pal} title={p.title} subtitle={p.subtitle} eyebrow="KEYBOARD / CURSOR" /></div>

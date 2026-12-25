@@ -50,7 +50,6 @@ export interface TimelineHistoryProps {
 type VariantProps = { p: TimelineHistoryProps; pal: Palette };
 const SANS = 'Inter, "Helvetica Neue", Arial, sans-serif';
 const MONO = '"SFMono-Regular", Consolas, "Liberation Mono", monospace';
-const SERIF = 'Georgia, "Times New Roman", serif';
 
 const DEFAULT_EVENTS: TimelineHistoryEvent[] = [
   { date: "2014", label: "The first sketch", detail: "A small idea becomes a shared direction." },
@@ -124,7 +123,7 @@ const VerticalMilestones: React.FC<VariantProps> = ({ p, pal }) => {
 };
 
 const ZoomCentury: React.FC<VariantProps> = ({ p, pal }) => {
-  const frame = useCurrentFrame(); const { width } = useVideoConfig(); const items = eventsFor(p); const focus = Math.min(p.focusIndex ?? 2, items.length - 1); const zoom = interpolate(clampInterp(frame, [8, 48], [0, 1]), [0, 1], [0.62, 1.18]);
+  const frame = useCurrentFrame(); const items = eventsFor(p); const focus = Math.min(p.focusIndex ?? 2, items.length - 1); const zoom = interpolate(clampInterp(frame, [8, 48], [0, 1]), [0, 1], [0.62, 1.18]);
   return <Stage pal={pal}>
     <Header p={p} pal={pal} eyebrow="ZOOM / CENTURY VIEW" />
     <div style={{ position: "absolute", left: "50%", top: "62%", width: 1450, height: 4, background: pal.primary, transform: `translateX(-50%) scaleX(${zoom})`, transformOrigin: `${(focus / Math.max(1, items.length - 1)) * 100}% center` }}>

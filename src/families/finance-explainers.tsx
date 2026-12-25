@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, GradientMeshBackground, clampInterp, resolvePalette, type Palette } from "../lib/primitives";
 
 /**
@@ -159,7 +159,7 @@ const BudgetFlow: React.FC<{ p: FinanceProps; pal: Palette }> = ({ p, pal }) => 
 };
 
 const CompoundGrowth: React.FC<{ p: FinanceProps; pal: Palette }> = ({ p, pal }) => {
-  const frame = useCurrentFrame(); const { width } = useVideoConfig();
+  const frame = useCurrentFrame();
   const principal = positive(p.principal, positive(p.amounts?.[0], 1000)); const rate = Math.max(0, safe(p.rate, 0.08)); const years = Math.max(1, safe(p.years, 10)); const contribution = positive(p.monthlyContribution, 100);
   const values = Array.from({ length: 13 }, (_, i) => principal * Math.pow(1 + rate, i * years / 12) + contribution * i * years / 12);
   const progress = ease(frame, 10, 76); const hi = Math.max(...values) * 1.1; const path = values.map((v, i) => `${i === 0 ? "M" : "L"}${(i / 12) * 1100},${550 - (v / hi) * 500}`).join(" ");

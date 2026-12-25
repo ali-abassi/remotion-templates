@@ -54,7 +54,7 @@ const inset = (p: VerticalSafeZonesProps, key: keyof SafeInsets) => {
 
 const Canvas: React.FC<VariantProps & { children: React.ReactNode }> = ({ p, pal, children }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const { width } = useVideoConfig();
   const progress = clampInterp(frame, [0, 18], [0, 1]);
   const bg = p.backgroundColor || pal.bg;
   return (
@@ -92,7 +92,7 @@ const CaptionSafe: React.FC<VariantProps> = ({ p, pal }) => {
 };
 
 const NotchSafe: React.FC<VariantProps> = ({ p, pal }) => {
-  const frame = useCurrentFrame(); const { width } = useVideoConfig();
+  const { width } = useVideoConfig();
   return <Canvas p={p} pal={pal}><div style={{ position: "absolute", top: `${inset(p, "top") - 1}%`, left: "50%", width: "24%", height: "3.6%", transform: "translateX(-50%)", borderRadius: 999, background: pal.bg, border: `2px solid ${pal.accent}`, boxShadow: `0 0 0 5px ${pal.accent}22` }} /><SafeRect p={p} pal={pal} label="notch-safe content"><div style={{ height: "100%", display: "grid", placeItems: "center", textAlign: "center", padding: "8%" }}><div><div style={{ display: "inline-block", padding: "8px 14px", borderRadius: 999, background: `${pal.primary}44`, color: pal.secondary, fontSize: "clamp(11px, 1.5vw, 18px)", fontWeight: 900 }}>{text(p.platform, "REELS")} CAMERA-SAFE</div><div style={{ marginTop: "7%", fontSize: `clamp(30px, ${Math.min(width * 0.08, 92)}px, 92px)`, lineHeight: 0.92, fontWeight: 950, letterSpacing: "-0.06em" }}>{text(p.title, "Leave room for the camera")}</div><div style={{ marginTop: "5%", color: pal.secondary, fontSize: "clamp(14px, 2vw, 28px)" }}>{text(p.content, "The top edge is reserved for device chrome.")}</div></div></div></SafeRect><ZoneLabel pal={pal} style={{ position: "absolute", top: `${inset(p, "top") - 5}%`, left: "50%", transform: "translateX(-50%)", color: pal.accent }}>camera / notch reserve</ZoneLabel><div style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity: 0.18, border: `${Math.max(2, width * 0.006)}px solid ${pal.accent}`, borderRadius: 24 }} /></Canvas>;
 };
 
@@ -102,7 +102,7 @@ const PlatformCompare: React.FC<VariantProps> = ({ p, pal }) => {
 };
 
 const CenterCrop: React.FC<VariantProps> = ({ p, pal }) => {
-  const frame = useCurrentFrame(); const { width, height } = useVideoConfig(); const crop = clampInterp(frame, [0, 26], [0.78, 1]);
+  const frame = useCurrentFrame(); const { width } = useVideoConfig(); const crop = clampInterp(frame, [0, 26], [0.78, 1]);
   return <Canvas p={p} pal={pal}><div style={{ position: "absolute", left: "10%", right: "10%", top: "18%", textAlign: "center" }}><ZoneLabel pal={pal}>center crop simulator</ZoneLabel><div style={{ marginTop: "3%", fontSize: `clamp(25px, ${Math.min(width * 0.06, 75)}px, 75px)`, fontWeight: 950 }}>{text(p.title, "Keep the subject centered")}</div></div><div style={{ position: "absolute", left: "8%", right: "8%", top: "37%", height: "36%", border: `2px solid ${pal.secondary}`, borderRadius: 18, overflow: "hidden", background: `linear-gradient(120deg, ${pal.primary}88, ${pal.accent}55)` }}><div style={{ position: "absolute", left: `${50 - crop * 38}%`, top: "12%", width: `${crop * 76}%`, height: "76%", borderRadius: "50%", background: `radial-gradient(circle at 35% 35%, ${pal.secondary}, ${pal.primary} 45%, ${pal.bg} 78%)`, border: `3px solid ${pal.text}aa`, boxShadow: `0 0 70px ${pal.accent}88` }} /><SafeRect p={{ ...p, safeInsets: { top: 0, bottom: 0, left: 8, right: 8 } }} pal={pal} label="9:16 crop"><div /></SafeRect></div><div style={{ position: "absolute", left: "10%", right: "10%", bottom: "12%", display: "flex", justifyContent: "space-between", color: pal.secondary, fontSize: "clamp(12px, 1.8vw, 22px)" }}><span>source {text(p.aspectRatio, "16:9")}</span><span>target 9:16</span></div></Canvas>;
 };
 

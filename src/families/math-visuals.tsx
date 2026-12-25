@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { resolvePalette, type Palette } from "../lib/primitives";
 
 /** Deterministic, asset-free animated mathematics visualizations for explainers and lessons. */

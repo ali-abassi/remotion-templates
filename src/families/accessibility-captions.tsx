@@ -90,12 +90,6 @@ const progressFor = (p: AccessibilityCaptionsProps, frame: number): number => {
   return clampInterp(frame, [first, Math.max(first + 1, last)], [0, 1]);
 };
 
-const positionStyle = (position: AccessibilityCaptionsProps["captionPosition"], safe: number): React.CSSProperties =>
-  position === "top"
-    ? { top: safe }
-    : position === "center"
-      ? { top: "50%", transform: "translateY(-50%)" }
-      : { bottom: safe };
 
 const contrastColors = (p: AccessibilityCaptionsProps, pal: Palette) => {
   if (p.contrastMode === "light") return { fill: pal.text, ink: pal.bg, highlight: pal.accent };

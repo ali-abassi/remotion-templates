@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { FadeEdges, resolvePalette, seededRand, type Palette } from "../lib/primitives";
+import { resolvePalette, seededRand, type Palette } from "../lib/primitives";
 
 /** Restrained editorial frames for documentary titles, archival captions, and chapter transitions. */
 type DocumentaryVariant =
@@ -91,7 +91,6 @@ const Frame: React.FC<{ p: DocumentaryFramesProps; pal: Palette; children: React
 };
 
 const DocumentaryRenderer: React.FC<{ p: DocumentaryFramesProps; pal: Palette }> = ({ p, pal }) => {
-  const frame = useCurrentFrame();
   const accent = p.accentColor ?? pal.accent;
   const body = p.body ?? fallbackBody;
   const common = <div style={{ position: "absolute", left: "6vw", right: "6vw", top: "6vh" }}><Marker pal={pal} label={labels[p.variant]} accent={accent} /></div>;

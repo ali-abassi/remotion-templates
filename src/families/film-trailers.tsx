@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { FadeEdges, resolvePalette, seededRand, type Palette } from "../lib/primitives";
+import { resolvePalette, seededRand, type Palette } from "../lib/primitives";
 
 export type FilmTrailersVariant =
   | "teaser-escalation"

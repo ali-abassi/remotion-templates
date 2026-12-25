@@ -2,7 +2,6 @@ import React from "react";
 import {
   AbsoluteFill,
   interpolate,
-  spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -11,7 +10,6 @@ import {
   GradientMeshBackground,
   clampInterp,
   resolvePalette,
-  seededRand,
   type Palette,
 } from "../lib/primitives";
 
@@ -76,19 +74,7 @@ const DEFAULT_LOGS = [
   "15:42:08  INFO   watching for changes",
 ];
 
-const splitText = (value: string, fallback: string[]): string[] => {
-  const items = value.split("|").map((item) => item.trim()).filter(Boolean);
-  return items.length ? items : fallback;
-};
 
-const ProgressLabel: React.FC<{ pal: Palette; label: string; frame: number; delay?: number }> = ({ pal, label, frame, delay = 0 }) => {
-  const opacity = clampInterp(frame, [delay, delay + 16], [0, 1]);
-  return (
-    <div style={{ opacity, color: pal.accent, font: `800 15px ${MONO}`, letterSpacing: "0.18em", textTransform: "uppercase" }}>
-      {label}
-    </div>
-  );
-};
 
 const Intro: React.FC<{ pal: Palette; p: CodeProductDemosProps; align?: "left" | "center"; compact?: boolean }> = ({ pal, p, align = "left", compact = false }) => {
   const frame = useCurrentFrame();

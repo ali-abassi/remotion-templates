@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, clampInterp, resolvePalette, seededRand, type Palette } from "../lib/primitives";
 
 /** Travel-specific cinematic sequence grammar with procedural, asset-free defaults. */

@@ -13,7 +13,6 @@ import {
   GridPerspectiveBackground,
   clampInterp,
   resolvePalette,
-  seededRand,
   type Palette,
 } from "../lib/primitives";
 
@@ -53,9 +52,6 @@ export interface IPhoneMockupProps {
 const FONT = 'Inter, "Helvetica Neue", Arial, sans-serif';
 const MONO = '"SFMono-Regular", Consolas, "Liberation Mono", monospace';
 
-const Surface: React.FC<{ pal: Palette; children: React.ReactNode; style?: React.CSSProperties }> = ({ pal, children, style }) => (
-  <div style={{ background: `${pal.text}0d`, border: `1px solid ${pal.text}20`, borderRadius: 22, ...style }}>{children}</div>
-);
 
 const Heading: React.FC<{ p: IPhoneMockupProps; pal: Palette; eyebrow?: string; width?: number; align?: "left" | "center" }> = ({ p, pal, eyebrow = "THE APP FOR WHAT'S NEXT", width = 650, align = "left" }) => {
   const frame = useCurrentFrame();

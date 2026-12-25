@@ -53,7 +53,6 @@ const FALLBACK: KpiMetric[] = [
 ];
 
 const metricsOf = (p: KpiReportsProps): KpiMetric[] => (p.metrics?.length ? p.metrics : FALLBACK);
-const periodsOf = (p: KpiReportsProps): string[] => p.periods?.length ? p.periods : ["JAN", "FEB", "MAR", "APR", "MAY", "JUN"];
 const progress = (frame: number, start = 8, end = 55): number => interpolate(frame, [start, end], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 const fmt = (value: number, p: KpiReportsProps, compact = false): string => {
   const n = Math.abs(value);

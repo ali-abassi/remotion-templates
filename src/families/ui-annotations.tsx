@@ -2,9 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   interpolate,
-  spring,
   useCurrentFrame,
-  useVideoConfig,
 } from "remotion";
 import type { ComponentType } from "react";
 import { clampInterp, resolvePalette, seededRand, type Palette } from "../lib/primitives";

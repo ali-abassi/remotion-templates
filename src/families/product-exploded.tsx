@@ -12,7 +12,6 @@ import {
   GridPerspectiveBackground,
   clampInterp,
   resolvePalette,
-  seededRand,
   type Palette,
 } from "../lib/primitives";
 
@@ -179,7 +178,7 @@ const Dimensions: React.FC<{ pal: Palette; explode: number; mode: ProductExplode
 
 const AssemblyStage: React.FC<{ p: ProductExplodedProps; pal: Palette; mode: ProductExplodedVariant }> = ({ p, pal, mode }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { durationInFrames } = useVideoConfig();
   const parts = p.parts.length ? p.parts.slice(0, 6) : ["Outer shell", "Control board", "Power core", "Optical layer", "Seal ring"];
   const base = clampInterp(frame, [8, 40], [0, 1]);
   const assembly = mode === "assembly-reverse"

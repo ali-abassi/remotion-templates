@@ -1,10 +1,9 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   FadeEdges,
   GradientMeshBackground,
   NoiseGrainOverlay,
-  clampInterp,
   resolvePalette,
   type Palette,
 } from "../lib/primitives";

@@ -46,7 +46,6 @@ const SANS = 'Inter, "Helvetica Neue", Arial, sans-serif';
 const MONO = '"SFMono-Regular", Consolas, "Liberation Mono", monospace';
 const DEFAULT_DISCLAIMER = "FOR INFORMATION ONLY • NOT LEGAL ADVICE";
 const DEFAULT_SECTIONS = ["Parties & scope", "Responsibilities", "Term & renewal", "Exit conditions"];
-const DEFAULT_CLAUSES = ["Scope of work", "Data handling", "Payment terms", "Termination"];
 const DEFAULT_DATES = ["01 JAN", "15 MAR", "30 JUN", "15 SEP"];
 const DEFAULT_STEPS = ["Read the document", "Identify the decision", "Check local guidance", "Choose the next step"];
 const DEFAULT_RIGHTS = ["Access information", "Ask for clarification", "Keep a record", "Seek independent advice"];

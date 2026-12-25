@@ -40,7 +40,6 @@ export interface BrandGuidelinesProps {
 type VariantProps = { p: BrandGuidelinesProps; pal: Palette };
 const SANS = 'Inter, "Helvetica Neue", Arial, sans-serif';
 const MONO = '"SFMono-Regular", Consolas, "Liberation Mono", monospace';
-const SERIF = 'Georgia, "Times New Roman", serif';
 
 const DEFAULT_COLORS = ["#171717", "#f5f1e8", "#e85d3f", "#4f6d7a", "#f2c14e"];
 const DEFAULT_EXAMPLES = ["Clear over clever", "Warm, direct, useful", "Make the next step obvious"];

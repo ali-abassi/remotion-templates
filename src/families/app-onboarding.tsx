@@ -11,7 +11,6 @@ import {
   GradientMeshBackground,
   clampInterp,
   resolvePalette,
-  stagger,
   type Palette,
 } from "../lib/primitives";
 
