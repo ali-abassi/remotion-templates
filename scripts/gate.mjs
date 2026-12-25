@@ -57,7 +57,8 @@ async function smoke(entry) {
     const frames = [Math.floor(entry.durationInFrames * 0.25), Math.floor(entry.durationInFrames * 0.75)];
     for (const f of frames) {
       await renderStill({
-        composition: { ...config, width: Math.round(config.width * scale), height: Math.round(config.height * scale), scale },
+        composition: config,
+        scale,
         output: path.join(outDir, `${entry.id}-f${f}.png`),
         frame: f,
         serveUrl: bundleResult,

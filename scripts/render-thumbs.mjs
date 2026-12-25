@@ -38,12 +38,8 @@ async function worker() {
       const config = await selectComposition({ serveUrl, id: entry.id });
       const scale = Math.min(1, 800 / entry.width);
       await renderStill({
-        composition: {
-          ...config,
-          width: Math.round(config.width * scale),
-          height: Math.round(config.height * scale),
-          scale,
-        },
+        composition: config,
+        scale,
         output: path.join(outDir, `${entry.id}.png`),
         frame: Math.floor(entry.durationInFrames * 0.55),
         serveUrl,
