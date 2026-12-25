@@ -65,7 +65,7 @@ html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); f
 .card-media { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
 .card-media img, .card-media video {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; display: block; background: #000;
+  object-fit: contain; display: block;
 }
 .card-preview { z-index: 1; }
 .card-body { padding: 13px 15px 15px; }
@@ -94,7 +94,7 @@ html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); f
 .modal-media { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .modal-media img, .modal-media video {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  display: block; object-fit: cover; background: #000;
+  display: block; object-fit: contain; background: #000;
 }
 .modal-media video { z-index: 1; }
 .modal-body { padding: 22px 26px 28px; }
