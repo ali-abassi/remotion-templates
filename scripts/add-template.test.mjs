@@ -37,6 +37,14 @@ test("copies the family file and what it imports, nothing else, and prints the R
   assert.doesNotMatch(stdout, /install first/);
 });
 
+test("prints the Composition import only when Root.tsx does not have it yet", () => {
+  const dir = project();
+  const line = /^import \{ Composition \} from "remotion";$/m;
+  assert.match(add(dir, "kinetic-impact-sting", "src/templates").stdout, line);
+  writeFileSync(path.join(dir, "src/Root.tsx"), 'import { Composition, Still } from "remotion";');
+  assert.doesNotMatch(add(dir, "kinetic-impact-sting", "src/templates").stdout, line);
+});
+
 test("a second template reuses the shared file it already copied", () => {
   const dir = project();
   assert.equal(add(dir, "kinetic-impact-sting", "src/templates").status, 0);

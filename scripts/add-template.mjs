@@ -143,12 +143,14 @@ const name = template.family
   .map((w) => w[0].toUpperCase() + w.slice(1))
   .join("")
   .replace(/^(?=\d)/, "T");
+const hasComposition =
+  existsSync(root) && /import\s*\{[^}]*\bComposition\b[^}]*\}\s*from\s*["']remotion["']/.test(readFileSync(root, "utf8"));
 const props = JSON.stringify(template.defaultProps ?? {}, null, 2).replace(/\n/g, "\n  ");
 
 console.log(`
 Add to ${show(root)}, at the top:
 
-import { FAMILY_COMPONENTS as ${name} } from "${modulePath.startsWith(".") ? modulePath : `./${modulePath}`}";
+${hasComposition ? "" : 'import { Composition } from "remotion";\n'}import { FAMILY_COMPONENTS as ${name} } from "${modulePath.startsWith(".") ? modulePath : `./${modulePath}`}";
 
 and next to your other <Composition> tags:
 
