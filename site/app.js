@@ -67,20 +67,8 @@ async function loadCatalog() {
     return await catalog;
   } catch (error) {
     catalog = null;
-    showLoadError(`Agent recipe catalog unavailable (${error.message}); template browsing is still available.`);
-    return new Map();
+    throw error;
   }
-}
-
-function fallbackGuide(t) {
-  return {
-    visualRole: "A reusable motion composition for structured visual storytelling.",
-    bestUseCases: ["short-form branded edits", "explainers and social content"],
-    inputs: { required: [], optional: [] },
-    timing: { durationSeconds: t.durationInFrames / t.fps, storyBeats: [] },
-    composability: { worksWith: ["title-cards", "outro-endcards"], sequencePattern: "Establish the subject, reveal the message, hold the takeaway, then resolve.", handoff: "Match the next scene's palette or motion direction." },
-    usageExamples: [], constraints: ["Validate production copy and values before publishing."], customizationNotes: [], agentPrompt: `Use ${t.id} for ${t.description}`,
-  };
 }
 
 // The video has no poster: browsers fetch every poster at once, all 1,000 of them. The lazy picture below it shows instead.
@@ -206,6 +194,7 @@ function showGuide(t, guide) {
   els.modalExamples.innerHTML = guide.usageExamples.map((example) => `<article class="example"><strong>${escapeHtml(example.scenario)}</strong><p>${escapeHtml(example.recipe)}</p><code>${escapeHtml(JSON.stringify(example.props ?? t.defaultProps ?? {}))}</code></article>`).join("");
   els.modalConstraints.innerHTML = guide.constraints.map((constraint) => `<li>${escapeHtml(constraint)}</li>`).join("");
   els.modalAgentPrompt.textContent = guide.agentPrompt;
+  els.copyAgentPrompt.disabled = false;
   els.copyAgentPrompt.onclick = async () => {
     const copied = await copyText(guide.agentPrompt);
     els.copyAgentPrompt.textContent = copied ? "Copied ✓" : "Copy failed";
@@ -244,9 +233,16 @@ function openModal(t, trigger) {
     setCopyStatus(copied ? "Props JSON copied to clipboard." : "Copy failed. Select the JSON text and copy it manually.");
     setTimeout(() => (els.copyProps.textContent = "Copy props JSON"), 1200);
   };
-  loadCatalog().then((guides) => {
-    if (els.modalVideo.dataset.id === t.id) showGuide(t, guides.get(t.id) ?? fallbackGuide(t));
-  });
+  for (const part of [els.modalUseCases, els.modalInputs, els.modalTiming, els.modalComposition, els.modalExamples, els.modalConstraints, els.modalAgentPrompt]) part.textContent = "";
+  els.modalRole.textContent = "Loading the recipe…";
+  els.copyAgentPrompt.disabled = true;
+  loadCatalog()
+    .then((guides) => {
+      if (els.modalVideo.dataset.id === t.id) showGuide(t, guides.get(t.id));
+    })
+    .catch((error) => {
+      if (els.modalVideo.dataset.id === t.id) els.modalRole.textContent = `The recipe could not be loaded (${error.message}). Open the template again to retry.`;
+    });
   els.modal.classList.remove("hidden");
   requestAnimationFrame(() => els.modalClose.focus());
 }
