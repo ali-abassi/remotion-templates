@@ -8,17 +8,24 @@
  * - Customizable colors and sizes
  *
  * Requirements:
- * npm install @remotion/media-utils
+ * npx remotion add @remotion/media-utils
+ *
+ * barCount must be a power of two (32, 64, 128).
+ *
+ * In Root.tsx, with your audio file in public/:
+ * <Composition id="visualizer" component={AudioVisualizerComposition}
+ *   durationInFrames={90} fps={30} width={1280} height={720}
+ *   defaultProps={{ audioSrc: staticFile("music.mp3"), visualizerType: "bars" }} />
  */
 
-import { useCurrentFrame, useVideoConfig, AbsoluteFill, staticFile } from 'remotion';
-import { useAudioData, visualizeAudio } from '@remotion/media-utils';
+import { useCurrentFrame, useVideoConfig, AbsoluteFill } from 'remotion';
+import { useAudioData, visualizeAudio, visualizeAudioWaveform } from '@remotion/media-utils';
 
-interface VisualizerProps {
+type VisualizerProps = {
   audioSrc: string;
   color?: string;
   barCount?: number;
-}
+};
 
 /**
  * Classic bar visualizer (equalizer style)
@@ -65,7 +72,6 @@ export const BarVisualizer: React.FC<VisualizerProps> = ({
               height,
               background: `linear-gradient(180deg, ${color}, hsl(${hue + 240}, 70%, 50%))`,
               borderRadius: 4,
-              transition: 'height 0.05s ease',
             }}
           />
         );
@@ -80,7 +86,7 @@ export const BarVisualizer: React.FC<VisualizerProps> = ({
 export const CircularVisualizer: React.FC<VisualizerProps & { radius?: number }> = ({
   audioSrc,
   color = '#667eea',
-  barCount = 48,
+  barCount = 64,
   radius = 150,
 }) => {
   const frame = useCurrentFrame();
@@ -167,24 +173,25 @@ export const WaveformVisualizer: React.FC<VisualizerProps & { height?: number }>
   height = 200,
 }) => {
   const frame = useCurrentFrame();
-  const { fps, width } = useVideoConfig();
+  const { fps } = useVideoConfig();
   const audioData = useAudioData(audioSrc);
 
   if (!audioData) {
     return null;
   }
 
-  const visualization = visualizeAudio({
+  const visualization = visualizeAudioWaveform({
     fps,
     frame,
     audioData,
     numberOfSamples: barCount,
+    windowInSeconds: 1 / fps,
   });
 
   // Create SVG path
   const points = visualization.map((amp, i) => {
     const x = (i / (barCount - 1)) * 800;
-    const y = 100 + (amp - 0.5) * height * 2;
+    const y = height / 2 + amp * (height / 2);
     return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
   }).join(' ');
 

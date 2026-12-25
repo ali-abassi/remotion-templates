@@ -5,7 +5,6 @@ import {
   NoiseGrainOverlay,
   clampInterp,
   resolvePalette,
-  seededRand,
   type Palette,
 } from "../lib/primitives";
 

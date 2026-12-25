@@ -104,7 +104,7 @@ const Background: React.FC<{ pal: Palette; p: TypographySystemProps; quiet?: boo
   );
 };
 
-const Header: React.FC<{ p: TypographySystemProps; pal: Palette; label?: string }> = ({ p, pal, label = "Typography system" }) => {
+const Header: React.FC<{ p: TypographySystemProps; pal: Palette; label?: string }> = ({ pal, label = "Typography system" }) => {
   const frame = useCurrentFrame();
   const inP = progress(frame, 4, 32);
   return (
@@ -117,7 +117,6 @@ const Header: React.FC<{ p: TypographySystemProps; pal: Palette; label?: string 
 
 const ScaleReveal: React.FC<{ p: TypographySystemProps; pal: Palette }> = ({ p, pal }) => {
   const frame = useCurrentFrame();
-  const enter = progress(frame, 8, 48);
   const exit = progress(frame, 122, 154, easeInOutQuint);
   const items = [
     { label: "Display", size: 112, text: p.title },

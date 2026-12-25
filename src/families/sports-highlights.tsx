@@ -91,7 +91,7 @@ const ScoreboardBug: React.FC<{p: SportsHighlightsProps}> = ({p}) => {
         <div style={{width: 184, background: WHITE, color: INK, display: "grid", placeItems: "center", borderRadius: "18px 0 0 18px"}}>
           <div style={{textAlign: "center"}}><div style={{fontSize: 23, fontWeight: 900, letterSpacing: 4}}>LIVE</div><div style={{fontSize: 31, fontWeight: 800, marginTop: 5}}>{clock}</div></div>
         </div>
-        {[p.homeTeam, p.awayTeam].map((team, i) => (
+        {[p.homeTeam, p.awayTeam].map((team) => (
           <div key={team.name} style={{flex: 1, display: "flex", alignItems: "center", gap: 26, padding: "0 34px", background: `linear-gradient(110deg, ${team.color}, ${team.color}bb)`, borderLeft: "1px solid rgba(255,255,255,.18)"}}>
             <TeamMark team={team} size={66} />
             <div style={{minWidth: 0, flex: 1, fontSize: 29, lineHeight: 1.05, fontWeight: 900, textTransform: "uppercase", letterSpacing: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"}}>{team.name}</div>

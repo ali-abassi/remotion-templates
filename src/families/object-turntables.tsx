@@ -111,7 +111,6 @@ const ObjectShape: React.FC<{
   const c0 = colors[0] ?? pal.primary;
   const c1 = colors[1] ?? pal.secondary;
   const c2 = colors[2] ?? pal.accent;
-  const isMetal = material === "metal";
   const isGlass = material === "glass";
   const sheen = material === "matte" ? "none" : `linear-gradient(105deg, transparent 20%, ${pal.text}55 42%, transparent 58%)`;
   const body = `linear-gradient(${102 + tilt}deg, ${c0} 0%, ${c1}dd 42%, ${c2}cc 68%, ${c0} 100%)`;

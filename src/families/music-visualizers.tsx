@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   GradientMeshBackground,
   clampInterp,
@@ -64,7 +64,7 @@ const Header: React.FC<{ p: MusicVisualizerProps; pal: Palette; compact?: boolea
   </div>
 );
 
-const Footer: React.FC<{ p: MusicVisualizerProps; pal: Palette }> = ({ p, pal }) => (
+const Footer: React.FC<{ p: MusicVisualizerProps; pal: Palette }> = ({ pal }) => (
   <div style={{ position: "absolute", left: 92, right: 92, bottom: 68, display: "flex", alignItems: "center", gap: 20, zIndex: 5 }}>
     <div style={{ height: 4, flex: 1, background: `${pal.text}22`, borderRadius: 4, overflow: "hidden" }}><div style={{ width: "58%", height: "100%", background: `linear-gradient(90deg, ${pal.primary}, ${pal.accent})` }} /></div>
     <div style={{ fontFamily: MONO, color: `${pal.text}88`, fontSize: 15, letterSpacing: "0.12em" }}>LIVE VISUALIZER</div>
@@ -73,8 +73,13 @@ const Footer: React.FC<{ p: MusicVisualizerProps; pal: Palette }> = ({ p, pal })
 
 const SvgBackground: React.FC<{ pal: Palette; url?: string }> = ({ pal, url }) => (
   <>
-    <AbsoluteFill style={{ background: url ? `linear-gradient(${pal.bg}aa, ${pal.bg}dd), url(${url}) center/cover` : pal.bg }} />
-    <GradientMeshBackground palette={pal} blobs={4} speed={0.32} />
+    <AbsoluteFill style={{ background: url ? undefined : pal.bg }}>
+      {url && <>
+        <Img src={url} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        <AbsoluteFill style={{ background: `linear-gradient(${pal.bg}aa, ${pal.bg}dd)` }} />
+      </>}
+    </AbsoluteFill>
+    {!url && <GradientMeshBackground palette={pal} blobs={4} speed={0.32} />}
     <AbsoluteFill style={{ opacity: 0.18, backgroundImage: `linear-gradient(${pal.text}0b 1px, transparent 1px), linear-gradient(90deg, ${pal.text}0b 1px, transparent 1px)`, backgroundSize: "72px 72px" }} />
   </>
 );

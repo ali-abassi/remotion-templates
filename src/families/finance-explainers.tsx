@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, GradientMeshBackground, clampInterp, resolvePalette, type Palette } from "../lib/primitives";
 
 /**
@@ -159,7 +159,7 @@ const BudgetFlow: React.FC<{ p: FinanceProps; pal: Palette }> = ({ p, pal }) => 
 };
 
 const CompoundGrowth: React.FC<{ p: FinanceProps; pal: Palette }> = ({ p, pal }) => {
-  const frame = useCurrentFrame(); const { width } = useVideoConfig();
+  const frame = useCurrentFrame();
   const principal = positive(p.principal, positive(p.amounts?.[0], 1000)); const rate = Math.max(0, safe(p.rate, 0.08)); const years = Math.max(1, safe(p.years, 10)); const contribution = positive(p.monthlyContribution, 100);
   const values = Array.from({ length: 13 }, (_, i) => principal * Math.pow(1 + rate, i * years / 12) + contribution * i * years / 12);
   const progress = ease(frame, 10, 76); const hi = Math.max(...values) * 1.1; const path = values.map((v, i) => `${i === 0 ? "M" : "L"}${(i / 12) * 1100},${550 - (v / hi) * 500}`).join(" ");
@@ -186,7 +186,7 @@ const DebtPaydown: React.FC<{ p: FinanceProps; pal: Palette }> = ({ p, pal }) =>
   return <Panel pal={pal}><div style={{ display: "flex", justifyContent: "space-between", marginBottom: 24 }}><div style={{ color: `${pal.text}76`, fontSize: 17, letterSpacing: "0.13em", textTransform: "uppercase" }}>Balance path</div><div style={{ fontFamily: MONO, fontSize: 27, color: pal.secondary }}>{money(debt * Math.pow(0.86, 5) * t, p, true)} remaining</div></div><div style={{ height: "70%" }}><Bars items={items} pal={pal} p={p} max={debt} /></div><div style={{ marginTop: 27, display: "flex", gap: 12, alignItems: "center", color: `${pal.text}73`, fontSize: 16 }}><span style={{ width: 11, height: 11, borderRadius: 99, background: pal.accent }} /> Principal decreases as each modeled payment lands.</div></Panel>;
 };
 
-const MarketCycle: React.FC<{ p: FinanceProps; pal: Palette }> = ({ p, pal }) => {
+const MarketCycle: React.FC<{ p: FinanceProps; pal: Palette }> = ({ pal }) => {
   const frame = useCurrentFrame(); const t = ease(frame, 8, 75); const width = 1320; const values = Array.from({ length: 50 }, (_, i) => 0.5 + Math.sin(i * 0.24) * 0.27 + Math.sin(i * 0.08) * 0.18); const path = values.map((v, i) => `${i ? "L" : "M"}${(i / 49) * width},${490 - v * 360}`).join(" "); const phases = ["Expansion", "Peak", "Contraction", "Recovery"];
   return <Panel pal={pal} style={{ position: "relative" }}><div style={{ position: "absolute", left: 34, right: 34, top: 62, display: "flex", justifyContent: "space-between", color: `${pal.text}73`, fontSize: 17 }}>{phases.map((x) => <span key={x}>{x}</span>)}</div><svg viewBox={`0 0 ${width} 580`} width="100%" height="100%" style={{ marginTop: 18 }}><path d="M0 490 H1320" stroke={`${pal.text}23`} strokeDasharray="8 12" /><path d={path} fill="none" stroke={pal.primary} strokeWidth="9" strokeLinecap="round" strokeDasharray="1" pathLength="1" strokeDashoffset={1 - t} /><path d={`M0,490 ${path.slice(1)} L1320,490 Z`} fill={`${pal.primary}12`} /></svg><div style={{ position: "absolute", left: 34, right: 34, bottom: 38, display: "flex", justifyContent: "space-between", color: `${pal.text}57`, fontSize: 15 }}><span>Illustrative cycle shape</span><span>Past movement does not predict future results</span></div></Panel>;
 };

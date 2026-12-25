@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Img,
   interpolate,
   spring,
   useCurrentFrame,
@@ -11,7 +12,6 @@ import {
   GradientMeshBackground,
   clampInterp,
   resolvePalette,
-  seededRand,
   stagger,
   type Palette,
 } from "../lib/primitives";
@@ -57,7 +57,8 @@ const FallbackScreen: React.FC<{ pal: Palette; compact?: boolean; imageUrl?: str
   const color = tone === "primary" ? pal.primary : pal.secondary;
   const rows = compact ? 4 : 6;
   return (
-    <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: imageUrl ? `url(${imageUrl}) center / cover no-repeat` : `linear-gradient(145deg, ${pal.bg}, ${color}2b 52%, ${pal.bgAlt ?? pal.bg})`, fontFamily: FONT }}>
+    <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: imageUrl ? undefined : `linear-gradient(145deg, ${pal.bg}, ${color}2b 52%, ${pal.bgAlt ?? pal.bg})`, fontFamily: FONT }}>
+      {imageUrl && <Img src={imageUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
       {!imageUrl && (
         <>
           <div style={{ position: "absolute", inset: 0, opacity: 0.13, backgroundImage: `linear-gradient(${pal.text} 1px, transparent 1px), linear-gradient(90deg, ${pal.text} 1px, transparent 1px)`, backgroundSize: compact ? "28px 28px" : "44px 44px", transform: `translate(${(frame % 44) * -0.3}px, ${(frame % 30) * -0.25}px)` }} />

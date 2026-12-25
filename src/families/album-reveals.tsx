@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { FadeEdges, GradientMeshBackground, NoiseGrainOverlay, resolvePalette, seededRand, type Palette } from "../lib/primitives";
+import { FadeEdges, GradientMeshBackground, NoiseGrainOverlay, resolvePalette, type Palette } from "../lib/primitives";
 
 export type AlbumRevealVariant =
   | "cover-reveal" | "tracklist-scroll" | "vinyl-drop" | "release-date" | "side-a-side-b"

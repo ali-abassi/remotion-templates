@@ -54,7 +54,6 @@ type VariantProps = { p: CreatorUgcProps; pal: Palette };
 const FONT = 'Inter, "Helvetica Neue", Arial, sans-serif';
 const MONO = '"SFMono-Regular", Consolas, "Liberation Mono", monospace';
 const captions = (p: CreatorUgcProps): string[] => p.captions?.length ? p.captions : [p.headline, p.subline, "Save this for later"];
-const cuts = (p: CreatorUgcProps): number[] => p.cuts?.length ? p.cuts : [0, 28, 56, 84];
 
 const CreatorBadge: React.FC<{ p: CreatorUgcProps; pal: Palette; dark?: boolean }> = ({ p, pal, dark = false }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: FONT, color: dark ? pal.bg : pal.text }}>

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { GradientMeshBackground, NoiseGrainOverlay, resolvePalette, seededRand, type Palette } from "../lib/primitives";
 
 /** Shareable vertical podcast clips. Defaults never require audio, images, or network access. */
@@ -54,7 +54,7 @@ const Backdrop: React.FC<{ p: PodcastClipProps; pal: Palette; children: React.Re
 
 const Avatar: React.FC<{ name: string; color: string; portrait?: string; size?: number }> = ({ name, color, portrait, size = 118 }) => (
   <div style={{ width: size, height: size, borderRadius: "50%", overflow: "hidden", flex: "0 0 auto", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", font: `800 ${size * 0.29}px ${FONT}`, background: `linear-gradient(135deg, ${color}, ${color}55)`, border: "3px solid #ffffff44", boxShadow: `0 14px 45px ${color}55` }}>
-    {portrait ? <img src={portrait} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : initials(name)}
+    {portrait ? <Img src={portrait} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : initials(name)}
   </div>
 );
 

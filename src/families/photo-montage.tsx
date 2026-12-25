@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Img,
   interpolate,
   spring,
   useCurrentFrame,
@@ -83,7 +84,7 @@ const Tile: React.FC<{
       }}
     >
       {image ? (
-        <img
+        <Img
           src={image}
           alt=""
           style={{

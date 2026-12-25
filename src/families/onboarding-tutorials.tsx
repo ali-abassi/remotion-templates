@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Img,
   interpolate,
   spring,
   useCurrentFrame,
@@ -77,7 +78,11 @@ const ProductMark: React.FC<{ pal: Palette; name: string; size?: number }> = ({ 
 const AppSurface: React.FC<{ pal: Palette; p: OnboardingTutorialsProps; children?: React.ReactNode; imageUrl?: string; active?: number }> = ({ pal, p, children, imageUrl, active = 0 }) => {
   const nav = ["Home", "Projects", "Activity", "Settings"];
   return (
-    <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", borderRadius: 22, background: imageUrl ? `linear-gradient(180deg, ${pal.bg}20, ${pal.bg}ee 78%), url(${imageUrl}) center/cover` : pal.bg, border: `1px solid ${pal.text}28`, boxShadow: `0 32px 75px ${pal.bg}cc`, fontFamily: FONT }}>
+    <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", borderRadius: 22, background: imageUrl ? undefined : pal.bg, border: `1px solid ${pal.text}28`, boxShadow: `0 32px 75px ${pal.bg}cc`, fontFamily: FONT }}>
+      {imageUrl && <>
+        <Img src={imageUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        <AbsoluteFill style={{ background: `linear-gradient(180deg, ${pal.bg}20, ${pal.bg}ee 78%)` }} />
+      </>}
       <div style={{ position: "absolute", inset: 0, display: "grid", gridTemplateColumns: "190px 1fr" }}>
         <div style={{ padding: "24px 15px", background: `${pal.text}09`, borderRight: `1px solid ${pal.text}19` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 9, color: pal.text, font: `850 15px ${FONT}` }}><ProductMark pal={pal} name={p.productName} size={29} />{p.productName}</div>

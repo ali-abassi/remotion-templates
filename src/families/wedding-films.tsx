@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
 import { FadeEdges, clampInterp, resolvePalette, seededRand, type Palette } from "../lib/primitives";
 
 /** Tasteful cinematic title, photo, and reception beats for wedding films. */

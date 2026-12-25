@@ -1,10 +1,9 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Img,
   interpolate,
-  spring,
   useCurrentFrame,
-  useVideoConfig,
 } from "remotion";
 import type { ComponentType } from "react";
 import { clampInterp, resolvePalette, seededRand, type Palette } from "../lib/primitives";
@@ -72,7 +71,8 @@ const ProceduralScreen: React.FC<{ pal: Palette; imageUrl?: string; compact?: bo
   const r = compact ? 11 : 18;
   const rows = compact ? 4 : 6;
   return (
-    <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: imageUrl ? `url(${imageUrl}) center / cover no-repeat` : `linear-gradient(145deg, ${pal.bgAlt ?? pal.bg}, ${pal.primary}35 55%, ${pal.bg})`, fontFamily: SANS }}>
+    <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: imageUrl ? undefined : `linear-gradient(145deg, ${pal.bgAlt ?? pal.bg}, ${pal.primary}35 55%, ${pal.bg})`, fontFamily: SANS }}>
+      {imageUrl && <Img src={imageUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
       {!imageUrl && <>
         <div style={{ position: "absolute", inset: 0, opacity: 0.12, backgroundImage: `linear-gradient(${pal.text} 1px, transparent 1px), linear-gradient(90deg, ${pal.text} 1px, transparent 1px)`, backgroundSize: compact ? "24px 24px" : "40px 40px", transform: `translate(${-(frame % 40) * 0.25}px, ${-(frame % 32) * 0.2}px)` }} />
         <div style={{ position: "absolute", left: pad, right: pad, top: pad, height: compact ? 24 : 34, display: "flex", alignItems: "center", gap: compact ? 8 : 12 }}>

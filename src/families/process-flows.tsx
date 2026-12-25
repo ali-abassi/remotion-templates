@@ -257,7 +257,7 @@ const ProcessBoard: React.FC<{ p: ProcessFlowsProps; pal: Palette }> = ({ p, pal
   );
 };
 
-const MetricsRail: React.FC<{ steps: ProcessStep[]; pal: Palette }> = ({ steps, pal }) => {
+const MetricsRail: React.FC<{ steps: ProcessStep[]; pal: Palette }> = ({ pal }) => {
   const metrics = [
     ["CYCLE TIME", "48m"],
     ["THROUGHPUT", "2.4k"],

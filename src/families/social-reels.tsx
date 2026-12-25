@@ -51,7 +51,6 @@ export interface SocialReelsProps {
 type VariantProps = { p: SocialReelsProps; pal: Palette };
 const FONT = 'Inter, "Helvetica Neue", Arial, sans-serif';
 const DEFAULT_BEATS = [0, 18, 36, 54, 72, 90];
-const DEFAULT_CAPTIONS = ["Make the ordinary feel electric.", "One idea.", "Many ways to move.", "Built for the scroll."];
 
 const beatFrames = (p: SocialReelsProps): number[] => {
   const values = (p.beatTimes ?? DEFAULT_BEATS).filter((v) => Number.isFinite(v)).map((v) => Math.max(0, v));
@@ -224,7 +223,7 @@ const Listicle: React.FC<VariantProps> = ({ p, pal }) => {
 
 const SplitScreen: React.FC<VariantProps> = ({ p, pal }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const { width } = useVideoConfig();
   const reveal = spring({ frame: frame - 8, fps: 30, config: { damping: 18, stiffness: 105 } });
   const shift = interpolate(reveal, [0, 1], [width * 0.5, 0]);
   return <ReelChrome p={p} pal={pal} progress={frame / 110}>
@@ -242,7 +241,6 @@ const SplitScreen: React.FC<VariantProps> = ({ p, pal }) => {
 
 const Reaction: React.FC<VariantProps> = ({ p, pal }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
   const pulse = 1 + Math.sin(frame * 0.24) * 0.035;
   const pop = spring({ frame: frame - 15, fps: 30, config: { damping: 9, stiffness: 155 } });
   return <ReelChrome p={p} pal={pal} progress={frame / 110}>

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, GradientMeshBackground, clampInterp, resolvePalette, seededRand, type Palette } from "../lib/primitives";
 
 type MapsDataVariant =
@@ -56,7 +56,6 @@ const FALLBACK: RegionDatum[] = [
   { label: "South", value: 35, x: 64, y: 77 },
   { label: "Coast", value: 93, x: 88, y: 74 },
 ];
-const DEFAULT_SCALE = ["#dbeafe", "#60a5fa", "#2563eb", "#1e1b4b"];
 
 const dataOf = (p: MapsDataProps): RegionDatum[] => {
   if (p.regions?.length) return p.regions.slice(0, 18);
@@ -87,7 +86,7 @@ const MapBase: React.FC<{ p: MapsDataProps; pal: Palette; rows: RegionDatum[]; s
       <rect width="1170" height="635" fill={`${pal.bg}35`} /><rect width="1170" height="635" fill="url(#maps-grid)" opacity={shape === "grid" ? .85 : .45} />
       <path d="M0 180 C120 70 210 140 310 82 S520 75 610 170 S800 205 900 98 S1080 100 1170 44 L1170 0 L0 0Z" fill={`${pal.secondary}12`} />
       <path d="M0 570 C160 450 250 550 390 490 S610 440 730 540 S960 560 1170 430 L1170 635 L0 635Z" fill={`${pal.primary}10`} />
-      {Array.from({ length: 20 }, (_, i) => { const x = (i * 71) % 1140; const y = 38 + ((i * 127) % 555); const w = 70 + (i % 4) * 22; const h = 48 + (i % 3) * 19; const v = rows[i % rows.length]?.value ?? 50; const fill = colorAt(rows[i % rows.length], i, rows, scale); return <path key={`cell-${i}`} d={`M${x} ${y} l${w} ${-10 + i % 3 * 12} l${18 + i % 5 * 8} ${h} l${-w + 22} ${h + 12}Z`} fill={`${fill}${shape === "hex" ? "40" : "25"}`} stroke={`${fill}55`} strokeWidth="2" opacity={reveal * (shape === "contour" ? .78 : 1)} />; })}
+      {Array.from({ length: 20 }, (_, i) => { const x = (i * 71) % 1140; const y = 38 + ((i * 127) % 555); const w = 70 + (i % 4) * 22; const h = 48 + (i % 3) * 19; const fill = colorAt(rows[i % rows.length], i, rows, scale); return <path key={`cell-${i}`} d={`M${x} ${y} l${w} ${-10 + i % 3 * 12} l${18 + i % 5 * 8} ${h} l${-w + 22} ${h + 12}Z`} fill={`${fill}${shape === "hex" ? "40" : "25"}`} stroke={`${fill}55`} strokeWidth="2" opacity={reveal * (shape === "contour" ? .78 : 1)} />; })}
       {p.variant === "choropleth-grid" && Array.from({ length: 7 }, (_, i) => <g key={`band-${i}`} opacity={reveal * .9}><rect x={72 + i * 148} y={70 + (i % 2) * 230} width={115} height={150} rx={18} fill={`${scale[(i + 1) % scale.length]}38`} stroke={`${scale[(i + 1) % scale.length]}9c`} strokeWidth="3" /><text x={129 + i * 148} y={153 + (i % 2) * 230} textAnchor="middle" fill={pal.text} fontFamily={MONO} fontSize="16">{String(10 + i * 13)}%</text></g>)}
       {rows.map((row, i) => { const q = point(row, i); const x = q.x / 100 * width; const y = q.y / 100 * height; const enter = clampInterp(frame, [12 + i * 4, 28 + i * 4], [0, 1]); const isFocus = selected(row, i, p); const radius = 12 + Math.sqrt(Math.max(0, row.value)) * 1.1; return <g key={`${row.label}-${i}`} opacity={enter}>
         {(p.variant === "bubble-map" || p.variant === "density-cells") && <><circle cx={x} cy={y} r={radius * 2.1} fill={colorAt(row, i, rows, scale)} opacity=".12" filter="url(#maps-glow)" /><circle cx={x} cy={y} r={radius} fill={colorAt(row, i, rows, scale)} opacity=".78" stroke={pal.text} strokeWidth="3" /></>}

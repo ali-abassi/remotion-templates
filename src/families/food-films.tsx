@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { FadeEdges, resolvePalette, seededRand, type Palette } from "../lib/primitives";
+import { resolvePalette, type Palette } from "../lib/primitives";
 
 type FoodVariant =
   | "ingredient-pour"
@@ -47,7 +47,6 @@ const fallbackNutrition = [
   { label: "Carbs", value: "36 g", amount: 0.58 },
 ];
 
-const cssColor = (color: string, alpha: string) => `${color}${alpha}`;
 
 const Grain: React.FC<{ pal: Palette }> = ({ pal }) => (
   <div
@@ -86,7 +85,7 @@ const Label: React.FC<{ children: React.ReactNode; pal: Palette; accent: string 
   <div style={{ display: "flex", alignItems: "center", gap: 12, color: pal.text, font: `700 13px ${MONO}`, letterSpacing: "0.17em" }}><span style={{ width: 30, height: 2, background: accent }} />{children}</div>
 );
 
-const Frame: React.FC<{ p: FoodFilmsProps; pal: Palette; children: React.ReactNode; dark?: boolean }> = ({ p, pal, children, dark = false }) => {
+const Frame: React.FC<{ p: FoodFilmsProps; pal: Palette; children: React.ReactNode; dark?: boolean }> = ({ pal, children, dark = false }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const opacity = Math.min(

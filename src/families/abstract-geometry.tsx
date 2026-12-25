@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { resolvePalette, seededRand } from "../lib/primitives";
 
 /** Procedural geometric motion studies. Every shape is generated locally for deterministic renders. */

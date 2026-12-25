@@ -146,7 +146,6 @@ const IdentityOpen: React.FC<{ p: BrandSystemProps; pal: Palette }> = ({ p, pal 
 
 const LogoToSystem: React.FC<{ p: BrandSystemProps; pal: Palette }> = ({ p, pal }) => {
   const frame = useCurrentFrame();
-  const colors = p.colors?.length ? p.colors : [pal.accent, pal.primary, pal.secondary, pal.text];
   const items = ["Mark", "Wordmark", "Clearspace", "Lockup"];
   return (
     <AbsoluteFill style={{ padding: "138px 126px 92px" }}>

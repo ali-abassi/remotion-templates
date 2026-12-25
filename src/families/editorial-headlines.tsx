@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, clampInterp, resolvePalette, type Palette } from "../lib/primitives";
 
 /**
@@ -83,13 +83,16 @@ const Backdrop: React.FC<{
           position: "absolute",
           inset: 0,
           backgroundImage: image
-            ? `linear-gradient(90deg, ${base}ee 0%, ${base}88 48%, transparent 100%), url(${image})`
+            ? undefined
             : `radial-gradient(circle at 82% 15%, ${(accent ?? pal.accent)}22, transparent 30%), repeating-linear-gradient(0deg, transparent 0 43px, ${text}08 44px)`,
-          backgroundSize: image ? "cover" : undefined,
-          backgroundPosition: image ? "center" : undefined,
           opacity: image ? 0.7 : 1,
         }}
-      />
+      >
+        {image && <>
+          <Img src={image} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+          <AbsoluteFill style={{ background: `linear-gradient(90deg, ${base}ee 0%, ${base}88 48%, transparent 100%)` }} />
+        </>}
+      </div>
       <div style={{ position: "absolute", inset: 0, opacity: 0.08, transform: `translateX(${(frame % 28) - 28}px)`, backgroundImage: `linear-gradient(90deg, ${text} 1px, transparent 1px)`, backgroundSize: "28px 28px" }} />
       {children}
     </AbsoluteFill>

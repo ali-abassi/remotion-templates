@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, GradientMeshBackground, clampInterp, resolvePalette, seededRand, type Palette } from "../lib/primitives";
 
 /** FAMILY: app-install-ads — ten mobile-acquisition narratives with procedural defaults. */
@@ -69,7 +69,8 @@ const Phone: React.FC<{ pal: Palette; imageUrl?: string; scale?: number; tilt?: 
   const w = (tablet ? 390 : 282) * scale;
   const h = (tablet ? 550 : 570) * scale;
   return <div style={{ width: w, height: h, padding: 12 * scale, boxSizing: "border-box", borderRadius: (tablet ? 38 : 48) * scale, background: "linear-gradient(135deg,#b7bec8,#171a21 43%,#6c7380)", boxShadow: `0 45px 90px ${pal.bg}cc`, transform: `rotate(${tilt}deg)`, flex: `0 0 ${w}px` }}>
-    <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", borderRadius: (tablet ? 28 : 39) * scale, border: `${2 * scale}px solid #050608`, background: imageUrl ? `url(${imageUrl}) center / cover no-repeat` : `linear-gradient(145deg, ${pal.bg}, ${pal.primary}36 55%, ${pal.secondary}24)`, fontFamily: FONT }}>
+    <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", borderRadius: (tablet ? 28 : 39) * scale, border: `${2 * scale}px solid #050608`, background: imageUrl ? undefined : `linear-gradient(145deg, ${pal.bg}, ${pal.primary}36 55%, ${pal.secondary}24)`, fontFamily: FONT }}>
+      {imageUrl && <Img src={imageUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
       {!tablet && <div style={{ position: "absolute", zIndex: 3, top: 9 * scale, left: "50%", transform: "translateX(-50%)", width: 84 * scale, height: 21 * scale, borderRadius: 20 * scale, background: "#050608" }} />}
       {!imageUrl && <><div style={{ position: "absolute", left: "10%", right: "10%", top: "14%", height: 10 * scale, borderRadius: 9, background: `${pal.text}8a` }} /><div style={{ position: "absolute", left: "10%", top: "21%", width: "54%", height: 5 * scale, borderRadius: 9, background: `${pal.text}42` }} /><div style={{ position: "absolute", left: "10%", right: "10%", top: "30%", bottom: "13%", display: "grid", gridTemplateColumns: "1.4fr .6fr", gap: 10 * scale }}><div style={{ borderRadius: 12 * scale, background: `linear-gradient(145deg, ${pal.primary}cf, ${pal.accent}77)` }} /><div style={{ display: "grid", gap: 8 * scale }}>{[0, 1, 2, 3].map(i => <div key={i} style={{ borderRadius: 7 * scale, background: `${pal.text}${i === 0 ? "2c" : "13"}`, border: `1px solid ${pal.text}20` }} />)}</div></div></>}
       {children}

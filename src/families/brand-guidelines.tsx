@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { ComponentType, CSSProperties } from "react";
 import { clampInterp, resolvePalette, type Palette } from "../lib/primitives";
 
@@ -40,7 +40,6 @@ export interface BrandGuidelinesProps {
 type VariantProps = { p: BrandGuidelinesProps; pal: Palette };
 const SANS = 'Inter, "Helvetica Neue", Arial, sans-serif';
 const MONO = '"SFMono-Regular", Consolas, "Liberation Mono", monospace';
-const SERIF = 'Georgia, "Times New Roman", serif';
 
 const DEFAULT_COLORS = ["#171717", "#f5f1e8", "#e85d3f", "#4f6d7a", "#f2c14e"];
 const DEFAULT_EXAMPLES = ["Clear over clever", "Warm, direct, useful", "Make the next step obvious"];
@@ -63,7 +62,7 @@ const LogoMark: React.FC<{ p: BrandGuidelinesProps; pal: Palette; size?: number;
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 18, opacity: t, transform: `translateY(${rise(frame, 8, 28)}px)`, color }}>
       <div style={{ width: size, height: size, borderRadius: size * 0.23, border: `2px solid ${inverted ? pal.bg : pal.accent}`, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", background: inverted ? pal.text : `${pal.primary}28`, boxShadow: `0 12px 32px ${pal.bg}66` }}>
-        {p.logoUrl ? <img src={p.logoUrl} alt="" style={{ width: "72%", height: "72%", objectFit: "contain" }} /> : <span style={{ font: `900 ${Math.round(size * 0.27)}px ${SANS}`, letterSpacing: "-0.08em" }}>{safe(p.brandName, "N") .slice(0, 2).toUpperCase()}</span>}
+        {p.logoUrl ? <Img src={p.logoUrl} alt="" style={{ width: "72%", height: "72%", objectFit: "contain" }} /> : <span style={{ font: `900 ${Math.round(size * 0.27)}px ${SANS}`, letterSpacing: "-0.08em" }}>{safe(p.brandName, "N") .slice(0, 2).toUpperCase()}</span>}
       </div>
       <div>
         <div style={{ font: `850 ${Math.max(22, size * 0.28)}px ${SANS}`, letterSpacing: "-0.045em" }}>{safe(p.brandName, "Northstar")}</div>
@@ -96,12 +95,17 @@ const StageFit: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <div style={{ position: "absolute", left: "50%", top: "50%", width: 1920, height: 1080, transform: `translate(-50%, -50%) scale(${fit})`, transformOrigin: "center center" }}>{children}</div>;
 };
 
+// `background` takes a colour ("#111", "rgb(...)", "black") or the address of a picture.
+const isColour = (value: string) => /^(#|[a-z-]+\(|[a-z]+$)/i.test(value.trim());
+
 const Base: React.FC<VariantProps & { children: React.ReactNode; eyebrow?: string; light?: boolean }> = ({ p, pal, children, eyebrow, light = false }) => {
   const frame = useCurrentFrame();
-  const bg = p.background ? (p.background.startsWith("#") || p.background.startsWith("rgb") ? p.background : `url(${p.background}) center / cover`) : pal.bg;
+  const picture = p.background && !isColour(p.background) ? p.background : undefined;
+  const bg = picture ? undefined : p.background || pal.bg;
   const accent = p.accentColor || pal.accent;
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: bg, color: light ? pal.bg : pal.text, fontFamily: SANS }}>
+      {picture && <Img src={picture} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
       {!p.background && <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 78% 24%, ${pal.primary}28, transparent 32%), linear-gradient(135deg, ${pal.bg}, ${pal.bgAlt ?? pal.bg})` }} />}
       <div style={{ position: "absolute", inset: 0, opacity: .07, backgroundImage: `linear-gradient(${light ? pal.bg : pal.text} 1px, transparent 1px), linear-gradient(90deg, ${light ? pal.bg : pal.text} 1px, transparent 1px)`, backgroundSize: "78px 78px", transform: `translate(${-(frame % 78) * .12}px, ${-(frame % 60) * .1}px)` }} />
       <StageFit>
@@ -149,7 +153,7 @@ const TypeRules: React.FC<VariantProps> = ({ p, pal }) => {
 
 const PhotographyRules: React.FC<VariantProps> = ({ p, pal }) => {
   const frame = useCurrentFrame(); const t = fade(frame, 9, 28); const examples = (p.examples?.length ? p.examples : DEFAULT_EXAMPLES).slice(0, 3);
-  const tile = (good: boolean, i: number) => <div key={`${good}-${i}`} style={{ position: "relative", height: 142, borderRadius: 12, overflow: "hidden", background: good ? `linear-gradient(${120 + i * 18}deg, ${pal.primary}, ${pal.secondary} 52%, ${pal.accent})` : `linear-gradient(25deg, ${pal.text}22, ${pal.primary}55)`, filter: good ? undefined : "saturate(.35)", transform: `translateY(${good ? Math.sin(frame * .04 + i) * 3 : 0}px)` }}>{p.logoUrl && good && <img src={p.logoUrl} alt="" style={{ position: "absolute", inset: "18%", width: "64%", height: "64%", objectFit: "contain", opacity: .5 }} />}<div style={{ position: "absolute", left: 14, bottom: 12, color: good ? "#fff" : `${pal.text}bc`, font: `800 12px ${MONO}` }}>{good ? "DO / HUMAN + TEXTURED" : "DON'T / GENERIC + FLAT"}</div></div>;
+  const tile = (good: boolean, i: number) => <div key={`${good}-${i}`} style={{ position: "relative", height: 142, borderRadius: 12, overflow: "hidden", background: good ? `linear-gradient(${120 + i * 18}deg, ${pal.primary}, ${pal.secondary} 52%, ${pal.accent})` : `linear-gradient(25deg, ${pal.text}22, ${pal.primary}55)`, filter: good ? undefined : "saturate(.35)", transform: `translateY(${good ? Math.sin(frame * .04 + i) * 3 : 0}px)` }}>{p.logoUrl && good && <Img src={p.logoUrl} alt="" style={{ position: "absolute", inset: "18%", width: "64%", height: "64%", objectFit: "contain", opacity: .5 }} />}<div style={{ position: "absolute", left: 14, bottom: 12, color: good ? "#fff" : `${pal.text}bc`, font: `800 12px ${MONO}` }}>{good ? "DO / HUMAN + TEXTURED" : "DON'T / GENERIC + FLAT"}</div></div>;
   return <Base p={p} pal={pal} eyebrow="06 / PHOTOGRAPHY"><div style={{ position: "absolute", left: "8%", top: "39%", width: "84%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>{[true, false].map((good) => <Panel key={String(good)} pal={pal} style={{ padding: 24, borderColor: good ? `${pal.accent}77` : "#ff557077" }}><div style={{ color: good ? pal.accent : "#ff5570", font: `800 12px ${MONO}`, letterSpacing: ".16em" }}>{good ? "DO / POINT OF VIEW" : "DON'T / VISUAL NOISE"}</div><div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginTop: 22, opacity: t }}>{[0, 1, 2].map((i) => tile(good, i))}</div><div style={{ marginTop: 16, color: `${pal.text}8c`, font: `14px ${SANS}` }}>{good ? examples[0] : "Avoid stock-photo sameness."}</div></Panel>)}</div></Base>;
 };
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, clampInterp, resolvePalette, seededRand, type Palette } from "../lib/primitives";
 
 /** Travel-specific cinematic sequence grammar with procedural, asset-free defaults. */
@@ -69,7 +69,9 @@ const Photo: React.FC<{ index: number; p: TravelFilmsProps; pal: Palette; style?
   const fallback = `radial-gradient(circle at ${18 + a * 64}% ${22 + b * 50}%, ${colors[(index + 1) % colors.length]}dd 0%, transparent 31%), linear-gradient(${105 + c * 110}deg, ${colors[index % colors.length]}, ${colors[(index + 2) % colors.length]} 54%, ${pal.bg})`;
   const zoom = 1.04 + clampInterp(frame, [0, 180], [0, .08]);
   return <div style={{ position: "relative", overflow: "hidden", background: fallback, ...style }}>
-    <div style={{ position: "absolute", inset: "-7%", transform: `scale(${zoom}) translate(${Math.sin(frame * .008 + index) * 1.8}%, ${Math.cos(frame * .006 + index) * 1.4}%)`, backgroundImage: image ? `url(${image})` : fallback, backgroundSize: "cover", backgroundPosition: "center", filter: image ? "saturate(.92)" : "none" }} />
+    <div style={{ position: "absolute", inset: "-7%", transform: `scale(${zoom}) translate(${Math.sin(frame * .008 + index) * 1.8}%, ${Math.cos(frame * .006 + index) * 1.4}%)`, backgroundImage: image ? undefined : fallback, backgroundSize: "cover", backgroundPosition: "center", filter: image ? "saturate(.92)" : "none" }}>
+      {image && <Img src={image} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
+    </div>
     <div style={{ position: "absolute", inset: 0, background: `linear-gradient(145deg, transparent 35%, rgba(0,0,0,${darken}) 100%)` }} />
     {label && <div style={{ position: "absolute", left: 24, bottom: 20, color: pal.text, fontFamily: MONO, fontSize: 13, letterSpacing: ".14em", textTransform: "uppercase", textShadow: "0 2px 10px #000" }}>{label}</div>}
   </div>;

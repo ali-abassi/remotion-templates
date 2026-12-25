@@ -177,7 +177,7 @@ const MultiCursor: React.FC<VariantProps> = ({ p, pal }) => {
   return <AbsoluteFill style={{ padding: "83px 100px", boxSizing: "border-box" }}>
     <div style={{ width: 550 }}><Caption pal={pal} title={p.title} subtitle={p.subtitle} eyebrow="MULTI / CURSOR" /></div>
     <div style={{ position: "absolute", left: 310, top: 220, width: 1300, height: 700 }}><UiChrome pal={pal}><UiSurface pal={pal} labels={p.labels ?? ["Design", "Growth", "Ops", "Shared"]} /></UiChrome>
-      {cursors.map((cursor, idx) => { const phase = ((frame + cursor.offset) / 42) % points.length; const i = Math.floor(phase); const local = phase - i; const from = points[i]; const to = points[(i + 1) % points.length]; return <CursorIcon key={cursor.label} pal={pal} color={cursor.color} x={interpolate(local, [0, 1], [from[0], to[0]])} y={interpolate(local, [0, 1], [from[1], to[1]])} label={cursor.label} scale={.82} />; })}
+      {cursors.map((cursor) => { const phase = ((frame + cursor.offset) / 42) % points.length; const i = Math.floor(phase); const local = phase - i; const from = points[i]; const to = points[(i + 1) % points.length]; return <CursorIcon key={cursor.label} pal={pal} color={cursor.color} x={interpolate(local, [0, 1], [from[0], to[0]])} y={interpolate(local, [0, 1], [from[1], to[1]])} label={cursor.label} scale={.82} />; })}
     </div>
     <div style={{ position: "absolute", right: 115, bottom: 74, display: "flex", gap: 18 }}>{cursors.map(c => <span key={c.label} style={{ color: c.color, font: `750 14px ${FONT}` }}>● {c.label}</span>)}</div>
   </AbsoluteFill>;
@@ -187,7 +187,6 @@ const KeyboardCursor: React.FC<VariantProps> = ({ p, pal }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({ frame: frame - 8, fps, config: { damping: 16, stiffness: 100 } });
-  const key = p.keyHint ?? "⌘ K";
   const keys = ["⌘", "K", "↵"];
   return <AbsoluteFill style={{ padding: "92px 115px", boxSizing: "border-box" }}>
     <div style={{ width: 570 }}><Caption pal={pal} title={p.title} subtitle={p.subtitle} eyebrow="KEYBOARD / CURSOR" /></div>

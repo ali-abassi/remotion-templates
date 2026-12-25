@@ -2,7 +2,6 @@ import React from "react";
 import {
   AbsoluteFill,
   interpolate,
-  spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -11,7 +10,6 @@ import {
   GradientMeshBackground,
   clampInterp,
   resolvePalette,
-  seededRand,
   type Palette,
 } from "../lib/primitives";
 
@@ -76,19 +74,7 @@ const DEFAULT_LOGS = [
   "15:42:08  INFO   watching for changes",
 ];
 
-const splitText = (value: string, fallback: string[]): string[] => {
-  const items = value.split("|").map((item) => item.trim()).filter(Boolean);
-  return items.length ? items : fallback;
-};
 
-const ProgressLabel: React.FC<{ pal: Palette; label: string; frame: number; delay?: number }> = ({ pal, label, frame, delay = 0 }) => {
-  const opacity = clampInterp(frame, [delay, delay + 16], [0, 1]);
-  return (
-    <div style={{ opacity, color: pal.accent, font: `800 15px ${MONO}`, letterSpacing: "0.18em", textTransform: "uppercase" }}>
-      {label}
-    </div>
-  );
-};
 
 const Intro: React.FC<{ pal: Palette; p: CodeProductDemosProps; align?: "left" | "center"; compact?: boolean }> = ({ pal, p, align = "left", compact = false }) => {
   const frame = useCurrentFrame();
@@ -118,12 +104,12 @@ const SyntaxLine: React.FC<{ line: string; index: number; pal: Palette; highligh
   const keyword = light ? "#7a3b9b" : pal.secondary;
   const stringColor = light ? "#1e765c" : "#9ee493";
   const numberColor = light ? "#a25e17" : pal.accent;
-  const pieces = line.split(/(\"[^\"]*\"|'[^']*'|\b(?:const|return|await|async|import|from|export|new|if|else|true|false)\b|\b\d+(?:\.\d+)?\b)/g);
+  const pieces = line.split(/("[^"]*"|'[^']*'|\b(?:const|return|await|async|import|from|export|new|if|else|true|false)\b|\b\d+(?:\.\d+)?\b)/g);
   return (
     <div style={{ minHeight: 30, display: "flex", alignItems: "center", padding: "0 16px", boxSizing: "border-box", background: highlighted ? `${pal.accent}${light ? "18" : "20"}` : "transparent", borderLeft: highlighted ? `3px solid ${pal.accent}` : "3px solid transparent", font: `500 17px/1.55 ${MONO}`, whiteSpace: "pre" }}>
       {lineNumbers && <span style={{ width: 34, marginRight: 17, textAlign: "right", color: muted, fontSize: 14, userSelect: "none" }}>{String(index + 1).padStart(2, "0")}</span>}
       <span>{pieces.map((piece, i) => {
-        const isString = /^['\"]/.test(piece);
+        const isString = /^['"]/.test(piece);
         const isKeyword = /^(const|return|await|async|import|from|export|new|if|else|true|false)$/.test(piece);
         const isNumber = /^\d/.test(piece);
         return <span key={`${index}-${i}`} style={{ color: isString ? stringColor : isKeyword ? keyword : isNumber ? numberColor : base }}>{piece}</span>;

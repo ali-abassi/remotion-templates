@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, GradientMeshBackground, clampInterp, resolvePalette, stagger, type Palette } from "../lib/primitives";
 
 /** Responsive layout choreography: original, asset-free UI proof templates. */
@@ -68,7 +68,7 @@ const PageContent: React.FC<{ pal: Palette; p: ResponsiveDesignProps; mode?: "de
     <div style={{ width: mode === "mobile" ? "88%" : "64%", fontSize: (mode === "mobile" ? 20 : 31) * textScale, fontWeight: 900, lineHeight: 1, letterSpacing: "-.05em" }}>{p.title}</div>
     <div style={{ width: mode === "mobile" ? "96%" : "58%", height: mode === "mobile" ? 6 : 9, marginTop: 11, borderRadius: 9, background: `${pal.text}40` }} />
     <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: mode === "mobile" ? 9 : 14, marginTop: mode === "mobile" ? 22 : 34 }}>
-      {metrics.slice(0, 3).map((metric, i) => <div key={metric} style={{ minHeight: mode === "mobile" ? 65 : 92, padding: mode === "mobile" ? 10 : 15, borderRadius: mode === "mobile" ? 9 : 13, background: `${pal.text}0d`, border: `1px solid ${pal.text}20` }}><div style={{ color: pal.accent, font: `850 ${mode === "mobile" ? 15 : 22}px ${MONO}` }}>{metric}</div><div style={{ marginTop: 7, width: "75%", height: 5, borderRadius: 5, background: `${pal.text}35` }} /></div>)}
+      {metrics.slice(0, 3).map((metric) => <div key={metric} style={{ minHeight: mode === "mobile" ? 65 : 92, padding: mode === "mobile" ? 10 : 15, borderRadius: mode === "mobile" ? 9 : 13, background: `${pal.text}0d`, border: `1px solid ${pal.text}20` }}><div style={{ color: pal.accent, font: `850 ${mode === "mobile" ? 15 : 22}px ${MONO}` }}>{metric}</div><div style={{ marginTop: 7, width: "75%", height: 5, borderRadius: 5, background: `${pal.text}35` }} /></div>)}
     </div>
     <div style={{ display: "grid", gridTemplateColumns: mode === "mobile" ? "1fr" : "1.35fr .65fr", gap: mode === "mobile" ? 10 : 16, marginTop: mode === "mobile" ? 12 : 18, height: mode === "mobile" ? 155 : 240 }}>
       <div style={{ borderRadius: mode === "mobile" ? 9 : 14, background: `linear-gradient(145deg, ${pal.primary}b8, ${pal.secondary}70)`, position: "relative", overflow: "hidden" }}><div style={{ position: "absolute", inset: "45% 0 auto", height: 1, background: `${pal.text}77`, transform: "rotate(-8deg)" }} /><div style={{ position: "absolute", left: "20%", top: "24%", width: "58%", height: 3, background: pal.text, transform: "rotate(-8deg)" }} /></div>
@@ -134,17 +134,21 @@ const ImageArtDirection: React.FC<{ p: ResponsiveDesignProps; pal: Palette }> = 
   const frame = useCurrentFrame();
   const t = clampInterp(frame, [15, 95], [0, 1]);
   const wideBackground = p.screenshotUrl
-    ? `url(${p.screenshotUrl}) center / cover`
+    ? undefined
     : `linear-gradient(110deg, ${pal.primary}, ${pal.secondary} 48%, ${pal.accent})`;
   const narrowBackground = p.secondaryImageUrl
-    ? `url(${p.secondaryImageUrl}) center / cover`
+    ? undefined
     : `radial-gradient(circle at 70% 35%, ${pal.accent}, ${pal.primary} 34%, ${pal.bg} 80%)`;
   return (
     <AbsoluteFill style={{ padding: "78px 100px", boxSizing: "border-box" }}>
       <Heading pal={pal} p={p} width={480} />
       <div style={{ position: "absolute", left: 650, top: 190, width: 1040, height: 650, borderRadius: 24, overflow: "hidden", border: `1px solid ${pal.text}35`, background: pal.bg }}>
-        <div style={{ position: "absolute", inset: 0, opacity: 1 - t, background: wideBackground }} />
-        <div style={{ position: "absolute", inset: 0, opacity: t, background: narrowBackground }} />
+        <div style={{ position: "absolute", inset: 0, opacity: 1 - t, background: wideBackground }}>
+          {p.screenshotUrl && <Img src={p.screenshotUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
+        </div>
+        <div style={{ position: "absolute", inset: 0, opacity: t, background: narrowBackground }}>
+          {p.secondaryImageUrl && <Img src={p.secondaryImageUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
+        </div>
         <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${pal.bg}00 55%, ${pal.bg}cc)` }} />
         <div style={{ position: "absolute", left: 34, bottom: 32, color: pal.text, font: `800 15px ${MONO}` }}>{t > .5 ? "MOBILE CROP / ART-DIRECTED" : "DESKTOP CROP / WIDE FOCAL"}</div>
         <div style={{ position: "absolute", right: 34, bottom: 32, width: 170, height: 4, background: `${pal.text}55` }}>

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, clampInterp, resolvePalette, type Palette } from "../lib/primitives";
 
 /**
@@ -241,7 +241,7 @@ const SplitQuote: React.FC<{ p: QuoteCardsPremiumProps; pal: Palette }> = ({ p, 
   // Keep the editorial scale, but reserve enough vertical room for custom copy.
   const quoteSize = p.quote.length > 110 ? 40 : p.quote.length > 78 ? 48 : 56;
   const side = p.imageUrl ? (
-    <img src={p.imageUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.86 }} />
+    <Img src={p.imageUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.86 }} />
   ) : (
     <div style={{ width: "100%", height: "100%", background: `linear-gradient(145deg, ${pal.primary}, ${pal.bg} 66%, ${pal.accent})` }} />
   );
@@ -262,7 +262,7 @@ const QuoteOverPhoto: React.FC<{ p: QuoteCardsPremiumProps; pal: Palette }> = ({
   const progress = clampInterp(frame, [0, 40], [0, 1]);
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
-      {p.imageUrl ? <img src={p.imageUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.12 - progress * 0.06})` }} /> : <AbsoluteFill style={{ background: `linear-gradient(120deg, ${pal.primary}, ${pal.bg} 54%, ${pal.accent})`, transform: `scale(${1.12 - progress * 0.06})` }} />}
+      {p.imageUrl ? <Img src={p.imageUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.12 - progress * 0.06})` }} /> : <AbsoluteFill style={{ background: `linear-gradient(120deg, ${pal.primary}, ${pal.bg} 54%, ${pal.accent})`, transform: `scale(${1.12 - progress * 0.06})` }} />}
       <AbsoluteFill style={{ background: "linear-gradient(90deg, #000000bb, #00000038 65%, #00000088)" }} />
       <div style={{ position: "relative", width: "72%", color: "#fff", textAlign: "center" }}>
         <div style={{ fontFamily: MONO, fontSize: 18, letterSpacing: "0.24em", color: "#ffffffcc" }}>AN OBSERVATION</div>
@@ -361,7 +361,7 @@ const QuoteToLogo: React.FC<{ p: QuoteCardsPremiumProps; pal: Palette }> = ({ p,
         <div style={{ marginTop: 34, color: pal.secondary, fontFamily: SANS, fontSize: 21 }}>{p.author} · {p.source}</div>
       </div>
       <div style={{ opacity: logoIn, transform: `scale(${0.82 + logoIn * 0.18})`, textAlign: "center" }}>
-        {p.logoUrl ? <img src={p.logoUrl} alt="" style={{ maxWidth: 330, maxHeight: 150, objectFit: "contain" }} /> : <div style={{ color: pal.text, fontFamily: SANS, fontSize: 64, fontWeight: 800, letterSpacing: "-0.06em" }}>{p.source || "STUDIO"}</div>}
+        {p.logoUrl ? <Img src={p.logoUrl} alt="" style={{ maxWidth: 330, maxHeight: 150, objectFit: "contain" }} /> : <div style={{ color: pal.text, fontFamily: SANS, fontSize: 64, fontWeight: 800, letterSpacing: "-0.06em" }}>{p.source || "STUDIO"}</div>}
         <div style={{ width: 90, height: 4, margin: "25px auto 0", background: accent(p, pal) }} />
       </div>
     </AbsoluteFill>

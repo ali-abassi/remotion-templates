@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, GradientMeshBackground, clampInterp, resolvePalette, type Palette } from "../lib/primitives";
 
 /**
@@ -100,7 +100,7 @@ const Panel: React.FC<{ pal: Palette; children: React.ReactNode; style?: React.C
   <div style={{ background: `linear-gradient(145deg, ${text(pal, "12")}, ${text(pal, "05")} 72%)`, border: `1px solid ${text(pal, "20")}`, borderRadius: 26, boxShadow: `0 24px 70px ${pal.bg}99`, ...style }}>{children}</div>
 );
 
-const Reveal: React.FC<{ index: number; count: number; speed: number; children: React.ReactNode }> = ({ index, count, speed, children }) => {
+const Reveal: React.FC<{ index: number; count: number; speed: number; children: React.ReactNode }> = ({ index, speed, children }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const progress = spring({ frame: Math.max(0, frame - index * 5 / Math.max(.25, speed)), fps, config: { damping: 18, stiffness: 120, mass: .8 } });
@@ -126,7 +126,7 @@ const IconStatGrid: React.FC<{ facts: InfographicFact[]; pal: Palette; accent: s
   </div>
 );
 
-const Comparison: React.FC<{ facts: InfographicFact[]; pal: Palette; accent: string; speed: number }> = ({ facts, pal, accent, speed }) => {
+const Comparison: React.FC<{ facts: InfographicFact[]; pal: Palette; accent: string; speed: number }> = ({ facts, pal, accent }) => {
   const frame = useCurrentFrame();
   const values = facts.slice(0, 6);
   const max = maxOf(values);

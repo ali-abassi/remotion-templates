@@ -12,15 +12,22 @@
  * <FadeTransition progress={0.5}>
  *   <YourScene />
  * </FadeTransition>
+ *
+ * In Root.tsx:
+ * const Scene = () => (
+ *   <TransitionWrapper type="glitch"><YourScene /></TransitionWrapper>
+ * );
+ * <Composition id="scene" component={Scene}
+ *   durationInFrames={90} fps={30} width={1280} height={720} />
  */
 
 import React from 'react';
-import { useCurrentFrame, useVideoConfig, interpolate, AbsoluteFill } from 'remotion';
+import { useCurrentFrame, useVideoConfig, interpolate, random, AbsoluteFill } from 'remotion';
 
-interface TransitionProps {
+type TransitionProps = {
   children: React.ReactNode;
   progress: number; // 0 to 1, where 0 = fully visible, 1 = fully exited
-}
+};
 
 /**
  * Simple fade out transition
@@ -134,9 +141,9 @@ export const GlitchTransition: React.FC<TransitionProps> = ({ children, progress
   const offsetX = isGlitching ? Math.sin(frame * 2) * 20 * glitchIntensity : 0;
   const skewX = isGlitching ? Math.cos(frame * 3) * 5 * glitchIntensity : 0;
 
-  // Random slice effect
-  const sliceHeight = isGlitching ? Math.random() * 100 : 0;
-  const sliceOffset = isGlitching ? (Math.random() - 0.5) * 40 * glitchIntensity : 0;
+  // Random slice effect, seeded so every render of a frame looks the same
+  const sliceHeight = isGlitching ? random(`glitch-slice-${frame}`) * 100 : 0;
+  const sliceOffset = isGlitching ? (random(`glitch-offset-${frame}`) - 0.5) * 40 * glitchIntensity : 0;
 
   const opacity = interpolate(progress, [0, 0.9, 1], [1, 1, 0]);
 

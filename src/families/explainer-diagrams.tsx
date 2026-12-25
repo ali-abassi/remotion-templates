@@ -133,7 +133,6 @@ export const ExplainerDiagramsTemplate: React.FC<ExplainerDiagramsProps> = (prop
   const cameraProgress = props.cameraPath === "focus" ? clampInterp(frame, [20, durationInFrames * 0.64], [0, 1]) : props.cameraPath === "drift" ? clampInterp(frame, [0, durationInFrames], [0, 1]) : 0;
   const cameraX = props.cameraPath === "focus" ? interpolate(cameraProgress, [0, 1], [0, -95]) : Math.sin(frame * 0.008) * 8;
   const cameraY = props.cameraPath === "focus" ? interpolate(cameraProgress, [0, 1], [0, -42]) : Math.cos(frame * 0.007) * 5;
-  const edgeLength = 940;
   const fade = clampInterp(frame, [0, 18], [0, 1]);
   return (
     <AbsoluteFill style={{ backgroundColor: pal.bg, color: pal.text, fontFamily: FONT, overflow: "hidden" }}>
@@ -158,7 +157,6 @@ export const ExplainerDiagramsTemplate: React.FC<ExplainerDiagramsProps> = (prop
                   const to = byId.get(edge.to) ?? points[(i + 1) % points.length];
                   if (!from || !to) return null;
                   const active = edge.from === focus || edge.to === focus;
-                  const length = Math.hypot(to.x! - from.x!, to.y! - from.y!);
                   const progress = clampInterp(frame, [18 + i * 5, 42 + i * 5], [0, 1]);
                   return <g key={`${edge.from}-${edge.to}-${i}`} opacity={progress}>
                     <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke={edge.color ?? (active ? accent : `${pal.text}42`)} strokeWidth={active ? 4 : 2} strokeDasharray={active ? "9 8" : "5 9"} strokeDashoffset={-frame * (active ? 1.5 : .35)} />

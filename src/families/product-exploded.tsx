@@ -12,7 +12,6 @@ import {
   GridPerspectiveBackground,
   clampInterp,
   resolvePalette,
-  seededRand,
   type Palette,
 } from "../lib/primitives";
 
@@ -146,7 +145,7 @@ const ProductPart: React.FC<{
   );
 };
 
-const Connectors: React.FC<{ pal: Palette; explode: number; mode: ProductExplodedVariant }> = ({ pal, explode, mode }) => {
+const Connectors: React.FC<{ pal: Palette; explode: number; mode: ProductExplodedVariant }> = ({ pal, mode }) => {
   const center = 960;
   const spread = mode === "dimension-explode" ? 1.4 : 1;
   return (
@@ -161,7 +160,7 @@ const Connectors: React.FC<{ pal: Palette; explode: number; mode: ProductExplode
   );
 };
 
-const Dimensions: React.FC<{ pal: Palette; explode: number; mode: ProductExplodedVariant }> = ({ pal, explode, mode }) => {
+const Dimensions: React.FC<{ pal: Palette; explode: number; mode: ProductExplodedVariant }> = ({ pal, mode }) => {
   const frame = useCurrentFrame();
   if (mode !== "dimension-explode") return null;
   const draw = clampInterp(frame, [20, 48], [0, 1]);
@@ -179,7 +178,7 @@ const Dimensions: React.FC<{ pal: Palette; explode: number; mode: ProductExplode
 
 const AssemblyStage: React.FC<{ p: ProductExplodedProps; pal: Palette; mode: ProductExplodedVariant }> = ({ p, pal, mode }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { durationInFrames } = useVideoConfig();
   const parts = p.parts.length ? p.parts.slice(0, 6) : ["Outer shell", "Control board", "Power core", "Optical layer", "Seal ring"];
   const base = clampInterp(frame, [8, 40], [0, 1]);
   const assembly = mode === "assembly-reverse"

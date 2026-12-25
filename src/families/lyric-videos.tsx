@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   FadeEdges,
   GradientMeshBackground,
@@ -80,7 +80,10 @@ const wordProgress = (frame: number, fps: number, timing: LyricWordTiming) =>
 const Backdrop: React.FC<{ pal: Palette; p: LyricVideosProps; grid?: boolean; photo?: boolean }> = ({ pal, p, grid = false, photo = false }) => (
   <>
     {photo && p.backgroundUrl ? (
-      <AbsoluteFill style={{ backgroundImage: `linear-gradient(110deg, ${pal.bg}ee, ${pal.bg}66), url(${p.backgroundUrl})`, backgroundSize: "cover", backgroundPosition: "center", filter: "saturate(0.8)" }} />
+      <AbsoluteFill style={{ filter: "saturate(0.8)" }}>
+        <Img src={p.backgroundUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        <AbsoluteFill style={{ background: `linear-gradient(110deg, ${pal.bg}ee, ${pal.bg}66)` }} />
+      </AbsoluteFill>
     ) : <AbsoluteFill style={{ background: `radial-gradient(circle at 72% 24%, ${pal.primary}55, transparent 38%), linear-gradient(135deg, ${pal.bg}, ${pal.bgAlt ?? pal.bg})` }} />}
     {grid ? <GridPerspectiveBackground palette={pal} /> : null}
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, transparent 30%, ${pal.bg}aa 100%)` }} />

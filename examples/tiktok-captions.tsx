@@ -17,22 +17,27 @@
  *   highlightColor="#FFE135"
  *   textColor="#FFFFFF"
  * />
+ *
+ * In Root.tsx:
+ * <Composition id="captions" component={TikTokCaption}
+ *   durationInFrames={90} fps={30} width={1080} height={1920}
+ *   defaultProps={{ words: [{ text: "This", start: 0, end: 15 }, { text: "works", start: 15, end: 45 }] }} />
  */
 
 import { useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
 
-interface Word {
+type Word = {
   text: string;
   start: number;  // Frame when word starts
   end: number;    // Frame when word ends
-}
+};
 
-interface TikTokCaptionProps {
+type TikTokCaptionProps = {
   words: Word[];
   highlightColor?: string;
   textColor?: string;
   fontSize?: number;
-}
+};
 
 export const TikTokCaption: React.FC<TikTokCaptionProps> = ({
   words,
@@ -107,7 +112,6 @@ export const TikTokCaption: React.FC<TikTokCaptionProps> = ({
                 `,
                 transform: `scale(${hasAppeared ? scale : 0})`,
                 opacity: hasAppeared ? opacity : 0,
-                transition: 'color 0.1s ease',
               }}
             >
               {word.text}

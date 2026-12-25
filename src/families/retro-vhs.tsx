@@ -245,7 +245,7 @@ const ComputerBoot: VariantView = ({ p, pal }) => {
     "CHECKING MEMORY .......... OK",
     "MOUNTING /DEV/TAPE0 ...... OK",
     "LOADING DISPLAY DRIVER ... OK",
-    `RUN TITLE.EXE --TEXT=\"${p.headline.toUpperCase()}\"`,
+    `RUN TITLE.EXE --TEXT="${p.headline.toUpperCase()}"`,
     "READY.",
   ];
   const typed = Math.floor(frame * 1.35);
@@ -323,7 +323,7 @@ const BroadcastCard: VariantView = ({ p, pal }) => {
 };
 
 // ---------------- vintage film leader countdown ----------------
-const FilmLeader: VariantView = ({ p, pal }) => {
+const FilmLeader: VariantView = ({ p }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const count = Math.max(2, 8 - Math.floor(frame / 15) % 7);

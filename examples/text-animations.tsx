@@ -12,18 +12,23 @@
  * <TextReveal text="Hello World" />
  * <TypewriterText text="Typing effect..." />
  * <GlitchText text="GLITCH" />
+ *
+ * In Root.tsx (the text is white, so put it on a dark background):
+ * <Composition id="text-reveal" component={TextReveal}
+ *   durationInFrames={90} fps={30} width={1280} height={720}
+ *   defaultProps={{ text: "Hello World" }} />
  */
 
-import React, { useMemo } from 'react';
+import React from 'react';
 import { useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
 
-interface TextAnimationProps {
+type TextAnimationProps = {
   text: string;
   fontSize?: number;
   color?: string;
   fontFamily?: string;
   delay?: number;
-}
+};
 
 /**
  * Word-by-word fade and slide up reveal
@@ -401,6 +406,7 @@ export const SplitReveal: React.FC<TextAnimationProps> = ({
       <div
         style={{
           ...textStyle,
+          position: 'relative', // gives the parent its width
           clipPath: 'inset(0 0 50% 0)',
           transform: `translateY(${topY}px)`,
         }}
@@ -412,6 +418,8 @@ export const SplitReveal: React.FC<TextAnimationProps> = ({
       <div
         style={{
           ...textStyle,
+          top: 0,
+          left: 0,
           clipPath: 'inset(50% 0 0 0)',
           transform: `translateY(${bottomY}px)`,
         }}
