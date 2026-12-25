@@ -225,7 +225,7 @@ export const CinematicCreditsTemplate: React.FC<CinematicCreditsProps> = (props)
   return (
     <AbsoluteFill style={{ backgroundColor: pal.bg, fontFamily: SANS }}>
       <FilmBackdrop pal={pal} image={props.background} seed={props.title.length} />
-      <GradientMeshBackground palette={pal} speed={0.16} blobs={2} />
+      {!props.background && <GradientMeshBackground palette={pal} speed={0.16} blobs={2} />}
       <FadeEdges inFrames={10} outFrames={14}><Variant p={props} pal={pal} /></FadeEdges>
       <Letterbox pal={pal} />
     </AbsoluteFill>
