@@ -33,7 +33,7 @@ const visitor = async () => {
     $("#modal-close").click();
     return shown;
   };
-  await report("offline", await open("logo-ribbon-knot"));
+  await report("offline", await open("abstract-geometry-ribbon-knot"));
   await report("opened", await open("kinetic-impact-sting"));
 
   const search = (query) => {
