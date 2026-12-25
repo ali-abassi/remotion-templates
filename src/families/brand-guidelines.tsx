@@ -95,12 +95,17 @@ const StageFit: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <div style={{ position: "absolute", left: "50%", top: "50%", width: 1920, height: 1080, transform: `translate(-50%, -50%) scale(${fit})`, transformOrigin: "center center" }}>{children}</div>;
 };
 
+// `background` takes a colour ("#111", "rgb(...)", "black") or the address of a picture.
+const isColour = (value: string) => /^(#|[a-z-]+\(|[a-z]+$)/i.test(value.trim());
+
 const Base: React.FC<VariantProps & { children: React.ReactNode; eyebrow?: string; light?: boolean }> = ({ p, pal, children, eyebrow, light = false }) => {
   const frame = useCurrentFrame();
-  const bg = p.background ? (p.background.startsWith("#") || p.background.startsWith("rgb") ? p.background : `url(${p.background}) center / cover`) : pal.bg;
+  const picture = p.background && !isColour(p.background) ? p.background : undefined;
+  const bg = picture ? undefined : p.background || pal.bg;
   const accent = p.accentColor || pal.accent;
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: bg, color: light ? pal.bg : pal.text, fontFamily: SANS }}>
+      {picture && <Img src={picture} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
       {!p.background && <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 78% 24%, ${pal.primary}28, transparent 32%), linear-gradient(135deg, ${pal.bg}, ${pal.bgAlt ?? pal.bg})` }} />}
       <div style={{ position: "absolute", inset: 0, opacity: .07, backgroundImage: `linear-gradient(${light ? pal.bg : pal.text} 1px, transparent 1px), linear-gradient(90deg, ${light ? pal.bg : pal.text} 1px, transparent 1px)`, backgroundSize: "78px 78px", transform: `translate(${-(frame % 78) * .12}px, ${-(frame % 60) * .1}px)` }} />
       <StageFit>

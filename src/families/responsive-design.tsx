@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, GradientMeshBackground, clampInterp, resolvePalette, stagger, type Palette } from "../lib/primitives";
 
 /** Responsive layout choreography: original, asset-free UI proof templates. */
@@ -134,17 +134,21 @@ const ImageArtDirection: React.FC<{ p: ResponsiveDesignProps; pal: Palette }> = 
   const frame = useCurrentFrame();
   const t = clampInterp(frame, [15, 95], [0, 1]);
   const wideBackground = p.screenshotUrl
-    ? `url(${p.screenshotUrl}) center / cover`
+    ? undefined
     : `linear-gradient(110deg, ${pal.primary}, ${pal.secondary} 48%, ${pal.accent})`;
   const narrowBackground = p.secondaryImageUrl
-    ? `url(${p.secondaryImageUrl}) center / cover`
+    ? undefined
     : `radial-gradient(circle at 70% 35%, ${pal.accent}, ${pal.primary} 34%, ${pal.bg} 80%)`;
   return (
     <AbsoluteFill style={{ padding: "78px 100px", boxSizing: "border-box" }}>
       <Heading pal={pal} p={p} width={480} />
       <div style={{ position: "absolute", left: 650, top: 190, width: 1040, height: 650, borderRadius: 24, overflow: "hidden", border: `1px solid ${pal.text}35`, background: pal.bg }}>
-        <div style={{ position: "absolute", inset: 0, opacity: 1 - t, background: wideBackground }} />
-        <div style={{ position: "absolute", inset: 0, opacity: t, background: narrowBackground }} />
+        <div style={{ position: "absolute", inset: 0, opacity: 1 - t, background: wideBackground }}>
+          {p.screenshotUrl && <Img src={p.screenshotUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
+        </div>
+        <div style={{ position: "absolute", inset: 0, opacity: t, background: narrowBackground }}>
+          {p.secondaryImageUrl && <Img src={p.secondaryImageUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
+        </div>
         <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${pal.bg}00 55%, ${pal.bg}cc)` }} />
         <div style={{ position: "absolute", left: 34, bottom: 32, color: pal.text, font: `800 15px ${MONO}` }}>{t > .5 ? "MOBILE CROP / ART-DIRECTED" : "DESKTOP CROP / WIDE FOCAL"}</div>
         <div style={{ position: "absolute", right: 34, bottom: 32, width: 170, height: 4, background: `${pal.text}55` }}>

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
 import { FadeEdges, clampInterp, resolvePalette, type Palette } from "../lib/primitives";
 
 /**
@@ -325,7 +325,8 @@ const SubtitleStack: React.FC<{ p: LocalizationLayoutsProps; pal: Palette }> = (
   return (
     <Backdrop p={p} pal={pal} dark>
       <Header p={p} pal={pal} kicker="Localization / 08" dark />
-      <div style={{ position: "absolute", left: 170, right: 170, top: 158, bottom: 110, borderRadius: 22, overflow: "hidden", background: p.imageUrl ? `url(${p.imageUrl}) center/cover` : `linear-gradient(135deg, ${pal.primary}85, ${pal.secondary}36 50%, ${pal.bg})`, border: `1px solid ${pal.text}35` }}>
+      <div style={{ position: "absolute", left: 170, right: 170, top: 158, bottom: 110, borderRadius: 22, overflow: "hidden", background: p.imageUrl ? undefined : `linear-gradient(135deg, ${pal.primary}85, ${pal.secondary}36 50%, ${pal.bg})`, border: `1px solid ${pal.text}35` }}>
+        {p.imageUrl && <Img src={p.imageUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, transparent 35%, #0009 100%)" }} />
         <div style={{ position: "absolute", left: 42, right: 42, bottom: 38, textAlign: "center" }}>
           {lines.slice(0, 3).map((line, i) => { const t = clampInterp(frame, [10 + i * 7, 24 + i * 7], [0, 1]); return <div key={`${line}-${i}`} style={{ marginTop: i ? 9 : 0, color: "#fff", textShadow: "0 2px 8px #000", font: `${i === 0 ? 700 : 500} ${i === 0 ? 36 : 25}px/1.18 ${SANS}`, opacity: t, transform: `translateY(${(1 - t) * 24}px)` }}>{line}</div>; })}

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   GradientMeshBackground,
   clampInterp,
@@ -73,7 +73,12 @@ const Footer: React.FC<{ p: MusicVisualizerProps; pal: Palette }> = ({ pal }) =>
 
 const SvgBackground: React.FC<{ pal: Palette; url?: string }> = ({ pal, url }) => (
   <>
-    <AbsoluteFill style={{ background: url ? `linear-gradient(${pal.bg}aa, ${pal.bg}dd), url(${url}) center/cover` : pal.bg }} />
+    <AbsoluteFill style={{ background: url ? undefined : pal.bg }}>
+      {url && <>
+        <Img src={url} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        <AbsoluteFill style={{ background: `linear-gradient(${pal.bg}aa, ${pal.bg}dd)` }} />
+      </>}
+    </AbsoluteFill>
     <GradientMeshBackground palette={pal} blobs={4} speed={0.32} />
     <AbsoluteFill style={{ opacity: 0.18, backgroundImage: `linear-gradient(${pal.text}0b 1px, transparent 1px), linear-gradient(90deg, ${pal.text}0b 1px, transparent 1px)`, backgroundSize: "72px 72px" }} />
   </>

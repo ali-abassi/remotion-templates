@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Img,
   spring,
   useCurrentFrame,
   useVideoConfig,
@@ -68,12 +69,16 @@ const FilmBackdrop: React.FC<{ pal: Palette; image?: string; seed?: number }> = 
         overflow: "hidden",
         backgroundColor: pal.bg,
         backgroundImage: image
-          ? `linear-gradient(90deg, ${pal.bg}d9, ${pal.bg}55), url(${image})`
+          ? undefined
           : `radial-gradient(circle at ${40 + drift}% 32%, ${pal.primary}38, transparent 34%), radial-gradient(circle at 78% 74%, ${pal.accent}24, transparent 28%), linear-gradient(135deg, ${pal.bg}, ${pal.bgAlt ?? pal.bg})`,
         backgroundSize: "cover",
         backgroundPosition: `${50 + drift}% 50%`,
       }}
     >
+      {image && <>
+        <Img src={image} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: `${50 + drift}% 50%` }} />
+        <AbsoluteFill style={{ background: `linear-gradient(90deg, ${pal.bg}d9, ${pal.bg}55)` }} />
+      </>}
       <div style={{ position: "absolute", inset: 0, opacity: 0.13, backgroundImage: `linear-gradient(${pal.text} 1px, transparent 1px), linear-gradient(90deg, ${pal.text} 1px, transparent 1px)`, backgroundSize: "120px 120px", transform: `translateX(${-(frame % 120)}px)` }} />
       <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${pal.bg}cc 0%, transparent 28%, transparent 72%, ${pal.bg}ee 100%)` }} />
     </AbsoluteFill>
