@@ -23,8 +23,8 @@ export const PALETTES: Record<string, Palette> = {
 };
 
 export const paletteNames = Object.keys(PALETTES);
-export const resolvePalette = (nameOrPalette?: string | Palette): Palette =>
-  typeof nameOrPalette === "object" ? nameOrPalette : (PALETTES[nameOrPalette ?? ""] ?? PALETTES.midnight);
+export const resolvePalette = (nameOrPalette?: string | Palette | null): Palette =>
+  (typeof nameOrPalette === "object" ? nameOrPalette : PALETTES[nameOrPalette ?? ""]) ?? PALETTES.midnight;
 
 // ---------- easing / timing helpers ----------
 export const easeOutExpo = [0.16, 1, 0.3, 1] as const;
