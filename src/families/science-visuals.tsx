@@ -105,7 +105,7 @@ const CellZoom: React.FC<{ p: ScienceVisualsProps; pal: Palette }> = ({ p, pal }
   </svg>;
 };
 
-const ParticleCollision: React.FC<{ p: ScienceVisualsProps; pal: Palette }> = ({ p, pal }) => {
+const ParticleCollision: React.FC<{ p: ScienceVisualsProps; pal: Palette }> = ({ pal }) => {
   const frame = useCurrentFrame(); const t = clamp(interpolate(frame, [12, 105], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), 0, 1); const impact = Math.exp(-Math.pow((t - .72) * 8, 2));
   return <svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
     <line x1="820" y1="560" x2="1120" y2="560" stroke={alpha(pal.text, "28")} strokeWidth="2" strokeDasharray="12 18" />

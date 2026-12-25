@@ -60,7 +60,7 @@ const PropertyBackdrop: React.FC<{ p: RealEstateFilmsProps; pal: Palette; dark?:
 
 const Meta: React.FC<{ label: string; value: string; pal: Palette; accent: string }> = ({ label, value, pal, accent }) => <div style={{ minWidth: 120 }}><div style={{ color: accent, font: `700 12px ${MONO}`, letterSpacing: "0.14em", marginBottom: 8 }}>{label}</div><div style={{ color: pal.text, font: `600 18px ${SANS}` }}>{value}</div></div>;
 
-const Scene: React.FC<{ p: RealEstateFilmsProps; pal: Palette; children: React.ReactNode; dark?: boolean }> = ({ p, pal, children, dark = false }) => {
+const Scene: React.FC<{ p: RealEstateFilmsProps; pal: Palette; children: React.ReactNode; dark?: boolean }> = ({ pal, children, dark = false }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const enter = interpolate(frame, [0, 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });

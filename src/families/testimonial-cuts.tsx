@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Img,
   interpolate,
   spring,
   useCurrentFrame,
@@ -79,7 +80,7 @@ const Avatar: React.FC<{ name: string; pal: Palette; size?: number; url?: string
   const color = [pal.primary, pal.secondary, pal.accent][index % 3];
   return (
     <div style={{ width: size, height: size, flex: `0 0 ${size}px`, borderRadius: "50%", overflow: "hidden", display: "grid", placeItems: "center", background: `linear-gradient(145deg, ${color}, ${pal.bg})`, border: `3px solid ${color}`, color: pal.text, fontFamily: FONT, fontSize: size * 0.31, fontWeight: 900, boxShadow: `0 18px 48px ${pal.bg}99` }}>
-      {url ? <img src={url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : initials(name)}
+      {url ? <Img src={url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : initials(name)}
     </div>
   );
 };
@@ -156,7 +157,7 @@ const LogoWall: React.FC<VariantProps> = ({ p, pal }) => {
   const names = (p.logos && p.logos.length ? p.logos : ["Northstar", "Relay", "Fieldwork", "Arc", "Goodwell", "Signal"]);
   return <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", fontFamily: FONT, textAlign: "center", padding: 85 }}>
     <Label pal={pal}>Trusted by teams who care</Label><div style={{ color: pal.text, fontSize: 58, fontWeight: 900, letterSpacing: "-0.04em", marginTop: 22 }}>{p.headline ?? "Proof travels further together."}</div>
-    <div style={{ width: "78%", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18, marginTop: 70 }}>{names.slice(0, 6).map((name, i) => { const e = spring({ frame: frame - i * 7 - 10, fps, config: { damping: 16, stiffness: 120 } }); const url = p.logoUrls?.[i]; return <div key={`${name}-${i}`} style={{ height: 105, border: `1px solid ${pal.text}1c`, borderRadius: 20, display: "grid", placeItems: "center", color: pal.text, fontSize: 27, fontWeight: 800, opacity: e, transform: `scale(${interpolate(e, [0, 1], [0.84, 1])})` }}>{url ? <img src={url} alt="" style={{ maxWidth: 150, maxHeight: 55, objectFit: "contain" }} /> : name}</div>; })}</div>
+    <div style={{ width: "78%", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18, marginTop: 70 }}>{names.slice(0, 6).map((name, i) => { const e = spring({ frame: frame - i * 7 - 10, fps, config: { damping: 16, stiffness: 120 } }); const url = p.logoUrls?.[i]; return <div key={`${name}-${i}`} style={{ height: 105, border: `1px solid ${pal.text}1c`, borderRadius: 20, display: "grid", placeItems: "center", color: pal.text, fontSize: 27, fontWeight: 800, opacity: e, transform: `scale(${interpolate(e, [0, 1], [0.84, 1])})` }}>{url ? <Img src={url} alt="" style={{ maxWidth: 150, maxHeight: 55, objectFit: "contain" }} /> : name}</div>; })}</div>
     <div style={{ color: pal.text, fontFamily: SERIF, fontSize: 38, maxWidth: 1000, marginTop: 52, opacity: clampInterp(frame, [58, 82], [0, 1]) }}>“{p.quote}”</div>
     <div style={{ marginTop: 25 }}><Byline p={p} pal={pal} compact /></div>
   </AbsoluteFill>;

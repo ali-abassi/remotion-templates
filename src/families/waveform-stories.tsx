@@ -77,7 +77,7 @@ const Label: React.FC<{ children: React.ReactNode; color: string }> = ({ childre
   <div style={{ color, font: `700 21px ${MONO}`, letterSpacing: "0.2em", textTransform: "uppercase" }}>{children}</div>
 );
 
-const Base: React.FC<{ p: WaveformStoriesProps; pal: Palette; children: React.ReactNode; mesh?: boolean }> = ({ p, pal, children, mesh = false }) => (
+const Base: React.FC<{ p: WaveformStoriesProps; pal: Palette; children: React.ReactNode; mesh?: boolean }> = ({ pal, children, mesh = false }) => (
   <AbsoluteFill style={{ background: pal.bg, color: pal.text, fontFamily: FONT, overflow: "hidden" }}>
     {mesh ? <GradientMeshBackground palette={pal} blobs={4} speed={0.45} /> : null}
     {children}
@@ -157,7 +157,7 @@ const WaveformScrub: React.FC<{ p: WaveformStoriesProps; pal: Palette }> = ({ p,
 const MultiTrack: React.FC<{ p: WaveformStoriesProps; pal: Palette }> = ({ p, pal }) => {
   const values = samples(p.waveform, 76, 79);
   const tracks = [{ label: p.speaker || "VOICE", color: pal.primary, seed: values }, { label: "MUSIC", color: pal.accent, seed: samples(p.waveform, 76, 83) }, { label: "ROOM", color: pal.secondary, seed: samples(p.waveform, 76, 89) }];
-  return <Base p={p} pal={pal} mesh><div style={{ position: "relative", zIndex: 1, boxSizing: "border-box", margin: "auto", width: "calc(100% - 120px)", maxWidth: 1500, padding: 55, borderRadius: 36, background: `${pal.bg}ee`, border: `1px solid ${pal.text}22`, flexShrink: 0 }}><Label color={pal.primary}>{p.title} · MULTI TRACK</Label><div style={{ marginTop: 52 }}>{tracks.map((track, i) => <div key={track.label} style={{ display: "flex", alignItems: "center", gap: 28, margin: "26px 0" }}><div style={{ flex: "0 0 150px", width: 150, color: track.color, font: `700 21px ${MONO}`, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{track.label}</div><div style={{ flex: 1, minWidth: 0 }}><WaveBars values={track.seed} color={track.color} height={88} mirror gap={3} /></div></div>)}</div></div></Base>;
+  return <Base p={p} pal={pal} mesh><div style={{ position: "relative", zIndex: 1, boxSizing: "border-box", margin: "auto", width: "calc(100% - 120px)", maxWidth: 1500, padding: 55, borderRadius: 36, background: `${pal.bg}ee`, border: `1px solid ${pal.text}22`, flexShrink: 0 }}><Label color={pal.primary}>{p.title} · MULTI TRACK</Label><div style={{ marginTop: 52 }}>{tracks.map((track) => <div key={track.label} style={{ display: "flex", alignItems: "center", gap: 28, margin: "26px 0" }}><div style={{ flex: "0 0 150px", width: 150, color: track.color, font: `700 21px ${MONO}`, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{track.label}</div><div style={{ flex: 1, minWidth: 0 }}><WaveBars values={track.seed} color={track.color} height={88} mirror gap={3} /></div></div>)}</div></div></Base>;
 };
 
 const SoundwavePoster: React.FC<{ p: WaveformStoriesProps; pal: Palette }> = ({ p, pal }) => {

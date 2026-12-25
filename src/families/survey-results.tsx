@@ -106,11 +106,11 @@ const Backdrop: React.FC<{ pal: Palette; accent: string }> = ({ pal, accent }) =
   />
 );
 
-const Eyebrow: React.FC<{ pal: Palette; accent: string; children: React.ReactNode }> = ({ pal, accent, children }) => (
+const Eyebrow: React.FC<{ pal: Palette; accent: string; children: React.ReactNode }> = ({ accent, children }) => (
   <div style={{ color: accent, fontFamily: MONO, fontSize: 17, fontWeight: 800, letterSpacing: "0.18em", textTransform: "uppercase" }}>{children}</div>
 );
 
-const Panel: React.FC<{ pal: Palette; accent: string; children: React.ReactNode; style?: React.CSSProperties }> = ({ pal, accent, children, style }) => (
+const Panel: React.FC<{ pal: Palette; accent: string; children: React.ReactNode; style?: React.CSSProperties }> = ({ pal, children, style }) => (
   <div style={{ border: `1px solid ${pal.secondary}38`, borderRadius: 26, background: `${pal.bg}df`, boxShadow: `0 24px 80px ${pal.bg}99`, ...style }}>{children}</div>
 );
 

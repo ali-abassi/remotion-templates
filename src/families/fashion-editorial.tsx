@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
 import { FadeEdges, clampInterp, resolvePalette, type Palette } from "../lib/primitives";
 
 type FashionVariant =
@@ -47,7 +47,7 @@ const Swatch: React.FC<{ pal: Palette; index: number; size?: number }> = ({ pal,
 
 const ImageOrField: React.FC<{ p: FashionEditorialProps; pal: Palette; index?: number; className?: string; style?: React.CSSProperties }> = ({ p, pal, index = 0, style }) => {
   const src = images(p)[index % Math.max(1, images(p).length)];
-  if (src) return <img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: p.crop === "contain" ? "contain" : "cover", objectPosition: p.crop && p.crop !== "contain" ? p.crop : "center", display: "block", ...style }} />;
+  if (src) return <Img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: p.crop === "contain" ? "contain" : "cover", objectPosition: p.crop && p.crop !== "contain" ? p.crop : "center", display: "block", ...style }} />;
   const angle = 120 + index * 28;
   return <div style={{ width: "100%", height: "100%", background: `linear-gradient(${angle}deg, ${pal.primary}, ${pal.bg} 52%, ${pal.accent}cc)`, position: "relative", overflow: "hidden", ...style }}><div style={{ position: "absolute", inset: "12% 16%", border: `1px solid ${pal.text}35`, transform: `rotate(${index % 2 ? -9 : 7}deg)`, background: `linear-gradient(145deg, ${pal.secondary}22, transparent)` }} /><div style={{ position: "absolute", width: "46%", height: "78%", left: `${28 + (index % 3) * 7}%`, top: "12%", borderRadius: "45% 45% 16% 16%", background: `${pal.text}18`, filter: "blur(2px)" }} /></div>;
 };

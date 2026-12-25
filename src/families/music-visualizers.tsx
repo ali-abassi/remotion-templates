@@ -64,7 +64,7 @@ const Header: React.FC<{ p: MusicVisualizerProps; pal: Palette; compact?: boolea
   </div>
 );
 
-const Footer: React.FC<{ p: MusicVisualizerProps; pal: Palette }> = ({ p, pal }) => (
+const Footer: React.FC<{ p: MusicVisualizerProps; pal: Palette }> = ({ pal }) => (
   <div style={{ position: "absolute", left: 92, right: 92, bottom: 68, display: "flex", alignItems: "center", gap: 20, zIndex: 5 }}>
     <div style={{ height: 4, flex: 1, background: `${pal.text}22`, borderRadius: 4, overflow: "hidden" }}><div style={{ width: "58%", height: "100%", background: `linear-gradient(90deg, ${pal.primary}, ${pal.accent})` }} /></div>
     <div style={{ fontFamily: MONO, color: `${pal.text}88`, fontSize: 15, letterSpacing: "0.12em" }}>LIVE VISUALIZER</div>

@@ -98,8 +98,8 @@ const contrastColors = (p: AccessibilityCaptionsProps, pal: Palette) => {
 };
 
 const ProgressRail: React.FC<{ p: AccessibilityCaptionsProps; pal: Palette; dark?: boolean }> = ({ p, pal, dark = false }) => {
-  if (!p.showProgress) return null;
   const frame = useCurrentFrame();
+  if (!p.showProgress) return null;
   const progress = progressFor(p, frame);
   return (
     <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 7, background: `${dark ? "#000" : pal.text}35` }}>

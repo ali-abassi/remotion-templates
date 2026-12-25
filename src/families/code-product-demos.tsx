@@ -104,12 +104,12 @@ const SyntaxLine: React.FC<{ line: string; index: number; pal: Palette; highligh
   const keyword = light ? "#7a3b9b" : pal.secondary;
   const stringColor = light ? "#1e765c" : "#9ee493";
   const numberColor = light ? "#a25e17" : pal.accent;
-  const pieces = line.split(/(\"[^\"]*\"|'[^']*'|\b(?:const|return|await|async|import|from|export|new|if|else|true|false)\b|\b\d+(?:\.\d+)?\b)/g);
+  const pieces = line.split(/("[^"]*"|'[^']*'|\b(?:const|return|await|async|import|from|export|new|if|else|true|false)\b|\b\d+(?:\.\d+)?\b)/g);
   return (
     <div style={{ minHeight: 30, display: "flex", alignItems: "center", padding: "0 16px", boxSizing: "border-box", background: highlighted ? `${pal.accent}${light ? "18" : "20"}` : "transparent", borderLeft: highlighted ? `3px solid ${pal.accent}` : "3px solid transparent", font: `500 17px/1.55 ${MONO}`, whiteSpace: "pre" }}>
       {lineNumbers && <span style={{ width: 34, marginRight: 17, textAlign: "right", color: muted, fontSize: 14, userSelect: "none" }}>{String(index + 1).padStart(2, "0")}</span>}
       <span>{pieces.map((piece, i) => {
-        const isString = /^['\"]/.test(piece);
+        const isString = /^['"]/.test(piece);
         const isKeyword = /^(const|return|await|async|import|from|export|new|if|else|true|false)$/.test(piece);
         const isNumber = /^\d/.test(piece);
         return <span key={`${index}-${i}`} style={{ color: isString ? stringColor : isKeyword ? keyword : isNumber ? numberColor : base }}>{piece}</span>;

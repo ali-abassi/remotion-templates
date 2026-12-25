@@ -145,7 +145,7 @@ const ProductPart: React.FC<{
   );
 };
 
-const Connectors: React.FC<{ pal: Palette; explode: number; mode: ProductExplodedVariant }> = ({ pal, explode, mode }) => {
+const Connectors: React.FC<{ pal: Palette; explode: number; mode: ProductExplodedVariant }> = ({ pal, mode }) => {
   const center = 960;
   const spread = mode === "dimension-explode" ? 1.4 : 1;
   return (
@@ -160,7 +160,7 @@ const Connectors: React.FC<{ pal: Palette; explode: number; mode: ProductExplode
   );
 };
 
-const Dimensions: React.FC<{ pal: Palette; explode: number; mode: ProductExplodedVariant }> = ({ pal, explode, mode }) => {
+const Dimensions: React.FC<{ pal: Palette; explode: number; mode: ProductExplodedVariant }> = ({ pal, mode }) => {
   const frame = useCurrentFrame();
   if (mode !== "dimension-explode") return null;
   const draw = clampInterp(frame, [20, 48], [0, 1]);

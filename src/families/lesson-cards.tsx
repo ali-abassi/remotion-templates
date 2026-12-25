@@ -56,7 +56,7 @@ const LessonBackdrop: React.FC<{ pal: Palette; accent: string }> = ({ pal, accen
   />
 );
 
-const Eyebrow: React.FC<{ children: React.ReactNode; pal: Palette; accent: string }> = ({ children, pal, accent }) => (
+const Eyebrow: React.FC<{ children: React.ReactNode; pal: Palette; accent: string }> = ({ children, accent }) => (
   <div style={{ fontFamily: MONO, color: accent, fontSize: 18, fontWeight: 800, letterSpacing: "0.2em", textTransform: "uppercase" }}>
     {children}
   </div>
@@ -73,7 +73,7 @@ const Panel: React.FC<{
   pal: Palette;
   accent: string;
   style?: React.CSSProperties;
-}> = ({ children, pal, accent, style }) => (
+}> = ({ children, pal, style }) => (
   <div style={{ border: `1px solid ${pal.secondary}40`, borderRadius: 28, background: `${pal.bg}dd`, boxShadow: `0 26px 80px ${pal.bg}99`, ...style }}>
     {children}
   </div>

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, clampInterp, resolvePalette, type Palette } from "../lib/primitives";
 
 /**
@@ -72,7 +72,7 @@ const esc = (value: string) => value.trim() || "YOUR BRAND";
 
 const Logo = ({ p, pal, compact = false }: { p: EndScreenVariantsProps; pal: Palette; compact?: boolean }) => (
   <div style={{ display: "flex", alignItems: "center", gap: compact ? 12 : 16, color: pal.text, fontFamily: SANS, fontWeight: 800, letterSpacing: "-0.035em" }}>
-    {p.logoUrl ? <img src={p.logoUrl} alt="" style={{ width: compact ? 42 : 58, height: compact ? 42 : 58, objectFit: "contain", borderRadius: compact ? 10 : 14 }} /> : <div style={{ width: compact ? 42 : 58, height: compact ? 42 : 58, display: "grid", placeItems: "center", borderRadius: compact ? 10 : 14, background: `linear-gradient(145deg, ${accent(p, pal)}, ${pal.primary})`, color: pal.bg, fontSize: compact ? 18 : 25 }}>{esc(p.brand).slice(0, 1).toUpperCase()}</div>}
+    {p.logoUrl ? <Img src={p.logoUrl} alt="" style={{ width: compact ? 42 : 58, height: compact ? 42 : 58, objectFit: "contain", borderRadius: compact ? 10 : 14 }} /> : <div style={{ width: compact ? 42 : 58, height: compact ? 42 : 58, display: "grid", placeItems: "center", borderRadius: compact ? 10 : 14, background: `linear-gradient(145deg, ${accent(p, pal)}, ${pal.primary})`, color: pal.bg, fontSize: compact ? 18 : 25 }}>{esc(p.brand).slice(0, 1).toUpperCase()}</div>}
     <span style={{ fontSize: compact ? 21 : 29 }}>{esc(p.brand)}</span>
   </div>
 );
@@ -84,7 +84,7 @@ const CornerMeta = ({ p, pal, dark = false }: { p: EndScreenVariantsProps; pal: 
 
 const PlaceholderArt = ({ p, pal, imageUrl, dark = false }: { p: EndScreenVariantsProps; pal: Palette; imageUrl?: string; dark?: boolean }) => (
   <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: `linear-gradient(135deg, ${pal.primary}, ${pal.bg} 62%, ${accent(p, pal)})` }}>
-    {imageUrl ? <img src={imageUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /> : <>
+    {imageUrl ? <Img src={imageUrl} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /> : <>
       <div style={{ position: "absolute", width: "58%", aspectRatio: "1", borderRadius: "50%", top: "-28%", right: "-13%", background: `${accent(p, pal)}55`, filter: "blur(2px)" }} />
       <div style={{ position: "absolute", width: "70%", height: "38%", left: "-14%", bottom: "-10%", transform: "rotate(-18deg)", background: `${pal.text}12`, border: `1px solid ${pal.text}20` }} />
       <div style={{ position: "absolute", inset: 0, opacity: 0.13, backgroundImage: `linear-gradient(${pal.text} 1px, transparent 1px), linear-gradient(90deg, ${pal.text} 1px, transparent 1px)`, backgroundSize: "48px 48px" }} />

@@ -77,7 +77,7 @@ const Marker: React.FC<{ pal: Palette; label: string; accent: string }> = ({ pal
   </div>
 );
 
-const Frame: React.FC<{ p: DocumentaryFramesProps; pal: Palette; children: React.ReactNode; dark?: boolean }> = ({ p, pal, children, dark = false }) => {
+const Frame: React.FC<{ p: DocumentaryFramesProps; pal: Palette; children: React.ReactNode; dark?: boolean }> = ({ pal, children, dark = false }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const enter = interpolate(frame, [0, 24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });

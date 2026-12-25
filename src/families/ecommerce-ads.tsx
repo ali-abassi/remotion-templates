@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { FadeEdges, GradientMeshBackground, clampInterp, resolvePalette, seededRand, type Palette } from "../lib/primitives";
 
 /**
@@ -54,7 +54,7 @@ const ProductShape: React.FC<{
     <div style={{ position: "relative", width: compact ? 210 : 330, height: compact ? 280 : 460, transform: `scale(${scale}) rotateY(${angle}deg)`, transformStyle: "preserve-3d", filter: "drop-shadow(0 36px 32px #0009)" }}>
       <div style={{ position: "absolute", left: "50%", top: compact ? 10 : 18, transform: "translateX(-50%)", width: compact ? 70 : 104, height: compact ? 42 : 65, borderRadius: "12px 12px 5px 5px", background: "linear-gradient(90deg,#252832,#a7afbb,#20232b)", border: "1px solid #ffffff45" }} />
       <div style={{ position: "absolute", left: "50%", top: compact ? 35 : 58, transform: "translateX(-50%)", width: compact ? 160 : 250, height: compact ? 235 : 390, overflow: "hidden", borderRadius: compact ? "48px 48px 32px 32px" : "76px 76px 50px 50px", background: `linear-gradient(108deg,${pal.primary}dc 0%,${pal.secondary}e8 43%,${pal.primary}98 70%,${pal.bg} 100%)`, border: "2px solid #ffffff57", boxShadow: "inset 16px 0 25px #fff3" }}>
-        {image ? <img src={image} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <>
+        {image ? <Img src={image} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <>
           <div style={{ position: "absolute", left: shine, top: -50, width: 70, height: 520, transform: "rotate(18deg)", background: "linear-gradient(90deg,transparent,#fff8,transparent)", filter: "blur(9px)" }} />
           <div style={{ position: "absolute", left: compact ? 14 : 22, right: compact ? 14 : 22, top: compact ? 78 : 130, height: compact ? 80 : 126, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, background: `${pal.bg}db`, border: `1px solid ${pal.text}45`, color: pal.text, fontFamily: FONT }}>
             <div style={{ fontSize: compact ? 12 : 18, fontWeight: 900, letterSpacing: ".18em" }}>{p.productName.slice(0, 12).toUpperCase()}</div>

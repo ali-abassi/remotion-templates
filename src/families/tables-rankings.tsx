@@ -96,7 +96,7 @@ const Header: React.FC<{ p: TablesRankingsProps; pal: Palette; kicker?: string }
   </div>
 );
 
-const RowReveal: React.FC<{ row: TableRow; index: number; total: number; p: TablesRankingsProps; pal: Palette; columns: string[]; rank?: number; highlighted?: boolean; accent?: string; showBar?: boolean }> = ({ row, index, total, p, pal, columns, rank, highlighted = false, accent, showBar = false }) => {
+const RowReveal: React.FC<{ row: TableRow; index: number; total: number; p: TablesRankingsProps; pal: Palette; columns: string[]; rank?: number; highlighted?: boolean; accent?: string; showBar?: boolean }> = ({ row, index, p, pal, columns, rank, highlighted = false, accent, showBar = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const reveal = spring({ frame: Math.max(0, frame - 14 - index * 5), fps, config: { damping: 18, stiffness: 120, mass: 0.8 } });

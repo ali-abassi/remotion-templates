@@ -104,7 +104,7 @@ const Background: React.FC<{ pal: Palette; p: TypographySystemProps; quiet?: boo
   );
 };
 
-const Header: React.FC<{ p: TypographySystemProps; pal: Palette; label?: string }> = ({ p, pal, label = "Typography system" }) => {
+const Header: React.FC<{ p: TypographySystemProps; pal: Palette; label?: string }> = ({ pal, label = "Typography system" }) => {
   const frame = useCurrentFrame();
   const inP = progress(frame, 4, 32);
   return (
